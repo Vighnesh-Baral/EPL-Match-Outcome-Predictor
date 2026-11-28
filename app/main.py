@@ -98,7 +98,7 @@ def team_detail(team_name: str):
         if row.empty:
             raise HTTPException(status_code=404, detail=f"Club not found in {current_season_label()} data.")
         roster = d["players"][d["players"]["Club"] == row.iloc[0]["Squad"]]
-        roster_cols = [c for c in ["Player_ID", "player_name", "Position", "total_points", "FPL_Event_Points", "FPL_Contribution_Rating", "now_cost"] if c in roster.columns]
+        roster_cols = [c for c in ["Player_ID", "player_name", "Position", "minutes", "total_points", "goals_scored", "assists", "expected_goal_involvements", "ict_index", "FPL_Event_Points", "FPL_Contribution_Rating", "Player_Performance_Rating", "Player_Rating_Confidence", "Player_Rating_Basis", "now_cost"] if c in roster.columns]
         return {"team": clean_record(row.iloc[0].to_dict()), "players": [clean_record(r) for r in roster[roster_cols].to_dict(orient="records")]}
     except HTTPException:
         raise
