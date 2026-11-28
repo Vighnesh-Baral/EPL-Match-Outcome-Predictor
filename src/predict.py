@@ -14,15 +14,16 @@ import numpy as np
 import pandas as pd
 
 from src.config import standardize_team_name
+from src.season import current_season_label
 from src.engine.production import ML_MODELS, GOAL_MODELS
 
 
 @lru_cache(maxsize=1)
 def _schedule_lookup() -> dict[tuple[str, str], tuple[pd.Timestamp, str | None]]:
-    """(home, away) -> (date, kick-off) from the cached OpenFootball 2026/27 schedule."""
+    """(home, away) -> (date, kick-off) from the cached current-season schedule."""
     try:
         from src.data_sources.openfootball import load_openfootball_season
-        sched = load_openfootball_season("2026-27")
+        sched = load_openfootball_season(current_season_label())
     except FileNotFoundError:
         return {}
     return {(r.HomeTeam, r.AwayTeam): (r.Date, r.KickOff) for r in sched.itertuples()}
