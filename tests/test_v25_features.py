@@ -38,5 +38,5 @@ def test_served_model_bundle_identifies_v3_and_frozen_v25_recipe():
     metadata = bundle["metadata"]
     assert metadata["version"] == "3.0"
     assert metadata["prediction_recipe_version"] == "2.5.0"
-    assert "frozen recipe" in metadata["evaluation_basis"]
+    assert "V2.5 frozen 760-match holdout" in metadata["evaluation_basis"]
     assert len(metadata["ensemble_members"]) == 7
