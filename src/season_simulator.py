@@ -33,6 +33,8 @@ MAX_GOALS = 10
 def load_remaining_fixtures() -> pd.DataFrame:
     """Load scheduled fixtures from the dynamic feed, retaining the v2.5 fallback."""
     generated = _season_data_dir() / "fixtures.csv"
+    if not generated.exists() and current_season_label() != "2026-27":
+        raise FileNotFoundError(f"Current-season fixture feed is not available: {generated}")
     path = generated if generated.exists() else FIXTURES_PATH
     if not path.exists():
         raise FileNotFoundError(f"Remaining fixture schedule not found: {path}")
@@ -107,6 +109,8 @@ def load_current_standings() -> pd.DataFrame:
         table = table.sort_values(["Pts", "GD", "GF", "Squad"], ascending=[False, False, False, True]).reset_index(drop=True)
         table["Rk"] = np.arange(1, len(table) + 1)
         return table.sort_values("Squad").reset_index(drop=True)
+    if current_season_label() != "2026-27":
+        raise FileNotFoundError(f"Current-season standings are not available: {fixture_path}")
     if not STANDINGS_PATH.exists():
         raise FileNotFoundError(f"Current standings snapshot not found: {STANDINGS_PATH}")
     table = _read_csv(STANDINGS_PATH)
