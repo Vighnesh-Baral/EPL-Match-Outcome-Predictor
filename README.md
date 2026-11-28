@@ -18,8 +18,10 @@ out-of-sample improvement. The release does **not** claim a new accuracy result.
   player IDs and source-score conflicts are checked before snapshots are replaced.
   A failed provider does not overwrite its last known-good file.
 - **Season-aware fixtures and standings:** the table predictor reads the current
-  season's 380-fixture schedule and derives standings from completed, validated
-  results. The existing V2.5 snapshot remains a fallback until the first V3 refresh.
+  season's 380-fixture schedule and derives standings from validated results only
+  when every club has at least as much verified match coverage as the last trusted
+  table snapshot. Until then, the fuller V2.5 standings and remaining-fixture files
+  remain in use; missing scores are never treated as upcoming matches.
 - **Dynamic team intelligence:** the display rating now shares the prediction
   FeatureEngine's season-regressed Elo state, current-season goals rates and recent
   form. The rating changes as verified results arrive.
@@ -141,15 +143,15 @@ Datasets, licences and coverage: `DATA_SOURCES.md`. StatsBomb Open Data requires
 
 ### Matchday Predictor
 
-Select a matchday from 11 to 38. PitchIQ scores every fixture in that round with the same `/api/predict` engine and returns H/D/A probabilities, expected goals, the most likely outcome, a round summary, the highest-confidence fixture and the closest fixture.
+Select an available upcoming matchday from the current season. PitchIQ scores every fixture in that round with the same `/api/predict` engine and returns H/D/A probabilities, expected goals, the most likely outcome, a round summary, the highest-confidence fixture and the closest fixture. While the current-season results feed is less complete than the last trusted standings snapshot, the existing Matchday 11–38 fixture set is retained.
 
 ### Premier League Table Predictor
 
-The table simulator begins with the supplied Matchday 10 standings and simulates all 280 outstanding fixtures. Each fixture's scorelines are sampled from Poisson goal distributions reweighted so that the simulated H/D/A marginal probabilities match PitchIQ's final match probabilities. This permits goal difference and goals scored to affect final rankings.
+The table simulator uses the most complete validated current-season standings and remaining fixtures available. During the initial V3 rollout, if the live results feed has fewer verified appearances for any club than the existing Matchday 10 snapshot, it continues using that snapshot and its 280 remaining fixtures. Once the live feed meets or exceeds the snapshot's coverage for every club, the simulator switches to the full season schedule and derives standings from completed results. Each remaining fixture's scorelines are sampled from Poisson goal distributions reweighted so simulated H/D/A marginals match PitchIQ's final match probabilities.
 
 The default is 10,000 simulations; the API accepts 1,000–50,000. The 280 fixture predictions are cached in-process and reused when the simulation count changes. Outputs include expected points/records/goals, average finishing position, 10th–90th percentile finishing range, title probability, top-four/top-six probability, relegation probability and position distributions.
 
-The projected table is ordered by expected points, expected goal difference and expected goals scored. The Premier League can use head-to-head criteria for certain exact ties; the current simulator does not resolve those rare residual ties through head-to-head mini-tables and instead uses deterministic club ordering. Interpret projections as distributions, not guaranteed final positions.
+The projected table is ordered by expected points, expected goal difference and expected goals scored. If the free feed is incomplete relative to the last trusted table snapshot, PitchIQ retains the fuller snapshot instead of silently simulating missing past results. The Premier League can use head-to-head criteria for certain exact ties; the current simulator does not resolve those rare residual ties through head-to-head mini-tables and instead uses deterministic club ordering. Interpret projections as distributions, not guaranteed final positions.
 
 ## Run locally on Windows
 
@@ -164,7 +166,7 @@ python run.py
 
 Open `http://127.0.0.1:8000`. Stop the server with `Ctrl+C`.
 
-The application loads `Models/pitchiq_v25.joblib`; if it is missing, corrupt, or its data/library metadata is stale, the API retrains it (about 7 seconds) from the historical archive. To rebuild it explicitly, run `python -m src.train`.
+The application loads `Models/pitchiq_v30.joblib`. If the artifact is missing or its historical data, version, or library metadata is stale, the production engine rebuilds it from the historical training archive. New current-season results refresh the live FeatureEngine and Dixon–Coles state without retraining all supervised classifiers after every matchday. The V2.5 seven-component classifier recipe remains frozen pending a fresh chronological V3 evaluation.
 
 ## Frontend
 
@@ -189,13 +191,14 @@ The production bundle is written to `app/static/`. The Matchday and Table predic
 ## API endpoints
 
 - `GET /api/health`
+- `GET /api/data-health`
 - `GET /api/overview`
 - `GET /api/teams`
 - `GET /api/teams/{team_name}`
 - `POST /api/predict`
 - `GET /api/h2h?home_team=Arsenal&away_team=Liverpool&limit=10`
 - `GET /api/matchdays`
-- `GET /api/matchday/{matchday}` (11–38)
+- `GET /api/matchday/{matchday}` (available current-season matchdays)
 - `GET /api/table-prediction?simulations=10000` (1,000–50,000)
 - `GET /docs`
 
