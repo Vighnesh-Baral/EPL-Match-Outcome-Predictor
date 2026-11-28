@@ -271,6 +271,7 @@ def load_or_train_model(historical: pd.DataFrame | None = None, current_results:
         meta = bundle.get("metadata", {})
         compatible = (
             meta.get("version") == VERSION
+            and meta.get("current_season") == current_season_label()
             and meta.get("training_matches") == len(hist)
             and meta.get("historical_data_signature") == _data_signature(hist)
             and meta.get("sklearn_version") == sklearn.__version__
