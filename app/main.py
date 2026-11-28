@@ -20,7 +20,7 @@ from src.engine.production import load_or_train_model
 from src.season_simulator import get_matchday_predictions, simulate_final_table, load_remaining_fixtures, build_fixture_prediction_map
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-app = FastAPI(title="PitchIQ EPL Predictor", version="3.0.0", description="PitchIQ v3.0: leakage-safe Elo/Dixon-Coles/ML ensemble, calibrated match probabilities, matchday predictions and Monte Carlo season table forecasts.")
+app = FastAPI(title="PitchIQ EPL Predictor", version="3.0.0", description="PitchIQ v3.0: leakage-safe Elo/Dixon-Coles/ML ensemble, probabilistic match forecasts, matchday predictions and Monte Carlo season table forecasts.")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / 'assets'), name="assets")
 
@@ -187,7 +187,7 @@ def overview():
             "training_period": f"{d['model_bundle']['metadata']['training_start']} to {d['model_bundle']['metadata']['training_end']}",
             "test_period": "2024/25–2025/26",
             "test_metrics": d["model_bundle"]["metadata"]["test_metrics"],
-            "model_metadata": {k: d["model_bundle"]["metadata"].get(k) for k in ["version", "model_name", "ensemble_name", "ml_probability_weight", "poisson_probability_weight", "home_advantage_factor", "validation_period", "test_period", "test_matches", "ensemble_members", "state_includes_current_season_matches"]},
+            "model_metadata": {k: d["model_bundle"]["metadata"].get(k) for k in ["version", "prediction_recipe_version", "evaluation_basis", "model_name", "ensemble_name", "ml_probability_weight", "poisson_probability_weight", "home_advantage_factor", "validation_period", "test_period", "test_matches", "ensemble_members", "state_includes_current_season_matches"]},
         }
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
