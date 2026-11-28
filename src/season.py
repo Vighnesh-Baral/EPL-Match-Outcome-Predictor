@@ -27,4 +27,6 @@ def season_directory_name(season: str) -> str:
     start, end = season.split("-", 1)
     if not (start.isdigit() and end.isdigit()):
         raise ValueError(f"Invalid season label: {season!r}")
+    if int(end) != (int(start) + 1) % 100:
+        raise ValueError(f"Invalid consecutive season label: {season!r}")
     return f"{start}_{end}"
