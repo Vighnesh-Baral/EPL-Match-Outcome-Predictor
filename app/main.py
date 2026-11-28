@@ -9,8 +9,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.data_loader import load_current_players
-from src.team_strength import compute_team_strength
+from src.team_strength_v3 import compute_team_strength
+from src.season import current_season_label
 from src.h2h import get_head_to_head
 from src.predict import predict_match
 from src.historical_model import load_training_matches
@@ -18,7 +18,7 @@ from src.engine.production import load_or_train_model
 from src.season_simulator import get_matchday_predictions, simulate_final_table, load_remaining_fixtures, build_fixture_prediction_map
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-app = FastAPI(title="PitchIQ EPL Predictor", version="2.5.0", description="PitchIQ v2.5: leakage-safe Elo/Dixon-Coles/ML ensemble, calibrated match probabilities, matchday predictions and Monte Carlo season table forecasts.")
+app = FastAPI(title="PitchIQ EPL Predictor", version="3.0.0", description="PitchIQ v3.0: leakage-safe Elo/Dixon-Coles/ML ensemble, calibrated match probabilities, matchday predictions and Monte Carlo season table forecasts.")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / 'assets'), name="assets")
 
@@ -28,7 +28,7 @@ def get_data() -> dict[str, Any]:
     strength, form, players = compute_team_strength()
     matches = load_training_matches()
     model_bundle = load_or_train_model()
-    current_players = load_current_players()
+    current_players = players
     snapshot = None
     if "extracted_at" in current_players.columns and current_players["extracted_at"].notna().any():
         snapshot = str(current_players["extracted_at"].dropna().iloc[0])
@@ -81,7 +81,7 @@ def teams():
     try:
         d = get_data()
         records = d["strength"].to_dict(orient="records")
-        return {"teams": [clean_record(r) for r in records], "season": "2026/27"}
+        return {"teams": [clean_record(r) for r in records], "season": current_season_label().replace("-", "/")}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
@@ -96,7 +96,7 @@ def team_detail(team_name: str):
             name = standardize_team_name(team_name)
             row = d["strength"][d["strength"]["Squad"] == name]
         if row.empty:
-            raise HTTPException(status_code=404, detail="Club not found in 2026/27 data.")
+            raise HTTPException(status_code=404, detail=f"Club not found in {current_season_label()} data.")
         roster = d["players"][d["players"]["Club"] == row.iloc[0]["Squad"]]
         roster_cols = [c for c in ["Player_ID", "player_name", "Position", "total_points", "FPL_Event_Points", "FPL_Contribution_Rating", "now_cost"] if c in roster.columns]
         return {"team": clean_record(row.iloc[0].to_dict()), "players": [clean_record(r) for r in roster[roster_cols].to_dict(orient="records")]}
@@ -135,14 +135,14 @@ def overview():
         players = d["players"]
         snapshot = d["snapshot"]
         return {
-            "season": "2026/27", "clubs": int(strength["Squad"].nunique()),
+            "season": current_season_label().replace("-", "/"), "clubs": int(strength["Squad"].nunique()),
             "players": int(players["Player_ID"].nunique()),
             "historical_h2h_matches": d["historical_match_count"],
             "snapshot": snapshot,
             "highest_rated_team": str(strength.iloc[0]["Squad"]),
             "top_rating": float(strength.iloc[0]["Overall_Team_Strength"]),
             "model_type": d["model_bundle"]["metadata"]["ensemble_name"],
-            "training_status": f"Models fitted on {d['model_bundle']['metadata']['supervised_training_rows']} complete historical matches (2016/17-2025/26). Ratings are also updated with {d['model_bundle']['metadata']['state_includes_current_season_matches']} known 2026/27 results; the remaining played 2026/27 matches are unavailable at match level and are not imputed.",
+            "training_status": f"Models fitted on {d['model_bundle']['metadata']['supervised_training_rows']} complete historical matches. Ratings use {d['model_bundle']['metadata']['state_includes_current_season_matches']} verified {d['model_bundle']['metadata'].get('current_season', current_season_label())} results; unavailable results are not imputed.",
             "training_matches": int(d["model_bundle"]["metadata"]["training_matches"]),
             "training_period": f"{d['model_bundle']['metadata']['training_start']} to {d['model_bundle']['metadata']['training_end']}",
             "test_period": "2024/25–2025/26",
@@ -165,7 +165,7 @@ def matchdays():
     try:
         fixtures = load_remaining_fixtures()
         values = sorted(int(value) for value in fixtures["Matchday"].unique())
-        return {"season": "2026/27", "matchdays": values, "fixture_count": int(len(fixtures))}
+        return {"season": current_season_label().replace("-", "/"), "matchdays": values, "fixture_count": int(len(fixtures))}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
