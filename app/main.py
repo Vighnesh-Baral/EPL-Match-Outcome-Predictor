@@ -2,7 +2,6 @@ from __future__ import annotations
 from pathlib import Path
 import json
 from functools import lru_cache
-import os
 from typing import Any
 
 import pandas as pd
@@ -82,7 +81,7 @@ def get_data() -> dict[str, Any]:
         "snapshot": snapshot, "historical_match_count": int(len(matches)),
         "model_bundle": model_bundle,
     }
-    _DATA_CACHE_SIGNATURE = signature
+    _DATA_CACHE_SIGNATURE = _raw_data_signature()
     return _DATA_CACHE
 
 
