@@ -114,9 +114,8 @@ def rate_players(players: pd.DataFrame) -> pd.DataFrame:
         column = name
         frame[column] = np.where(minutes > 0, raw * 90.0 / minutes, np.nan)
         per90_columns.append(column)
-    if not per90_columns:
-        # Backward-compatible fallback: existing static FPL snapshots have points,
-        # but may not include minutes or advanced metrics.
+    if not per90_columns or not any(frame[column].notna().any() for column in per90_columns):
+        # Backward-compatible fallback: older static FPL snapshots may omit minutes.
         frame["points_per90"] = numeric_column("total_points")
         per90_columns = ["points_per90"]
     component_scores = []
