@@ -136,7 +136,7 @@ def _test_metrics_for_ui() -> list[dict[str, Any]]:
 
 
 def _build_current_state(hist: pd.DataFrame, current_results: pd.DataFrame | None,
-                        current_season: str) -> tuple[FeatureEngine, DixonColes, pd.Timestamp, pd.DataFrame]:
+                        current_season: str, season_teams_current: list[str] | None = None) -> tuple[FeatureEngine, DixonColes, pd.Timestamp, pd.DataFrame]:
     """Rebuild leakage-safe live feature state and Dixon-Coles state without fitting classifiers."""
     frames = [hist.copy()]
     season_teams = {str(s): set(g["HomeTeam"]) | set(g["AwayTeam"]) for s, g in hist.groupby("Season")}
@@ -152,10 +152,14 @@ def _build_current_state(hist: pd.DataFrame, current_results: pd.DataFrame | Non
         schedule = load_openfootball_season(current_season)
         teams = set(schedule["HomeTeam"]) | set(schedule["AwayTeam"])
     except (FileNotFoundError, ValueError):
-        if current_results is not None and len(current_results):
+        if season_teams_current:
+            teams = set(season_teams_current)
+        elif current_results is not None and len(current_results):
             teams = set(current_results["HomeTeam"]) | set(current_results["AwayTeam"])
         else:
-            teams = set(TEAMS_2026_27)
+            latest_season = str(hist["Season"].max())
+            previous = hist[hist["Season"].astype(str) == latest_season]
+            teams = set(previous["HomeTeam"]) | set(previous["AwayTeam"])
     season_teams[current_season] = teams
     all_matches = pd.concat(frames, ignore_index=True, sort=False)
     _, feature_engine = build_feature_table(all_matches, RatingParams(), season_teams=season_teams)
@@ -205,7 +209,7 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
     hist["Date"] = pd.to_datetime(hist["Date"])
     last_complete = str(hist["Season"].max())
     current_season = (str(current_results["Season"].iloc[0]) if current_results is not None and len(current_results) and "Season" in current_results.columns else current_season_label())
-    feature_engine, dc, as_of, all_matches = _build_current_state(hist, current_results, current_season)
+    feature_engine, dc, as_of, all_matches = _build_current_state(hist, current_results, current_season, season_teams_current)
     table, _ = build_feature_table(hist, RatingParams())
     models = _fit_models(table, last_complete)         # supervised fit uses complete seasons only
     train_rows = table[(table["Season"] >= "2016-17") & (table["Season"] <= last_complete)]
@@ -233,7 +237,7 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
 
 
 def load_or_train_model(historical: pd.DataFrame | None = None, current_results: pd.DataFrame | None = None) -> dict[str, Any]:
-    """Load the saved v2.5 bundle; retrain deterministically if data or libraries changed."""
+    """Load V3 state; refit classifiers only when full historical training data changes."""
     from src.data_loader import load_historical_matches, load_current_season_results
     from src.data_sources.openfootball import load_openfootball_season
     hist = historical if historical is not None else load_historical_matches()
