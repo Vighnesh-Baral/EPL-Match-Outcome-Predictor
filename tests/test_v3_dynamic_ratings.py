@@ -3,6 +3,7 @@ import pytest
 
 from src.dynamic_ratings import calculate_elo, build_dynamic_team_outputs, rate_players
 from src.season import current_season_label, season_directory_name
+from src import refresh
 
 
 def sample_matches():
@@ -36,7 +37,8 @@ def test_player_rating_uses_minutes_confidence_and_position_groups():
 def test_dynamic_outputs_are_api_compatible_and_season_scoped():
     strength, form, players = build_dynamic_team_outputs(sample_matches(), pd.DataFrame(), ["Arsenal", "Chelsea"], "2026-27")
     assert set(strength["Squad"]) == {"Arsenal", "Chelsea"}
-    assert {"Overall_Team_Strength", "Attacking_Strength", "Defensive_Strength", "Squad_Depth_Score"}.issubset(strength.columns)
+    assert {"Overall_Team_Strength", "Attacking_Strength", "Defensive_Strength", "Squad_Depth_Score",
+            "W", "D", "L", "Pts", "Rk"}.issubset(strength.columns)
     assert set(form["Squad"]) == {"Arsenal", "Chelsea"}
     assert form.set_index("Squad").loc["Arsenal", "Last_5"] == "W D W"
 
@@ -47,3 +49,38 @@ def test_season_helpers():
     assert season_directory_name("2026-27") == "2026_27"
     with pytest.raises(ValueError):
         season_directory_name("2026-28")
+
+
+
+def test_legacy_player_snapshot_uses_points_percentile_when_minutes_are_unavailable():
+    players = pd.DataFrame([
+        {"id": 1, "player_name": "Player A", "team_name": "Arsenal", "position_group": "MID", "total_points": 60},
+        {"id": 2, "player_name": "Player B", "team_name": "Chelsea", "position_group": "MID", "total_points": 10},
+    ])
+    rated = rate_players(players)
+    assert rated["Player_Performance_Rating"].nunique() == 2
+    assert (rated["Player_Rating_Confidence"] == 1.0).all()
+    assert rated.loc[rated["Player_ID"] == 1, "Player_Performance_Rating"].iloc[0] > rated.loc[rated["Player_ID"] == 2, "Player_Performance_Rating"].iloc[0]
+    assert rated["Player_Rating_Basis"].str.contains("minutes unavailable").all()
+
+
+def test_free_fpl_refresh_writes_rich_player_snapshot(tmp_path, monkeypatch):
+    teams = [{"id": i, "name": f"Club {i}"} for i in range(1, 21)]
+    elements = []
+    for i in range(300):
+        elements.append({
+            "id": i + 1, "web_name": f"Player {i + 1}", "team": (i % 20) + 1,
+            "element_type": (i % 4) + 1, "minutes": 900, "total_points": i,
+            "event_points": i % 10, "now_cost": 50, "goals_scored": i % 5,
+            "assists": i % 4, "clean_sheets": i % 3, "saves": i % 7,
+            "bonus": i % 3, "expected_goals": "1.2", "expected_assists": "0.4",
+            "expected_goal_involvements": "1.6", "expected_goals_conceded": "2.1",
+            "ict_index": "20.0", "influence": "30.0", "creativity": "40.0",
+            "threat": "50.0", "status": "a", "chance_of_playing_next_round": 100,
+        })
+    monkeypatch.setattr(refresh, "RAW_DATA_DIR", tmp_path)
+    path = refresh.refresh_fpl({"teams": teams, "elements": elements}, season="2026-27")
+    result = pd.read_csv(path)
+    assert len(result) == 300
+    assert result["id"].is_unique
+    assert {"minutes", "goals_scored", "assists", "expected_goal_involvements", "ict_index"}.issubset(result.columns)
