@@ -123,13 +123,18 @@ def rate_players(players: pd.DataFrame) -> pd.DataFrame:
         frame[f"{column}_pct"] = frame.groupby("Position", dropna=False)[column].transform(_percentile)
         component_scores.append(f"{column}_pct")
     raw_score = frame[component_scores].mean(axis=1)
-    confidence = (minutes / 900.0).clip(0.0, 1.0)
+    has_minutes_data = "minutes" in players.columns and pd.to_numeric(players["minutes"], errors="coerce").notna().any()
+    confidence = (minutes / 900.0).clip(0.0, 1.0) if has_minutes_data else pd.Series(1.0, index=frame.index)
     frame["Player_Rating_Confidence"] = confidence.round(3)
     frame["Player_Performance_Rating"] = (50.0 + (raw_score - 50.0) * confidence).clip(0, 100).round(2)
     frame["FPL_Contribution_Rating"] = frame["Player_Performance_Rating"]
     frame["FPL_Event_Points"] = pd.to_numeric(
         frame.get("event_points", pd.Series(0, index=frame.index)), errors="coerce").fillna(0)
-    frame["Player_Rating_Basis"] = "Position-relative FPL production; descriptive, not predictive"
+    frame["Player_Rating_Basis"] = (
+        "Position-relative FPL per-90 metrics with minutes confidence; descriptive, not predictive"
+        if has_minutes_data else
+        "Legacy FPL total-points percentile; minutes unavailable; descriptive, not predictive"
+    )
     return frame.sort_values(["Club", "Position", "Player_Performance_Rating"],
                              ascending=[True, True, False]).reset_index(drop=True)
 
@@ -177,8 +182,13 @@ def build_dynamic_team_outputs(matches: pd.DataFrame, players: pd.DataFrame,
             squad_depth = float(squad_top["Player_Performance_Rating"].mean())
         else:
             squad_depth = 50.0
+        wins = sum(x == "W" for x in outcomes)
+        draws = sum(x == "D" for x in outcomes)
+        losses = sum(x == "L" for x in outcomes)
         team_rows.append({
-            "Squad": team, "MP": mp, "GF": gf, "GA": ga, "GF_per_match": gf / mp if mp else 0.0,
+            "Squad": team, "MP": mp, "W": wins, "D": draws, "L": losses,
+            "Pts": 3 * wins + draws, "GD": gf - ga, "GF": gf, "GA": ga,
+            "GF_per_match": gf / mp if mp else 0.0,
             "GA_per_match": ga / mp if mp else 0.0, "Attacking_Strength": 50.0,
             "Midfield_Strength": pos_mean("MID", 3), "Defensive_Strength": pos_mean("DEF", 4),
             "Goalkeeping_Strength": pos_mean("GK", 1), "Squad_Depth_Score": squad_depth,
@@ -206,5 +216,6 @@ def build_dynamic_team_outputs(matches: pd.DataFrame, players: pd.DataFrame,
     strength["Defensive_Strength"] = _percentile(strength["GA_per_match"], higher_is_better=False).round(2)
     strength["Overall_Team_Strength"] = _percentile(strength["Elo_Rating"]).round(2)
     strength = strength.sort_values("Elo_Rating", ascending=False).reset_index(drop=True)
+    strength["Rk"] = np.arange(1, len(strength) + 1)
     form = pd.DataFrame(form_rows)
     return strength, form, current_players
