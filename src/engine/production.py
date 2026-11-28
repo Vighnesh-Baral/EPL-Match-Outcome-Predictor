@@ -83,6 +83,14 @@ def known_current_results(openfootball: pd.DataFrame, repo_log: pd.DataFrame, se
     log = repo_log[cols] if len(repo_log) else pd.DataFrame(columns=cols)
     merged = pd.concat([played, log], ignore_index=True)
     merged["Date"] = pd.to_datetime(merged["Date"])
+    # Reject conflicting source scores instead of silently selecting one.
+    for _, group in merged.groupby(["HomeTeam", "AwayTeam"], dropna=False):
+        scores = group[["FTHG", "FTAG"]].dropna().drop_duplicates()
+        if len(scores) > 1:
+            pairing = group.iloc[0]
+            raise ValueError(
+                f"Conflicting current-season results for {pairing['HomeTeam']} vs {pairing['AwayTeam']}."
+            )
     merged = merged.drop_duplicates(["HomeTeam", "AwayTeam"], keep="first").sort_values("Date")
     season_label = season or (str(openfootball["Season"].iloc[0]) if "Season" in openfootball.columns and len(openfootball) else current_season_label())
     merged["Season"] = season_label
@@ -135,6 +143,8 @@ def _build_current_state(hist: pd.DataFrame, current_results: pd.DataFrame | Non
     if current_results is not None and len(current_results):
         live = current_results.copy()
         live["Date"] = pd.to_datetime(live["Date"], errors="coerce")
+        if "Season" not in live.columns:
+            live["Season"] = current_season
         frames.append(live)
     teams = set()
     try:
@@ -216,7 +226,7 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
         "validation_period": ["2022-23", "2023-24"], "test_period": ["2024-25", "2025-26"], "test_matches": 760,
         "test_metrics": _test_metrics_for_ui(), "disclaimer": DISCLAIMER,
     }
-    bundle = {"metadata": metadata, "engine": ProductionEngine(models, dc, engine, as_of, metadata)}
+    bundle = {"metadata": metadata, "engine": ProductionEngine(models, dc, feature_engine, as_of, metadata)}
     if save:
         _save_bundle(bundle)
     return bundle
