@@ -9,6 +9,7 @@ No manual home-advantage or draw adjustment is applied anywhere.
 from __future__ import annotations
 
 import json
+import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -29,7 +30,7 @@ from src.engine.models import ClassifierModel, SeparateGoalModels, logistic_fact
 
 VERSION = "3.0"
 MODEL_FILE = MODELS_DIR / "pitchiq_v30.joblib"
-ENSEMBLE_NAME = "PitchIQ v2.5 Ensemble"
+ENSEMBLE_NAME = "PitchIQ v3.0 Ensemble (v2.5 prediction recipe)"
 ML_MODELS = ("elo_lr", "lr_core", "lr_full", "random_forest", "xgboost")
 GOAL_MODELS = ("goal_poisson", "dixon_coles")
 DISCLAIMER = ("Probabilities come from a statistical ensemble trained on 2016-2026 Premier League results. "
@@ -62,6 +63,17 @@ class ProductionEngine:
         return {"probs": probs, "components": components,
                 "lambda_home": float((lam_gp[0][0] + lam_dc[0]) / 2), "lambda_away": float((lam_gp[1][0] + lam_dc[1]) / 2),
                 "features": row.iloc[0].to_dict()}
+
+
+
+def _data_signature(frame: pd.DataFrame) -> str:
+    """Stable hash of match identity and outcomes for model-cache invalidation."""
+    columns = [c for c in ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR", "Season"] if c in frame.columns]
+    stable = frame[columns].copy() if columns else frame.copy()
+    if {"Date", "HomeTeam", "AwayTeam"}.issubset(stable.columns):
+        stable = stable.sort_values(["Date", "HomeTeam", "AwayTeam"]).reset_index(drop=True)
+    payload = stable.astype(str).to_csv(index=False).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
 
 
 def known_current_results(openfootball: pd.DataFrame, repo_log: pd.DataFrame, season: str | None = None) -> pd.DataFrame:
@@ -146,6 +158,8 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
         "ensemble_members": list(MODEL_ORDER), "ensemble_weights": {n: 1 / len(MODEL_ORDER) for n in MODEL_ORDER},
         "feature_columns": FEATURE_COLUMNS, "rating_params": RatingParams().to_dict(), "frozen_hyperparameters": FROZEN,
         "training_matches": int(len(hist)), "supervised_training_rows": int(len(train_rows)),
+        "historical_data_signature": _data_signature(hist),
+        "current_results_signature": _data_signature(current_results if current_results is not None else pd.DataFrame()),
         "training_start": str(hist["Date"].min().date()), "training_end": str(hist["Date"].max().date()),
         "partial_current_season_results_excluded_from_training": True,
         "state_includes_current_season_matches": int(len(current_results)) if current_results is not None else 0,
@@ -195,6 +209,8 @@ def load_or_train_model(historical: pd.DataFrame | None = None, current_results:
     if bundle is not None:
         meta = bundle.get("metadata", {})
         if (meta.get("version") == VERSION and meta.get("training_matches") == len(hist)
+                and meta.get("historical_data_signature") == _data_signature(hist)
+                and meta.get("current_results_signature") == _data_signature(current_results)
                 and meta.get("state_includes_current_season_matches") == len(current_results)
                 and meta.get("sklearn_version") == sklearn.__version__ and meta.get("xgboost_version") == xgboost.__version__):
             return bundle
