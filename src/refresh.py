@@ -43,6 +43,24 @@ def _atomic_csv(frame: pd.DataFrame, path: Path) -> None:
 def refresh_openfootball(season: str, text: str | None = None) -> tuple[Path, Path]:
     content = text if text is not None else _request_text(RAW_URL.format(season=season))
     fixtures = parse_openfootball_text(content, season=season)
+    # Preserve already verified repository match-log results that the public
+    # schedule feed has not yet incorporated. Conflicts are rejected upstream.
+    try:
+        from src.data_loader import load_current_season_results
+        from src.engine.production import known_current_results
+        repo_log = load_current_season_results() if season == current_season_label() else pd.DataFrame()
+        merged_results = known_current_results(fixtures, repo_log, season=season)
+        fixture_index = {(row.HomeTeam, row.AwayTeam): idx for idx, row in fixtures.iterrows()}
+        for match in merged_results.itertuples(index=False):
+            idx = fixture_index.get((match.HomeTeam, match.AwayTeam))
+            if idx is None:
+                raise ValueError(f"Result has no matching scheduled fixture: {match.HomeTeam} vs {match.AwayTeam}.")
+            fixtures.loc[idx, "FTHG"] = float(match.FTHG)
+            fixtures.loc[idx, "FTAG"] = float(match.FTAG)
+            fixtures.loc[idx, "FTR"] = "H" if match.FTHG > match.FTAG else "A" if match.FTHG < match.FTAG else "D"
+            fixtures.loc[idx, "Played"] = True
+    except FileNotFoundError:
+        pass
     if len(fixtures) != 380:
         raise ValueError(f"Expected 380 Premier League fixtures for {season}; received {len(fixtures)}.")
     if fixtures[["HomeTeam", "AwayTeam"]].duplicated().any():
