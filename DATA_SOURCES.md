@@ -22,8 +22,8 @@
 
 | Source / service | Data or function | Cost and operating notes |
 |---|---|---|
-| **OpenFootball** (\`openfootball/england\`) | Current-season fixture schedule and completed scores | CC0/public-domain data; public raw GitHub file, no API key |
-| **Fantasy Premier League bootstrap feed** (\`fantasy.premierleague.com/api/bootstrap-static/\`) | Current player roster, minutes, goals, assists, expected goal involvement, ICT and related FPL fields | Public endpoint, no API key or subscription; unofficial endpoint with no availability guarantee |
+| **OpenFootball** (`openfootball/england`) | Current-season fixture schedule and completed scores | CC0/public-domain data; public raw GitHub file, no API key |
+| **Fantasy Premier League bootstrap feed** (`fantasy.premierleague.com/api/bootstrap-static/`) | Current player roster, minutes, goals, assists, expected goal involvement, ICT and related FPL fields | Public endpoint, no API key or subscription; unofficial endpoint with no availability guarantee |
 | **GitHub Actions** | Daily scheduled ingestion and repository snapshot commits | Uses the repository's GitHub Actions allowance; no separate scheduler subscription |
 | **Repository CSV snapshots** | Last known-good data, refresh status and reproducibility | No hosted database required for this implementation |
 
@@ -31,11 +31,13 @@ The refresh pipeline checks the full 380-fixture schedule and 20-club coverage,
 deduplicates match pairings, reconciles the already-validated repository result log,
 checks source score conflicts, and validates FPL roster identity and player IDs.
 Each CSV is written atomically only after validation. Provider failures are logged
-in \`refresh_status.json\`; the last valid snapshot remains available.
+in `refresh_status.json`; the last valid snapshot remains available.
 
 The FPL feed is supplementary, not a guaranteed public data contract. Its field
 coverage and availability can change. Player ratings derived from it are
 descriptive only; no current FPL snapshot is used as a historical training feature.
+The scheduled workflow becomes active after the V3 pull request is merged to `main`;
+the first live provider refresh has not yet been run from this feature branch.
 
 **Cost boundary:** the V3.0 code added here uses no paid football API, no paid database,
 and no paid scheduling service. GitHub Actions is subject to the repository/account
