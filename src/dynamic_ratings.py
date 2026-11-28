@@ -99,13 +99,16 @@ def rate_players(players: pd.DataFrame) -> pd.DataFrame:
     minutes = pd.to_numeric(frame.get("minutes", pd.Series(0, index=frame.index)), errors="coerce").fillna(0)
     frame["minutes"] = minutes
     per90_columns: list[str] = []
+    def numeric_column(name: str, default: float = 0.0) -> pd.Series:
+        return pd.to_numeric(frame[name], errors="coerce") if name in frame.columns else pd.Series(default, index=frame.index, dtype=float)
+
     for name, (source, _) in metric_specs.items():
         if name == "goal_involvement_per90":
-            goals = pd.to_numeric(frame.get("goals_scored", 0), errors="coerce")
-            assists = pd.to_numeric(frame.get("assists", 0), errors="coerce")
-            raw = goals.fillna(0) + assists.fillna(0)
+            goals = numeric_column("goals_scored").fillna(0)
+            assists = numeric_column("assists").fillna(0)
+            raw = goals + assists
         elif source in frame.columns:
-            raw = pd.to_numeric(frame[source], errors="coerce")
+            raw = numeric_column(source)
         else:
             continue
         column = name
@@ -114,7 +117,7 @@ def rate_players(players: pd.DataFrame) -> pd.DataFrame:
     if not per90_columns:
         # Backward-compatible fallback: existing static FPL snapshots have points,
         # but may not include minutes or advanced metrics.
-        frame["points_per90"] = pd.to_numeric(frame.get("total_points", 0), errors="coerce")
+        frame["points_per90"] = numeric_column("total_points")
         per90_columns = ["points_per90"]
     component_scores = []
     for column in per90_columns:
@@ -164,6 +167,8 @@ def build_dynamic_team_outputs(matches: pd.DataFrame, players: pd.DataFrame,
         last5_points = sum(3 if x == "W" else 1 if x == "D" else 0 for x in last5)
         roster = current_players[current_players["Club"] == team] if not current_players.empty else pd.DataFrame()
         def pos_mean(pos: str, n: int | None = None) -> float:
+            if roster.empty:
+                return 50.0
             subset = roster[roster["Position"] == pos].sort_values("Player_Performance_Rating", ascending=False)
             if n is not None:
                 subset = subset.head(n)
