@@ -20,13 +20,27 @@ def _season_directory(season: str):
 
 def _current_results(season: str) -> pd.DataFrame:
     directory = _season_directory(season)
-    candidates = [directory / "match_results.csv", directory / "match_results_2026_27.csv"]
-    path = next((candidate for candidate in candidates if candidate.exists()), None)
-    if path is None:
-        return pd.DataFrame(columns=["Season", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"])
-    matches = pd.read_csv(path)
-    matches["Season"] = season
-    return matches
+    refreshed = directory / "match_results.csv"
+    if refreshed.exists():
+        matches = pd.read_csv(refreshed)
+        matches["Season"] = season
+        return matches
+    # Before the first V3 refresh, union the cached public schedule with the
+    # already validated repository-only result log (2026/27 legacy snapshot).
+    try:
+        from src.data_sources.openfootball import load_openfootball_season
+        from src.engine.production import known_current_results
+        from src.data_loader import load_current_season_results
+        schedule = load_openfootball_season(season)
+        repo_log = load_current_season_results() if season == "2026-27" else pd.DataFrame()
+        return known_current_results(schedule, repo_log, season=season)
+    except FileNotFoundError:
+        legacy = directory / "match_results_2026_27.csv"
+        if legacy.exists():
+            matches = pd.read_csv(legacy)
+            matches["Season"] = season
+            return matches
+    return pd.DataFrame(columns=["Season", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"])
 
 
 def _current_players(season: str) -> pd.DataFrame:
