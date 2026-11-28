@@ -1,10 +1,11 @@
-"""Train and save the production model.
+"""Train and save the PitchIQ V3.0 production model.
 
-    python -m src.train            # PitchIQ v2.5 production ensemble (default)
-    python -m src.train --legacy   # retrain the archived v2.4 Random Forest + Poisson model
+    python -m src.train            # V3.0 production model (frozen V2.5 classifier recipe)
+    python -m src.train --legacy   # retrain the archived V2.4 Random Forest + Poisson model
 
-The v2.5 recipe and hyper-parameters are frozen (see reports/v25/); this command only refits them
-on all complete historical seasons and primes ratings with the known 2026/27 results.
+The V2.5 classifier recipe and hyper-parameters remain frozen pending a fresh
+chronological V3 evaluation. This command trains on complete historical seasons
+and primes live state with verified results from the detected current season.
 """
 from __future__ import annotations
 
