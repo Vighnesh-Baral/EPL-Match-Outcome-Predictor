@@ -27,15 +27,47 @@ SNAPSHOT_PATH = RAW_CURRENT_DIR / "snapshot_metadata_v24.json"  # v2.5 fallback
 def _season_data_dir() -> Path:
     season = current_season_label()
     return RAW_CURRENT_DIR if season == "2026-27" else RAW_DATA_DIR / season_directory_name(season)
+
+def _dynamic_feed_has_sufficient_coverage(fixtures: pd.DataFrame) -> bool:
+    """Avoid replacing a fuller standings snapshot with a partial results feed."""
+    if current_season_label() != "2026-27" or not STANDINGS_PATH.exists():
+        return True
+    if "Played" not in fixtures.columns:
+        return False
+    baseline = _read_csv(STANDINGS_PATH)
+    if not {"Squad", "MP"}.issubset(baseline.columns):
+        return False
+    baseline["Squad"] = baseline["Squad"].map(standardize_team_name)
+    baseline["MP"] = pd.to_numeric(baseline["MP"], errors="coerce")
+    expected = baseline.set_index("Squad")["MP"]
+    played = fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
+    completed = fixtures.loc[played]
+    counts = pd.Series(0, index=expected.index, dtype=int)
+    for team in completed["HomeTeam"].map(standardize_team_name):
+        if team in counts.index:
+            counts.loc[team] += 1
+    for team in completed["AwayTeam"].map(standardize_team_name):
+        if team in counts.index:
+            counts.loc[team] += 1
+    # The dynamic feed must contain at least as many verified appearances for
+    # every club as the existing full table snapshot, otherwise a partial table
+    # or re-simulation of already-played but missing-score games would result.
+    return bool(expected.notna().all() and (counts >= expected).all())
+
+
 MAX_GOALS = 10
 
 
 def load_remaining_fixtures() -> pd.DataFrame:
     """Load scheduled fixtures from the dynamic feed, retaining the v2.5 fallback."""
     generated = _season_data_dir() / "fixtures.csv"
-    if not generated.exists() and current_season_label() != "2026-27":
-        raise FileNotFoundError(f"Current-season fixture feed is not available: {generated}")
-    path = generated if generated.exists() else FIXTURES_PATH
+    use_dynamic = generated.exists()
+    if use_dynamic:
+        probe = _read_csv(generated)
+        use_dynamic = _dynamic_feed_has_sufficient_coverage(probe)
+    if not use_dynamic and current_season_label() != "2026-27":
+        raise FileNotFoundError(f"Current-season fixture feed is unavailable or incomplete: {generated}")
+    path = generated if use_dynamic else FIXTURES_PATH
     if not path.exists():
         raise FileNotFoundError(f"Remaining fixture schedule not found: {path}")
     fixtures = _read_csv(path)
@@ -84,11 +116,16 @@ def load_current_standings() -> pd.DataFrame:
     """Derive live standings from validated completed current-season fixtures."""
     fixture_path = _season_data_dir() / "fixtures.csv"
     if fixture_path.exists():
-        all_fixtures = _read_csv(fixture_path)
-        played = all_fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
-        schedule = all_fixtures.loc[played].copy()
-        clubs = sorted(set(all_fixtures["HomeTeam"].map(standardize_team_name)) |
-                       set(all_fixtures["AwayTeam"].map(standardize_team_name)))
+        probe = _read_csv(fixture_path)
+        if not _dynamic_feed_has_sufficient_coverage(probe):
+            fixture_path = Path("")
+        else:
+            all_fixtures = probe
+        if fixture_path != Path(""):
+            played = all_fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
+            schedule = all_fixtures.loc[played].copy()
+            clubs = sorted(set(all_fixtures["HomeTeam"].map(standardize_team_name)) |
+                           set(all_fixtures["AwayTeam"].map(standardize_team_name)))
         rows = {club: {"Squad": club, "MP": 0, "W": 0, "D": 0, "L": 0,
                        "GF": 0, "GA": 0, "GD": 0, "Pts": 0} for club in clubs}
         for match in schedule.itertuples(index=False):
