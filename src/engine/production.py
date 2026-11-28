@@ -126,29 +126,78 @@ def _test_metrics_for_ui() -> list[dict[str, Any]]:
     return rows
 
 
+
+def _build_current_state(hist: pd.DataFrame, current_results: pd.DataFrame | None,
+                        current_season: str) -> tuple[FeatureEngine, DixonColes, pd.Timestamp, pd.DataFrame]:
+    """Rebuild leakage-safe live feature state and Dixon-Coles state without fitting classifiers."""
+    frames = [hist.copy()]
+    season_teams = {str(s): set(g["HomeTeam"]) | set(g["AwayTeam"]) for s, g in hist.groupby("Season")}
+    if current_results is not None and len(current_results):
+        live = current_results.copy()
+        live["Date"] = pd.to_datetime(live["Date"], errors="coerce")
+        frames.append(live)
+    teams = set()
+    try:
+        from src.data_sources.openfootball import load_openfootball_season
+        schedule = load_openfootball_season(current_season)
+        teams = set(schedule["HomeTeam"]) | set(schedule["AwayTeam"])
+    except (FileNotFoundError, ValueError):
+        if current_results is not None and len(current_results):
+            teams = set(current_results["HomeTeam"]) | set(current_results["AwayTeam"])
+        else:
+            teams = set(TEAMS_2026_27)
+    season_teams[current_season] = teams
+    all_matches = pd.concat(frames, ignore_index=True, sort=False)
+    _, feature_engine = build_feature_table(all_matches, RatingParams(), season_teams=season_teams)
+    if feature_engine.season != current_season:
+        feature_engine.start_season(current_season, teams)
+    latest_match = pd.to_datetime(all_matches["Date"], errors="coerce").max()
+    as_of = pd.Timestamp(latest_match).normalize() + pd.Timedelta(days=1)
+    today = pd.Timestamp.now().normalize()
+    if today > as_of:
+        as_of = today
+    dc = DixonColes(DixonColesParams(
+        FROZEN["dixon_coles"]["half_life_days"], FROZEN["dixon_coles"]["ridge"]
+    )).fit(all_matches, as_of=as_of)
+    return feature_engine, dc, as_of, all_matches
+
+
+def _save_bundle(bundle: dict[str, Any]) -> None:
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = MODEL_FILE.with_suffix(".joblib.tmp")
+    joblib.dump(bundle, tmp)
+    tmp.replace(MODEL_FILE)
+
+
+def _refresh_saved_state(bundle: dict[str, Any], hist: pd.DataFrame,
+                         current_results: pd.DataFrame) -> dict[str, Any]:
+    """Refresh Elo/form/Poisson state after new results without retraining classifiers."""
+    metadata = dict(bundle["metadata"])
+    season = str(current_results["Season"].iloc[0]) if len(current_results) and "Season" in current_results.columns else current_season_label()
+    feature_engine, dc, as_of, all_matches = _build_current_state(hist, current_results, season)
+    metadata.update({
+        "current_season": season,
+        "current_results_signature": _data_signature(current_results),
+        "state_includes_current_season_matches": int(len(current_results)),
+        "state_as_of": str(as_of.date()),
+        "state_refreshed_at": pd.Timestamp.now(tz="UTC").isoformat(),
+    })
+    engine = ProductionEngine(bundle["engine"].models, dc, feature_engine, as_of, metadata)
+    refreshed = {"metadata": metadata, "engine": engine}
+    _save_bundle(refreshed)
+    return refreshed
+
+
 def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFrame | None = None,
                             season_teams_current: list[str] | None = None, save: bool = True) -> dict[str, Any]:
     """Fit the frozen v2.5 recipe on complete seasons and prime ratings with current-season results."""
     hist = historical.copy()
     hist["Date"] = pd.to_datetime(hist["Date"])
     last_complete = str(hist["Season"].max())
-    frames = [hist]
-    season_teams = {s: set(g["HomeTeam"]) | set(g["AwayTeam"]) for s, g in hist.groupby("Season")}
     current_season = (str(current_results["Season"].iloc[0]) if current_results is not None and len(current_results) and "Season" in current_results.columns else current_season_label())
-    if current_results is not None and len(current_results):
-        frames.append(current_results)
-        season_teams[current_season] = set(season_teams_current or (set(current_results["HomeTeam"]) | set(current_results["AwayTeam"])) or TEAMS_2026_27)
-        try:
-            from src.data_sources.openfootball import load_openfootball_season
-            schedule = load_openfootball_season(current_season)
-            season_teams[current_season] = set(schedule["HomeTeam"]) | set(schedule["AwayTeam"])
-        except (FileNotFoundError, ValueError):
-            pass
-    all_matches = pd.concat(frames, ignore_index=True)
-    table, engine = build_feature_table(all_matches, RatingParams(), season_teams=season_teams)
+    feature_engine, dc, as_of, all_matches = _build_current_state(hist, current_results, current_season)
+    table, _ = build_feature_table(hist, RatingParams())
     models = _fit_models(table, last_complete)         # supervised fit uses complete seasons only
-    as_of = pd.Timestamp(all_matches["Date"].max()) + pd.Timedelta(days=1)
-    dc = DixonColes(DixonColesParams(FROZEN["dixon_coles"]["half_life_days"], FROZEN["dixon_coles"]["ridge"])).fit(all_matches, as_of=as_of)
     train_rows = table[(table["Season"] >= "2016-17") & (table["Season"] <= last_complete)]
     metadata = {
         "version": VERSION, "current_season": current_season, "sklearn_version": sklearn.__version__, "xgboost_version": xgboost.__version__,
@@ -163,15 +212,13 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
         "training_start": str(hist["Date"].min().date()), "training_end": str(hist["Date"].max().date()),
         "partial_current_season_results_excluded_from_training": True,
         "state_includes_current_season_matches": int(len(current_results)) if current_results is not None else 0,
+        "state_as_of": str(as_of.date()), "state_refreshed_at": pd.Timestamp.now(tz="UTC").isoformat(),
         "validation_period": ["2022-23", "2023-24"], "test_period": ["2024-25", "2025-26"], "test_matches": 760,
         "test_metrics": _test_metrics_for_ui(), "disclaimer": DISCLAIMER,
     }
     bundle = {"metadata": metadata, "engine": ProductionEngine(models, dc, engine, as_of, metadata)}
     if save:
-        MODELS_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = MODEL_FILE.with_suffix(".joblib.tmp")
-        joblib.dump(bundle, tmp)
-        tmp.replace(MODEL_FILE)          # atomic: a crash can never leave a half-written artifact
+        _save_bundle(bundle)
     return bundle
 
 
@@ -208,10 +255,18 @@ def load_or_train_model(historical: pd.DataFrame | None = None, current_results:
             bundle = None
     if bundle is not None:
         meta = bundle.get("metadata", {})
-        if (meta.get("version") == VERSION and meta.get("training_matches") == len(hist)
-                and meta.get("historical_data_signature") == _data_signature(hist)
-                and meta.get("current_results_signature") == _data_signature(current_results)
-                and meta.get("state_includes_current_season_matches") == len(current_results)
-                and meta.get("sklearn_version") == sklearn.__version__ and meta.get("xgboost_version") == xgboost.__version__):
-            return bundle
+        compatible = (
+            meta.get("version") == VERSION
+            and meta.get("training_matches") == len(hist)
+            and meta.get("historical_data_signature") == _data_signature(hist)
+            and meta.get("sklearn_version") == sklearn.__version__
+            and meta.get("xgboost_version") == xgboost.__version__
+        )
+        if compatible:
+            if (meta.get("current_results_signature") == _data_signature(current_results)
+                    and meta.get("state_includes_current_season_matches") == len(current_results)):
+                return bundle
+            # Current results change after a matchday: refresh chronological state only.
+            # The supervised classifiers still use the exact same complete historical data.
+            return _refresh_saved_state(bundle, hist, current_results)
     return train_production_engine(hist, current_results)
