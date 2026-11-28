@@ -84,3 +84,18 @@ def test_free_fpl_refresh_writes_rich_player_snapshot(tmp_path, monkeypatch):
     assert len(result) == 300
     assert result["id"].is_unique
     assert {"minutes", "goals_scored", "assists", "expected_goal_involvements", "ict_index"}.issubset(result.columns)
+
+
+
+def test_api_cache_signature_changes_when_raw_snapshot_changes(tmp_path, monkeypatch):
+    from app import main as api
+
+    raw = tmp_path / "Raw"
+    raw.mkdir()
+    snapshot = raw / "fpl_live_players.csv"
+    snapshot.write_text("id,minutes\\n1,90\\n", encoding="utf-8")
+    monkeypatch.setattr(api, "RAW_DATA_DIR", raw)
+    before = api._raw_data_signature()
+    snapshot.write_text("id,minutes\\n1,180\\n", encoding="utf-8")
+    after = api._raw_data_signature()
+    assert before != after
