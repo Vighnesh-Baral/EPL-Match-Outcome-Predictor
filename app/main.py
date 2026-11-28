@@ -1,5 +1,6 @@
 from __future__ import annotations
 from pathlib import Path
+import json
 from functools import lru_cache
 from typing import Any
 
@@ -10,7 +11,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.team_strength_v3 import compute_team_strength
-from src.season import current_season_label
+from src.config import RAW_DATA_DIR
+from src.season import current_season_label, season_directory_name
 from src.h2h import get_head_to_head
 from src.predict import predict_match
 from src.historical_model import load_training_matches
@@ -74,6 +76,44 @@ def health():
                 "h2h_matches_available": d["historical_match_count"], "snapshot": d["snapshot"]}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.get("/api/data-health")
+def data_health():
+    """Report the last automated refresh without hiding stale or missing providers."""
+    season = current_season_label()
+    status_path = RAW_DATA_DIR / season_directory_name(season) / "refresh_status.json"
+    if not status_path.exists():
+        return {
+            "season": season.replace("-", "/"),
+            "status": "not_refreshed",
+            "last_successful_refresh": None,
+            "sources": {},
+            "message": "The V3 scheduled refresh has not run for this season yet.",
+        }
+    try:
+        payload = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {
+            "season": season.replace("-", "/"),
+            "status": "invalid_status_file",
+            "last_successful_refresh": None,
+            "sources": {},
+            "message": "The refresh status file could not be read.",
+        }
+    sources = payload.get("sources", {})
+    successful = [name for name, state in sources.items() if state.get("status") == "ok"]
+    failed = [name for name, state in sources.items() if state.get("status") != "ok"]
+    return {
+        "season": season.replace("-", "/"),
+        "status": "ok" if successful and not failed else "partial" if successful else "failed",
+        "started_at": payload.get("started_at"),
+        "completed_at": payload.get("completed_at"),
+        "last_successful_refresh": payload.get("completed_at") if successful else None,
+        "sources": sources,
+        "successful_sources": successful,
+        "failed_sources": failed,
+    }
 
 
 @app.get("/api/teams")
