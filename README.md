@@ -1,8 +1,54 @@
-# PitchIQ — Premier League Match Predictor (Version 2.5)
+# PitchIQ — Premier League Match Predictor (Version 3.0)
 
 PitchIQ estimates Home / Draw / Away probabilities for Premier League fixtures and powers a Match Predictor,
 Matchday Predictor, season Table Predictor, Team and Player Intelligence, Head-to-Head and Model Performance views.
 It is an independent project, not betting advice.
+
+
+## Version 3.0 — automated data and dynamic intelligence layer
+
+V3.0 upgrades the live data and team/player intelligence layers while preserving the
+V2.5 prediction recipe until a new chronological evaluation demonstrates a genuine
+out-of-sample improvement. The release does **not** claim a new accuracy result.
+
+- **Free scheduled ingestion:** GitHub Actions runs a daily refresh using OpenFootball
+  fixtures/results and the public Fantasy Premier League bootstrap feed. No paid API
+  key, paid database or paid scheduler is required.
+- **Validation before update:** fixture count, club coverage, duplicate pairings,
+  player IDs and source-score conflicts are checked before snapshots are replaced.
+  A failed provider does not overwrite its last known-good file.
+- **Season-aware fixtures and standings:** the table predictor reads the current
+  season's 380-fixture schedule and derives standings from completed, validated
+  results. The existing V2.5 snapshot remains a fallback until the first V3 refresh.
+- **Dynamic team intelligence:** the display rating now shares the prediction
+  FeatureEngine's season-regressed Elo state, current-season goals rates and recent
+  form. The rating changes as verified results arrive.
+- **Advanced player intelligence:** current FPL metrics are converted to
+  position-relative per-90 indices and shrunk toward a neutral prior when minutes
+  are limited. Older snapshots without minutes retain a clearly labelled total-points
+  percentile fallback.
+- **No unvalidated player feature leakage:** player and squad ratings remain
+  descriptive outputs; they are not injected into H/D/A probabilities until
+  historical player data can support leakage-safe walk-forward evaluation.
+- **No retraining every matchday:** new current-season results refresh the FeatureEngine
+  and Dixon-Coles state. Supervised classifiers are retrained only when the complete
+  historical training dataset or model/software version changes.
+
+### V3.0 evaluation status
+
+The production classifier recipe remains the frozen V2.5 seven-component ensemble.
+The published 760-match test metrics are therefore the **V2.5 baseline**, not a
+new V3.0 evaluation. V3.0 current-state updates have not yet been independently
+scored on a fresh untouched chronological test window. Do not interpret the version
+bump as evidence that accuracy has improved.
+
+### Free refresh workflow
+
+Run \`python -m src.refresh\` locally or dispatch **PitchIQ free data refresh** from
+GitHub Actions. The scheduled job runs once daily and writes:
+\`Data/Raw/<season>/fixtures.csv\`, \`match_results.csv\`, \`fpl_live_players.csv\` and
+\`refresh_status.json\`. The API exposes \`/api/data-health\` for provider status.
+
 
 ## Version 2.5 in one paragraph
 
