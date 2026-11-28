@@ -56,6 +56,16 @@ def load_remaining_fixtures() -> pd.DataFrame:
         raise ValueError("Fixture schedule contains missing matchday or club values.")
     if fixtures.duplicated(["Matchday", "HomeTeam", "AwayTeam"]).any():
         raise ValueError("Fixture schedule contains duplicate matchday fixtures.")
+    # Preserve the V2.5 precomputed remaining-fixture bundle until the first V3 refresh.
+    if path == FIXTURES_PATH and len(fixtures) == 280:
+        expected = set(TEAMS_2026_27)
+        found = set(fixtures["HomeTeam"]) | set(fixtures["AwayTeam"])
+        home_counts = fixtures["HomeTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
+        away_counts = fixtures["AwayTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
+        if found != expected or not (home_counts == 14).all() or not (away_counts == 14).all():
+            raise ValueError("Legacy remaining fixture schedule failed its 280 / 14-home / 14-away integrity check.")
+        return fixtures.sort_values(["Matchday", "Fixture"], kind="stable").reset_index(drop=True)
+
     all_teams = set(fixtures["HomeTeam"]) | set(fixtures["AwayTeam"])
     if len(fixtures) != 380 or len(all_teams) != 20:
         raise ValueError(f"Fixture schedule failed the 380-fixture / 20-club integrity check (rows={len(fixtures)}, clubs={len(all_teams)}).")
