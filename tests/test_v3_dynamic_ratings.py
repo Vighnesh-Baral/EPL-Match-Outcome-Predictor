@@ -23,7 +23,7 @@ def test_elo_updates_chronologically_and_returns_both_clubs():
 def test_player_rating_uses_minutes_confidence_and_position_groups():
     players = pd.DataFrame([
         {"id": 1, "player_name": "Forward A", "team_name": "Arsenal", "position_group": "FWD",
-         "minutes": 900, "total_points": 60, "goals_scored": 6, "assists": 2, "expected_goal_involvements": 7.0, "ict_index": 80},
+         "minutes": 900, "total_points": 110, "goals_scored": 10, "assists": 8, "expected_goal_involvements": 16.0, "ict_index": 150},
         {"id": 2, "player_name": "Forward B", "team_name": "Chelsea", "position_group": "FWD",
          "minutes": 90, "total_points": 10, "goals_scored": 1, "assists": 0, "expected_goal_involvements": 1.0, "ict_index": 10},
     ])
