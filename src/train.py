@@ -21,15 +21,20 @@ def main() -> None:
         bundle = train_and_save_model()
         print(json.dumps(bundle["metadata"], indent=2, default=str)[:2000])
         return
+    import pandas as pd
     from src.data_loader import load_current_season_results, load_historical_matches
     from src.data_sources.openfootball import load_openfootball_season
     from src.engine.production import MODEL_FILE, known_current_results, train_production_engine
-    current = known_current_results(load_openfootball_season("2026-27"), load_current_season_results())
+    from src.season import current_season_label
+
+    season = current_season_label()
+    repo_log = load_current_season_results() if season == "2026-27" else pd.DataFrame()
+    current = known_current_results(load_openfootball_season(season), repo_log, season=season)
     bundle = train_production_engine(load_historical_matches(), current)
     meta = bundle["metadata"]
     print(f"Saved {MODEL_FILE}")
     print(f"  version {meta['version']} | members {meta['ensemble_members']}")
-    print(f"  supervised rows {meta['supervised_training_rows']} | state primed with {meta['state_includes_current_season_matches']} known 2026/27 results")
+    print(f"  supervised rows {meta['supervised_training_rows']} | state primed with {meta['state_includes_current_season_matches']} known verified {meta['current_season']} results")
 
 
 if __name__ == "__main__":
