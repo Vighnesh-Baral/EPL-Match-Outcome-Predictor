@@ -2,6 +2,7 @@ from __future__ import annotations
 from pathlib import Path
 import json
 from functools import lru_cache
+import os
 from typing import Any
 
 import pandas as pd
@@ -25,17 +26,68 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / 'assets'), name="assets")
 
 
-@lru_cache(maxsize=1)
+_DATA_CACHE: dict[str, Any] | None = None
+_DATA_CACHE_SIGNATURE: tuple | None = None
+
+
+def _raw_data_signature() -> tuple:
+    """Fingerprint raw data and model artifact so long-lived API workers refresh after ingestion."""
+    files = []
+    if RAW_DATA_DIR.exists():
+        files.extend(path for path in RAW_DATA_DIR.rglob("*") if path.is_file())
+    try:
+        from src.engine.production import MODEL_FILE
+        if MODEL_FILE.exists():
+            files.append(MODEL_FILE)
+    except ImportError:
+        pass
+    signature = []
+    for path in sorted(set(files), key=lambda item: str(item)):
+        try:
+            stat = path.stat()
+            signature.append((str(path), stat.st_mtime_ns, stat.st_size))
+        except OSError:
+            continue
+    return tuple(signature)
+
+
+def _clear_cached_data() -> None:
+    global _DATA_CACHE, _DATA_CACHE_SIGNATURE
+    _DATA_CACHE = None
+    _DATA_CACHE_SIGNATURE = None
+    from src.predict import _schedule_lookup
+    _schedule_lookup.cache_clear()
+    _remaining_predictions_for_signature.cache_clear()
+
+
 def get_data() -> dict[str, Any]:
+    """Cache loaded data until a raw snapshot or production model file changes."""
+    global _DATA_CACHE, _DATA_CACHE_SIGNATURE
+    signature = _raw_data_signature()
+    if _DATA_CACHE is not None and signature == _DATA_CACHE_SIGNATURE:
+        return _DATA_CACHE
+    if _DATA_CACHE_SIGNATURE is not None and signature != _DATA_CACHE_SIGNATURE:
+        from src.predict import _schedule_lookup
+        _schedule_lookup.cache_clear()
+        _remaining_predictions_for_signature.cache_clear()
+
     strength, form, players = compute_team_strength()
     matches = load_training_matches()
     model_bundle = load_or_train_model()
-    current_players = players
     snapshot = None
-    if "extracted_at" in current_players.columns and current_players["extracted_at"].notna().any():
-        snapshot = str(current_players["extracted_at"].dropna().iloc[0])
-    return {"strength": strength, "form": form, "players": players, "matches": matches,
-            "snapshot": snapshot, "historical_match_count": int(len(matches)), "model_bundle": model_bundle}
+    if "extracted_at" in players.columns and players["extracted_at"].notna().any():
+        snapshot = str(players["extracted_at"].dropna().iloc[0])
+    _DATA_CACHE = {
+        "strength": strength, "form": form, "players": players, "matches": matches,
+        "snapshot": snapshot, "historical_match_count": int(len(matches)),
+        "model_bundle": model_bundle,
+    }
+    _DATA_CACHE_SIGNATURE = signature
+    return _DATA_CACHE
+
+
+# Preserve the cache-clear hook used by tests and local development scripts.
+get_data.cache_clear = _clear_cached_data
 
 
 class PredictionRequest(BaseModel):
@@ -194,10 +246,15 @@ def overview():
 
 
 @lru_cache(maxsize=1)
-def get_remaining_fixture_predictions() -> dict[tuple[str, str], dict]:
-    """Cache all 280 season forecasts for repeated Monte Carlo run counts."""
+def _remaining_predictions_for_signature(signature: tuple) -> dict[tuple[str, str], dict]:
     d = get_data()
     return build_fixture_prediction_map(d["strength"], d["form"], d["matches"], d["model_bundle"])
+
+
+def get_remaining_fixture_predictions() -> dict[tuple[str, str], dict]:
+    """Rebuild cached fixture forecasts whenever the underlying data snapshots change."""
+    get_data()
+    return _remaining_predictions_for_signature(_DATA_CACHE_SIGNATURE or ())
 
 
 @app.get("/api/matchdays")
