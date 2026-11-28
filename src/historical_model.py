@@ -27,9 +27,11 @@ from src.config import (
     HOME_ADVANTAGE_FACTOR,
     MODELS_DIR,
     RAW_CURRENT_DIR,
+    RAW_DATA_DIR,
     SEASON_SAMPLE_WEIGHTS,
     standardize_team_name,
 )
+from src.season import current_season_label, season_directory_name
 from src.data_loader import DataValidationError, load_historical_matches, load_current_season_results, _read_csv
 
 FEATURE_COLUMNS = [
@@ -57,10 +59,40 @@ def _season_from_filename(filename: str) -> str:
 
 
 def load_training_matches() -> pd.DataFrame:
-    """Load 2015/16–2025/26 and an optional 2026/27 match log if supplied."""
+    """Load historical matches plus verified results for the detected current season."""
     past = load_historical_matches().copy()
-    current = load_current_season_results()
+    season = current_season_label()
+    season_dir = RAW_DATA_DIR / season_directory_name(season)
+    if season == "2026-27":
+        season_dir = RAW_CURRENT_DIR
+    refreshed = season_dir / "match_results.csv"
+    if refreshed.exists():
+        current = _read_csv(refreshed)
+    else:
+        current = pd.DataFrame()
+        try:
+            from src.data_sources.openfootball import load_openfootball_season
+            from src.engine.production import known_current_results
+            schedule = load_openfootball_season(season)
+            repo_log = load_current_season_results() if season == "2026-27" else pd.DataFrame()
+            current = known_current_results(schedule, repo_log, season=season)
+        except FileNotFoundError:
+            if season == "2026-27":
+                current = load_current_season_results()
     if not current.empty:
+        current = current.copy()
+        current["Date"] = pd.to_datetime(current["Date"], errors="coerce")
+        current["HomeTeam"] = current["HomeTeam"].map(standardize_team_name)
+        current["AwayTeam"] = current["AwayTeam"].map(standardize_team_name)
+        current["FTHG"] = pd.to_numeric(current["FTHG"], errors="coerce")
+        current["FTAG"] = pd.to_numeric(current["FTAG"], errors="coerce")
+        if "FTR" not in current.columns:
+            current["FTR"] = np.where(current["FTHG"] > current["FTAG"], "H",
+                                      np.where(current["FTHG"] < current["FTAG"], "A", "D"))
+        current["Season"] = season
+        current = current.dropna(subset=["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"])
+        current["FTR"] = current["FTR"].astype(str).str.upper().str.strip()
+        current = current[current["FTR"].isin(["H", "D", "A"])]
         past = pd.concat([past, current], ignore_index=True, sort=False)
     past = past.sort_values(["Date", "HomeTeam", "AwayTeam"], kind="stable").reset_index(drop=True)
     duplicate = past.duplicated(["Date", "HomeTeam", "AwayTeam"], keep=False)
