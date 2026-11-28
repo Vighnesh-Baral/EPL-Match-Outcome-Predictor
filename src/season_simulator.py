@@ -113,41 +113,56 @@ def load_remaining_fixtures() -> pd.DataFrame:
 
 
 def load_current_standings() -> pd.DataFrame:
-    """Derive live standings from validated completed current-season fixtures."""
+    """Use a validated complete feed, otherwise retain the best verified snapshot."""
     fixture_path = _season_data_dir() / "fixtures.csv"
     if fixture_path.exists():
-        probe = _read_csv(fixture_path)
-        if not _dynamic_feed_has_sufficient_coverage(probe):
-            fixture_path = Path("")
-        else:
-            all_fixtures = probe
-        if fixture_path != Path(""):
+        all_fixtures = _read_csv(fixture_path)
+        if _dynamic_feed_has_sufficient_coverage(all_fixtures):
             played = all_fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
             schedule = all_fixtures.loc[played].copy()
             clubs = sorted(set(all_fixtures["HomeTeam"].map(standardize_team_name)) |
                            set(all_fixtures["AwayTeam"].map(standardize_team_name)))
-        rows = {club: {"Squad": club, "MP": 0, "W": 0, "D": 0, "L": 0,
-                       "GF": 0, "GA": 0, "GD": 0, "Pts": 0} for club in clubs}
-        for match in schedule.itertuples(index=False):
-            home, away = standardize_team_name(match.HomeTeam), standardize_team_name(match.AwayTeam)
-            hg, ag = int(match.FTHG), int(match.FTAG)
-            h, a = rows[home], rows[away]
-            h["MP"] += 1; a["MP"] += 1
-            h["GF"] += hg; h["GA"] += ag; a["GF"] += ag; a["GA"] += hg
-            if hg > ag:
-                h["W"] += 1; a["L"] += 1; h["Pts"] += 3
-            elif hg < ag:
-                a["W"] += 1; h["L"] += 1; a["Pts"] += 3
-            else:
-                h["D"] += 1; a["D"] += 1; h["Pts"] += 1; a["Pts"] += 1
-        for row in rows.values():
-            row["GD"] = row["GF"] - row["GA"]
-        table = pd.DataFrame(rows.values())
-        table = table.sort_values(["Pts", "GD", "GF", "Squad"], ascending=[False, False, False, True]).reset_index(drop=True)
-        table["Rk"] = np.arange(1, len(table) + 1)
-        return table.sort_values("Squad").reset_index(drop=True)
+            rows = {
+                club: {"Squad": club, "MP": 0, "W": 0, "D": 0, "L": 0,
+                       "GF": 0, "GA": 0, "GD": 0, "Pts": 0}
+                for club in clubs
+            }
+            for match in schedule.itertuples(index=False):
+                home = standardize_team_name(match.HomeTeam)
+                away = standardize_team_name(match.AwayTeam)
+                hg, ag = int(match.FTHG), int(match.FTAG)
+                h, a = rows[home], rows[away]
+                h["MP"] += 1
+                a["MP"] += 1
+                h["GF"] += hg
+                h["GA"] += ag
+                a["GF"] += ag
+                a["GA"] += hg
+                if hg > ag:
+                    h["W"] += 1
+                    a["L"] += 1
+                    h["Pts"] += 3
+                elif hg < ag:
+                    a["W"] += 1
+                    h["L"] += 1
+                    a["Pts"] += 3
+                else:
+                    h["D"] += 1
+                    a["D"] += 1
+                    h["Pts"] += 1
+                    a["Pts"] += 1
+            for row in rows.values():
+                row["GD"] = row["GF"] - row["GA"]
+            table = pd.DataFrame(rows.values())
+            table = table.sort_values(
+                ["Pts", "GD", "GF", "Squad"],
+                ascending=[False, False, False, True],
+            ).reset_index(drop=True)
+            table["Rk"] = np.arange(1, len(table) + 1)
+            return table.sort_values("Squad").reset_index(drop=True)
+
     if current_season_label() != "2026-27":
-        raise FileNotFoundError(f"Current-season standings are not available: {fixture_path}")
+        raise FileNotFoundError(f"Current-season standings feed is unavailable or incomplete: {fixture_path}")
     if not STANDINGS_PATH.exists():
         raise FileNotFoundError(f"Current standings snapshot not found: {STANDINGS_PATH}")
     table = _read_csv(STANDINGS_PATH)
