@@ -2,7 +2,7 @@ name: PitchIQ free data refresh
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 23 * * *"
   workflow_dispatch:
 
 permissions:
