@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import standardize_team_name
+from src.engine.features import FeatureEngine, RatingParams, build_feature_table
 
 
 def _percentile(values: pd.Series, higher_is_better: bool = True) -> pd.Series:
@@ -145,7 +146,14 @@ def build_dynamic_team_outputs(matches: pd.DataFrame, players: pd.DataFrame,
     frame = _normalise_matches(matches)
     frame["Season"] = frame.get("Season", pd.Series("", index=frame.index)).astype(str)
     current = frame[frame["Season"] == season].copy()
-    elo = calculate_elo(frame)
+    season_teams = {str(label): set(group["HomeTeam"]) | set(group["AwayTeam"])
+                    for label, group in frame.groupby("Season")}
+    season_teams[season] = set(teams)
+    _, rating_engine = build_feature_table(frame, RatingParams(), season_teams=season_teams)
+    if rating_engine.season != season:
+        rating_engine.start_season(season, teams)
+    # Use the same season-regressed Elo state as the prediction FeatureEngine.
+    elo = dict(rating_engine.elo)
     current_players = rate_players(players) if not players.empty else players.copy()
 
     team_rows, form_rows = [], []
