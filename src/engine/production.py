@@ -19,15 +19,16 @@ import pandas as pd
 import sklearn
 import xgboost
 
-from src.config import MODELS_DIR, REPORTS_DIR, TEAMS_2026_27
+from src.config import MODELS_DIR, REPORTS_DIR, TEAMS_2026_27, RAW_DATA_DIR, RAW_CURRENT_DIR
+from src.season import current_season_label, season_directory_name
 from src.engine.backtest import CORE_COLUMNS, FROZEN, MODEL_ORDER, _weights
 from src.engine.dixon_coles import DixonColes, DixonColesParams
 from src.engine.features import FEATURE_COLUMNS, FeatureEngine, RatingParams, build_feature_table
 from src.engine.metrics import normalise_rows
 from src.engine.models import ClassifierModel, SeparateGoalModels, logistic_factory, rf_factory, xgb_factory
 
-VERSION = "2.5"
-MODEL_FILE = MODELS_DIR / "pitchiq_v25.joblib"
+VERSION = "3.0"
+MODEL_FILE = MODELS_DIR / "pitchiq_v30.joblib"
 ENSEMBLE_NAME = "PitchIQ v2.5 Ensemble"
 ML_MODELS = ("elo_lr", "lr_core", "lr_full", "random_forest", "xgboost")
 GOAL_MODELS = ("goal_poisson", "dixon_coles")
@@ -63,7 +64,7 @@ class ProductionEngine:
                 "features": row.iloc[0].to_dict()}
 
 
-def known_current_results(openfootball: pd.DataFrame, repo_log: pd.DataFrame) -> pd.DataFrame:
+def known_current_results(openfootball: pd.DataFrame, repo_log: pd.DataFrame, season: str | None = None) -> pd.DataFrame:
     """Union of match-level 2026/27 results from OpenFootball and the repo log (dedupe by pairing)."""
     cols = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"]
     played = openfootball[openfootball["Played"]][cols]
@@ -71,7 +72,8 @@ def known_current_results(openfootball: pd.DataFrame, repo_log: pd.DataFrame) ->
     merged = pd.concat([played, log], ignore_index=True)
     merged["Date"] = pd.to_datetime(merged["Date"])
     merged = merged.drop_duplicates(["HomeTeam", "AwayTeam"], keep="first").sort_values("Date")
-    merged["Season"] = "2026-27"
+    season_label = season or (str(openfootball["Season"].iloc[0]) if "Season" in openfootball.columns and len(openfootball) else current_season_label())
+    merged["Season"] = season_label
     return merged.reset_index(drop=True)
 
 
@@ -114,15 +116,22 @@ def _test_metrics_for_ui() -> list[dict[str, Any]]:
 
 def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFrame | None = None,
                             season_teams_current: list[str] | None = None, save: bool = True) -> dict[str, Any]:
-    """Fit all models on every complete historical season and prime ratings with 2026/27 results."""
+    """Fit the frozen v2.5 recipe on complete seasons and prime ratings with current-season results."""
     hist = historical.copy()
     hist["Date"] = pd.to_datetime(hist["Date"])
     last_complete = str(hist["Season"].max())
     frames = [hist]
     season_teams = {s: set(g["HomeTeam"]) | set(g["AwayTeam"]) for s, g in hist.groupby("Season")}
+    current_season = (str(current_results["Season"].iloc[0]) if current_results is not None and len(current_results) and "Season" in current_results.columns else current_season_label())
     if current_results is not None and len(current_results):
         frames.append(current_results)
-        season_teams["2026-27"] = set(season_teams_current or TEAMS_2026_27)
+        season_teams[current_season] = set(season_teams_current or (set(current_results["HomeTeam"]) | set(current_results["AwayTeam"])) or TEAMS_2026_27)
+        try:
+            from src.data_sources.openfootball import load_openfootball_season
+            schedule = load_openfootball_season(current_season)
+            season_teams[current_season] = set(schedule["HomeTeam"]) | set(schedule["AwayTeam"])
+        except (FileNotFoundError, ValueError):
+            pass
     all_matches = pd.concat(frames, ignore_index=True)
     table, engine = build_feature_table(all_matches, RatingParams(), season_teams=season_teams)
     models = _fit_models(table, last_complete)         # supervised fit uses complete seasons only
@@ -130,7 +139,7 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
     dc = DixonColes(DixonColesParams(FROZEN["dixon_coles"]["half_life_days"], FROZEN["dixon_coles"]["ridge"])).fit(all_matches, as_of=as_of)
     train_rows = table[(table["Season"] >= "2016-17") & (table["Season"] <= last_complete)]
     metadata = {
-        "version": VERSION, "sklearn_version": sklearn.__version__, "xgboost_version": xgboost.__version__,
+        "version": VERSION, "current_season": current_season, "sklearn_version": sklearn.__version__, "xgboost_version": xgboost.__version__,
         "model_name": "Elo/Logistic/RF/XGBoost classifiers", "ensemble_name": ENSEMBLE_NAME,
         "ml_probability_weight": len(ML_MODELS) / len(MODEL_ORDER), "poisson_probability_weight": len(GOAL_MODELS) / len(MODEL_ORDER),
         "home_advantage_factor": None,
@@ -154,15 +163,29 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
 
 def load_or_train_model(historical: pd.DataFrame | None = None, current_results: pd.DataFrame | None = None) -> dict[str, Any]:
     """Load the saved v2.5 bundle; retrain deterministically if data or libraries changed."""
-    from src.data_loader import load_historical_matches
+    from src.data_loader import load_historical_matches, load_current_season_results
     from src.data_sources.openfootball import load_openfootball_season
-    from src.data_loader import load_current_season_results
     hist = historical if historical is not None else load_historical_matches()
     if current_results is None:
+        season = current_season_label()
+        season_dir = RAW_DATA_DIR / season_directory_name(season)
+        if season == "2026-27":
+            season_dir = RAW_CURRENT_DIR
+        refreshed_results = season_dir / "match_results.csv"
+        if refreshed_results.exists():
+            current_results = pd.read_csv(refreshed_results)
+            current_results["Date"] = pd.to_datetime(current_results["Date"], errors="coerce")
+            current_results["Season"] = season
+        else:
+            current_results = load_current_season_results()
+            if len(current_results):
+                current_results = current_results.assign(Season=season)
         try:
-            current_results = known_current_results(load_openfootball_season("2026-27"), load_current_season_results())
+            schedule = load_openfootball_season(season)
+            current_results = known_current_results(schedule, current_results, season=season)
         except FileNotFoundError:
-            current_results = load_current_season_results().assign(Season="2026-27")
+            if len(current_results):
+                current_results["Season"] = season
     bundle = None
     if MODEL_FILE.exists():
         try:
