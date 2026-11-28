@@ -1,4 +1,4 @@
-"""PitchIQ v2.5 production engine: trains the frozen ensemble recipe and serves predictions.
+"""PitchIQ v3.0 production engine: refreshes live state and serves the frozen V2.5 recipe.
 
 Recipe (frozen before the final test, see reports/v25/):
   equal-weight average of 7 models -- Elo logistic, core logistic, full logistic,
@@ -127,7 +127,7 @@ def _test_metrics_for_ui() -> list[dict[str, Any]]:
     for name, m in data["metrics"].items():
         if name.startswith("Always-home"):
             continue
-        label = ENSEMBLE_NAME if "production recipe" in name else name.replace("  <- production recipe", "")
+        label = "V2.5 evaluated ensemble (frozen recipe)" if "production recipe" in name else name.replace("  <- production recipe", "")
         rows.append({"model": label, "accuracy": m["accuracy"], "log_loss": m["log_loss"], "brier_score": m["brier"],
                      "rps": m["rps"], "macro_f1": m["macro_f1"], "home_recall": m["home_recall"],
                      "draw_recall": m["draw_recall"], "away_recall": m["away_recall"]})
@@ -210,7 +210,7 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
     models = _fit_models(table, last_complete)         # supervised fit uses complete seasons only
     train_rows = table[(table["Season"] >= "2016-17") & (table["Season"] <= last_complete)]
     metadata = {
-        "version": VERSION, "current_season": current_season, "sklearn_version": sklearn.__version__, "xgboost_version": xgboost.__version__,
+        "version": VERSION, "prediction_recipe_version": "2.5.0", "evaluation_basis": "V2.5 frozen 760-match holdout; V3.0 live-state changes not yet independently evaluated.", "current_season": current_season, "sklearn_version": sklearn.__version__, "xgboost_version": xgboost.__version__,
         "model_name": "Elo/Logistic/RF/XGBoost classifiers", "ensemble_name": ENSEMBLE_NAME,
         "ml_probability_weight": len(ML_MODELS) / len(MODEL_ORDER), "poisson_probability_weight": len(GOAL_MODELS) / len(MODEL_ORDER),
         "home_advantage_factor": None,
