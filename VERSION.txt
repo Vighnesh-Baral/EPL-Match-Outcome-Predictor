@@ -1,1 +1,1 @@
-PitchIQ 2.5.0
+PitchIQ 3.0.0 — dynamic data and ratings; frozen V2.5 prediction recipe pending V3 re-evaluation.
