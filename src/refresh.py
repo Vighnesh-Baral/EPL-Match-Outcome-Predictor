@@ -68,7 +68,7 @@ def refresh_openfootball(season: str, text: str | None = None) -> tuple[Path, Pa
     return fixtures_path, results_path
 
 
-def refresh_fpl(payload: dict | None = None) -> Path:
+def refresh_fpl(payload: dict | None = None, season: str | None = None) -> Path:
     data = payload if payload is not None else _request_json(BOOTSTRAP_URL)
     if not isinstance(data, dict) or not isinstance(data.get("elements"), list) or not isinstance(data.get("teams"), list):
         raise ValueError("FPL bootstrap payload does not have the expected teams/elements arrays.")
@@ -100,7 +100,10 @@ def refresh_fpl(payload: dict | None = None) -> Path:
         raise ValueError(f"FPL roster failed validation: {len(frame)} players.")
     if frame[["id", "team_name", "position_group"]].isna().any().any():
         raise ValueError("FPL roster contains missing identity fields.")
-    path = RAW_CURRENT_DIR / "fpl_live_players.csv"
+    label = season or current_season_label()
+    directory = RAW_DATA_DIR / season_directory_name(label)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "fpl_live_players.csv"
     _atomic_csv(frame, path)
     return path
 
@@ -117,12 +120,14 @@ def run_refresh(season: str | None = None) -> dict:
     except Exception as exc:
         result["sources"]["openfootball"] = {"status": "error", "error": str(exc)}
     try:
-        path = refresh_fpl()
+        path = refresh_fpl(season=label)
         result["sources"]["fpl"] = {"status": "ok", "players_path": str(path), "players": int(len(pd.read_csv(path)))}
     except Exception as exc:
         result["sources"]["fpl"] = {"status": "error", "error": str(exc)}
 
-    status_path = RAW_CURRENT_DIR / "refresh_status.json"
+    status_dir = RAW_DATA_DIR / season_directory_name(label)
+    status_dir.mkdir(parents=True, exist_ok=True)
+    status_path = status_dir / "refresh_status.json"
     status_path.parent.mkdir(parents=True, exist_ok=True)
     result["completed_at"] = datetime.now(timezone.utc).isoformat()
     status_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
