@@ -116,6 +116,10 @@ def load_current_players() -> pd.DataFrame:
                     live[col] = pd.to_numeric(live[col], errors="coerce")
             live["total_points"] = live["total_points"].fillna(0.0)
             live["event_points"] = live["event_points"].fillna(0.0)
+            # FPL stores now_cost in tenths of a million; the application schema
+            # stores £m, matching the V2.5 snapshot convention.
+            if "now_cost" in live.columns:
+                live["now_cost"] = live["now_cost"] / 10.0
             if (live["team_name"].notna().all()
                     and set(live["team_name"]) == set(TEAMS_2026_27)
                     and live["position_group"].isin(["GK", "DEF", "MID", "FWD"]).all()):
