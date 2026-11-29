@@ -172,12 +172,12 @@ const NAV_GROUPS = [
   { label: 'ANALYSIS', items: [['Head to head', Activity], ['Model performance', BarChart3]] },
 ];
 
-function Sidebar({ active, setActive, onHome, open, onClose }) {
+function Sidebar({ active, setActive, onHome, open, onClose, dataHealth }) {
   return <><div className={`sidebar-backdrop ${open ? 'show' : ''}`} onClick={onClose} /><aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
     <div className="sidebar-top"><Brand onClick={onHome} /><button className="icon-button mobile-close" onClick={onClose}><X size={17} /></button></div>
     <button className="competition-switch" onClick={() => setActive('Overview')}><span className="competition-monogram">PL</span><span><b>Premier League</b><small>2026 / 27 season</small></span><ChevronDown size={15} /></button>
     <nav className="side-nav">{NAV_GROUPS.map(group => <div className="nav-group" key={group.label}><div className="nav-group-label">{group.label}</div>{group.items.map(([label, Icon]) => <button key={label} className={`nav-link ${active === label ? 'active' : ''}`} onClick={() => { setActive(label); onClose(); }}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{active === label && <i />}</button>)}</div>)}</nav>
-    <div className="sidebar-bottom"><div className="sidebar-status"><span className="pulse-dot"/><div><b>Data connection</b><small>API snapshot linked</small></div><Check size={14} /></div><div className="sidebar-foot"><span>PITCHIQ / 2.4</span><span>INDEPENDENT PROJECT</span></div></div>
+    <div className="sidebar-bottom"><div className={`sidebar-status ${dataHealth?.canonical_data_updated ? 'data-verified' : 'data-fallback'}`}><span className="pulse-dot"/><div><b>Data connection</b><small>{dataHealth?.canonical_data_updated ? 'League feed verified' : 'Last verified snapshot in use'}</small></div>{dataHealth?.canonical_data_updated ? <Check size={14}/> : <CircleHelp size={14}/>}</div><div className="sidebar-foot"><span>PITCHIQ / 3.0.1</span><span>INDEPENDENT PROJECT</span></div></div>
   </aside></>;
 }
 
@@ -205,7 +205,7 @@ function EmptyState({ title, text, action }) {
   return <div className="empty-state"><CircleHelp size={23} /><b>{title}</b><p>{text}</p>{action}</div>;
 }
 
-function Dashboard({ overview, teams, onNavigate, onPredict }) {
+function Dashboard({ overview, teams, onNavigate, onPredict, dataHealth }) {
   const [query, setQuery] = useState('');
   const sorted = useMemo(() => [...teams].sort((a, b) => Number(b.Overall_Team_Strength) - Number(a.Overall_Team_Strength)), [teams]);
   const pointsLeaders = useMemo(() => [...teams].sort((a, b) => Number(b.Pts) - Number(a.Pts)).slice(0, 5), [teams]);
@@ -215,7 +215,8 @@ function Dashboard({ overview, teams, onNavigate, onPredict }) {
   const latest = overview?.snapshot ? toDate(overview.snapshot) : 'Not available';
 
   return <div className="workspace-page">
-    <PageHeader eyebrow="LEAGUE INTELLIGENCE / 01" title="The bigger picture." subtitle="A current-season view of team strength, player data and historical match context." aside={<div className="snapshot-pill"><span className="pulse-dot"/><span><small>LAST DATA SNAPSHOT</small><b>{latest}</b></span></div>} />
+    <PageHeader eyebrow="LEAGUE INTELLIGENCE / 01" title="The bigger picture." subtitle="A current-season view of team strength, player data and historical match context." aside={<div className="snapshot-pill"><span className="pulse-dot"/><span><small>LAST VERIFIED PLAYER SNAPSHOT</small><b>{latest}</b></span></div>} />
+    {!dataHealth?.canonical_data_updated && <div className="data-health-notice"><b>Last verified league table retained.</b><span>{dataHealth?.message || 'A full fixtures and standings refresh has not been verified. PitchIQ will not calculate points from an incomplete result subset.'}</span></div>}
     <div className="workspace-hero-banner"><div className="workspace-hero-copy"><span className="banner-kicker">THE 2026 / 27 SEASON</span><h2>Numbers tell a story.<br /><em>Context tells you why.</em></h2><p>Track the league through ratings, form and model-derived match probabilities.</p><button className="button-dark button-small" onClick={() => onNavigate('Match predictor')}>Build a match forecast <ArrowRight size={15}/></button></div><div className="workspace-hero-image"><img src={HERO_IMAGE} onError={event => { event.currentTarget.style.display = 'none'; }} alt="Football player running into space"/><span>FOOTBALL INTELLIGENCE / PITCHIQ</span></div></div>
 
     <div className="stat-grid">
@@ -533,11 +534,11 @@ function ConnectionError({ error, onRetry }) {
   return <div className="connection-error"><div className="error-symbol"><Database size={24}/></div><Eyebrow>DATA CONNECTION</Eyebrow><h2>We couldn't reach the data engine.</h2><p>{error}</p><span>Start the FastAPI backend, then retry the connection.</span><button className="button-dark" onClick={onRetry}><RefreshCw size={15}/> Retry connection</button></div>;
 }
 
-function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileOpen, onClose, onRetry, error }) {
+function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileOpen, onClose, onRetry, error, dataHealth }) {
   let content;
   if (error) content = <ConnectionError error={error} onRetry={onRetry}/>;
   else if (!overview) content = <LoadingScreen/>;
-  else if (active === 'Overview') content = <Dashboard overview={overview} teams={teams} onNavigate={setActive}/>;
+  else if (active === 'Overview') content = <Dashboard overview={overview} teams={teams} onNavigate={setActive} dataHealth={dataHealth}/>;
   else if (active === 'Match predictor') content = <PredictorPage teams={teams}/>;
   else if (active === 'Matchday predictor') content = <MatchdayPredictorPage/>;
   else if (active === 'Table predictor') content = <TablePredictorPage/>;
@@ -545,7 +546,7 @@ function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileO
   else if (active === 'Player intelligence') content = <PlayerIntelligencePage teams={teams}/>;
   else if (active === 'Head to head') content = <HeadToHeadPage teams={teams}/>;
   else if (active === 'Model performance') content = <ModelPerformancePage overview={overview}/>;
-  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview}/>{content}</div></div>;
+  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose} dataHealth={dataHealth}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview}/>{content}</div></div>;
 }
 
 function App() {
@@ -554,20 +555,21 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [overview, setOverview] = useState(null);
   const [teams, setTeams] = useState([]);
+  const [dataHealth, setDataHealth] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   async function loadData() {
     setLoading(true); setError('');
     try {
-      const [o, t] = await Promise.all([getJSON('/api/overview'), getJSON('/api/teams')]);
-      setOverview(o); setTeams(t.teams || []);
+      const [o, t, health] = await Promise.all([getJSON('/api/overview'), getJSON('/api/teams'), getJSON('/api/data-health')]);
+      setOverview(o); setTeams(t.teams || []); setDataHealth(health);
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   }
   useEffect(() => { loadData(); }, []);
   function enterWorkspace() { setMode('workspace'); setActive('Overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   function goHome() { setMode('landing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  return mode === 'landing' ? <LandingPage overview={overview} teams={teams} onEnter={enterWorkspace}/> : <Workspace overview={loading ? null : overview} teams={teams} active={active} setActive={setActive} onHome={goHome} onMenu={() => setMobileOpen(true)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} onRetry={loadData} error={error}/>;
+  return mode === 'landing' ? <LandingPage overview={overview} teams={teams} onEnter={enterWorkspace}/> : <Workspace overview={loading ? null : overview} teams={teams} active={active} setActive={setActive} onHome={goHome} onMenu={() => setMobileOpen(true)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} onRetry={loadData} error={error} dataHealth={dataHealth}/>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
