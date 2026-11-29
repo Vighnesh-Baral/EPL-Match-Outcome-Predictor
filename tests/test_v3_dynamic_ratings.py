@@ -128,7 +128,7 @@ def test_fpl_fixture_refresh_writes_full_verified_standings(tmp_path, monkeypatc
     monkeypatch.setattr(refresh, "RAW_DATA_DIR", tmp_path)
     monkeypatch.setattr(refresh, "RAW_CURRENT_DIR", tmp_path / "2026_27")
 
-    fixture_path, results_path, standings_path = refresh.refresh_fpl_fixtures(
+    fixture_path, results_path, standings_path, score_crosschecks, summary_verified = refresh.refresh_fpl_fixtures(
         fixtures, clubs, season="2026-27"
     )
     canonical_fixtures = pd.read_csv(fixture_path)
@@ -138,6 +138,8 @@ def test_fpl_fixture_refresh_writes_full_verified_standings(tmp_path, monkeypatc
     assert len(canonical_fixtures) == 380
     assert len(results) == 380
     assert len(table) == 20
+    assert score_crosschecks == 0
+    assert summary_verified is True
     arsenal = table.set_index("Squad").loc["Club 1"]
     assert arsenal["MP"] == 38
     assert arsenal["W"] == 19
