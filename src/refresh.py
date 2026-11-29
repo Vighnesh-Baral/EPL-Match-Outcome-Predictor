@@ -13,7 +13,7 @@ import pandas as pd
 
 from src.config import RAW_CURRENT_DIR, RAW_DATA_DIR
 from src.data_sources.openfootball import RAW_URL, parse_openfootball_text
-from src.data_sources.fpl import BOOTSTRAP_URL
+from src.data_sources.fpl import BOOTSTRAP_URL, FIXTURES_URL
 from src.season import current_season_label, season_directory_name
 
 USER_AGENT = "PitchIQ/3.0 (open-data research project)"
@@ -79,8 +79,11 @@ def refresh_openfootball(season: str, text: str | None = None) -> tuple[Path, Pa
 
     current_dir = RAW_CURRENT_DIR if season_directory_name(season) == "2026_27" else RAW_DATA_DIR / season_directory_name(season)
     current_dir.mkdir(parents=True, exist_ok=True)
-    fixtures_path = current_dir / "fixtures.csv"
-    results_path = current_dir / "match_results.csv"
+    # OpenFootball is retained as an independent cross-check, not the canonical
+    # league table feed. Its partial current-season result coverage must not
+    # overwrite the trusted standings snapshot.
+    fixtures_path = current_dir / "fixtures_openfootball.csv"
+    results_path = current_dir / "match_results_openfootball.csv"
     _atomic_csv(fixtures, fixtures_path)
     played = fixtures[fixtures["Played"]].copy()
     _atomic_csv(played[["Season", "Matchday", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"]],
@@ -128,31 +131,223 @@ def refresh_fpl(payload: dict | None = None, season: str | None = None) -> Path:
     return path
 
 
+
+def refresh_fpl_fixtures(
+    payload: list[dict] | None = None,
+    team_rows: list[dict] | None = None,
+    season: str | None = None,
+    fallback_schedule: pd.DataFrame | None = None,
+) -> tuple[Path, Path, Path]:
+    """Refresh the canonical full-season fixture/results/standings from FPL.
+
+    The FPL public fixtures endpoint supplies all 380 scheduled fixtures and
+    completed scores. Team-level W/D/L/points are cross-checked against the
+    bootstrap-static teams array before any canonical file is replaced.
+    """
+    label = season or current_season_label()
+    fixtures_data = payload if payload is not None else _request_json(FIXTURES_URL)
+    if not isinstance(fixtures_data, list) or len(fixtures_data) != 380:
+        raise ValueError(f"FPL fixtures must contain 380 records; received {len(fixtures_data) if isinstance(fixtures_data, list) else 'invalid payload'}.")
+    if not isinstance(team_rows, list) or len(team_rows) != 20:
+        raise ValueError("FPL bootstrap teams must contain exactly 20 clubs.")
+
+    team_map = {int(team["id"]): str(team["name"]) for team in team_rows}
+    if len(team_map) != 20:
+        raise ValueError("FPL team IDs must be unique.")
+    short_team_map = {name: name for name in team_map.values()}
+    schedule_rounds: dict[tuple[str, str], int] = {}
+    if fallback_schedule is not None and len(fallback_schedule):
+        for row in fallback_schedule.itertuples(index=False):
+            if pd.notna(getattr(row, "Matchday", None)):
+                schedule_rounds[(str(row.HomeTeam), str(row.AwayTeam))] = int(row.Matchday)
+
+    rows = []
+    fixture_ids = set()
+    for fixture in fixtures_data:
+        fixture_id = int(fixture["id"])
+        if fixture_id in fixture_ids:
+            raise ValueError(f"FPL fixtures contains duplicate fixture ID {fixture_id}.")
+        fixture_ids.add(fixture_id)
+        home = team_map.get(int(fixture.get("team_h", -1)))
+        away = team_map.get(int(fixture.get("team_a", -1)))
+        if not home or not away or home == away:
+            raise ValueError(f"FPL fixture {fixture_id} has invalid club IDs.")
+        event = fixture.get("event")
+        if event is None:
+            event = schedule_rounds.get((home, away))
+        if event is None:
+            raise ValueError(f"FPL fixture {fixture_id} has no assigned matchday.")
+        kickoff = pd.to_datetime(fixture.get("kickoff_time"), errors="coerce", utc=True)
+        if pd.isna(kickoff):
+            raise ValueError(f"FPL fixture {fixture_id} has no valid kickoff time.")
+        finished = bool(fixture.get("finished", False))
+        home_score = pd.to_numeric(fixture.get("team_h_score"), errors="coerce")
+        away_score = pd.to_numeric(fixture.get("team_a_score"), errors="coerce")
+        played = finished and pd.notna(home_score) and pd.notna(away_score)
+        if finished and not played:
+            raise ValueError(f"FPL fixture {fixture_id} is marked finished but has no final score.")
+        result = None
+        if played:
+            result = "H" if home_score > away_score else "A" if home_score < away_score else "D"
+        rows.append({
+            "Season": label,
+            "Matchday": int(event),
+            "Fixture": fixture_id,
+            "Date": kickoff.tz_convert(None),
+            "HomeTeam": home,
+            "AwayTeam": away,
+            "FTHG": float(home_score) if played else pd.NA,
+            "FTAG": float(away_score) if played else pd.NA,
+            "FTR": result,
+            "Played": bool(played),
+            "Status": "Completed" if played else "Live" if bool(fixture.get("started", False)) else "Scheduled",
+            "Source": "FPL public fixtures endpoint",
+        })
+
+    frame = pd.DataFrame(rows).sort_values(["Matchday", "Date", "Fixture"]).reset_index(drop=True)
+    if frame.duplicated(["HomeTeam", "AwayTeam"]).any():
+        raise ValueError("FPL schedule contains duplicate home/away pairings.")
+    clubs = set(frame["HomeTeam"]) | set(frame["AwayTeam"])
+    if clubs != set(team_map.values()) or len(clubs) != 20:
+        raise ValueError("FPL fixtures do not cover the same 20 clubs as bootstrap-static.")
+    home_counts = frame["HomeTeam"].value_counts().reindex(sorted(clubs), fill_value=0)
+    away_counts = frame["AwayTeam"].value_counts().reindex(sorted(clubs), fill_value=0)
+    if not (home_counts == 19).all() or not (away_counts == 19).all():
+        raise ValueError("FPL fixtures failed the 19-home / 19-away club integrity check.")
+
+    played = frame[frame["Played"]].copy()
+    table_rows = []
+    for team in sorted(clubs):
+        home = played[played["HomeTeam"] == team].sort_values(["Date", "Fixture"])
+        away = played[played["AwayTeam"] == team].sort_values(["Date", "Fixture"])
+        appearances = []
+        for match in home.itertuples(index=False):
+            appearances.append((match.Date, int(match.Fixture), "W" if match.FTHG > match.FTAG else "L" if match.FTHG < match.FTAG else "D"))
+        for match in away.itertuples(index=False):
+            appearances.append((match.Date, int(match.Fixture), "W" if match.FTAG > match.FTHG else "L" if match.FTAG < match.FTHG else "D"))
+        appearances.sort(key=lambda item: (item[0], item[1]))
+        outcomes = [item[2] for item in appearances]
+        mp = len(outcomes)
+        wins, draws, losses = outcomes.count("W"), outcomes.count("D"), outcomes.count("L")
+        gf = int(home["FTHG"].sum() + away["FTAG"].sum())
+        ga = int(home["FTAG"].sum() + away["FTHG"].sum())
+        points = 3 * wins + draws
+        table_rows.append({
+            "Squad": team, "MP": mp, "W": wins, "D": draws, "L": losses,
+            "GF": gf, "GA": ga, "GD": gf - ga, "Pts": points,
+            "Pts/MP": points / mp if mp else 0.0,
+            "Last 5": " ".join(outcomes[-5:]),
+        })
+
+    table = pd.DataFrame(table_rows)
+    # Cross-check computed fixture totals against the FPL team standings summary.
+    summaries = {str(row["name"]): row for row in team_rows}
+    for row in table.itertuples(index=False):
+        source = summaries.get(row.Squad, {})
+        expected = {
+            "MP": source.get("played"), "W": source.get("win"),
+            "D": source.get("draw"), "L": source.get("loss"),
+            "Pts": source.get("points"),
+        }
+        for column, value in expected.items():
+            if value is not None and pd.notna(value) and int(value) != int(getattr(row, column)):
+                raise ValueError(
+                    f"FPL fixture/standings mismatch for {row.Squad}: {column} "
+                    f"fixtures={getattr(row, column)} bootstrap={int(value)}."
+                )
+    if (table["MP"].isna().any()
+            or not (table["W"] + table["D"] + table["L"]).equals(table["MP"])):
+        raise ValueError("Derived standings failed W/D/L consistency checks.")
+
+    table = table.merge(
+        pd.DataFrame([{"Squad": name, "Rk": int(row.get("position", 0) or 0)}
+                      for name, row in summaries.items()]),
+        on="Squad", how="left", validate="one_to_one",
+    )
+    if table["Rk"].isna().any() or (table["Rk"] <= 0).any():
+        table = table.sort_values(["Pts", "GD", "GF", "Squad"], ascending=[False, False, False, True])
+        table["Rk"] = range(1, len(table) + 1)
+    table = table.sort_values("Rk").reset_index(drop=True)
+    table["Last_Updated"] = datetime.now(timezone.utc).isoformat()
+
+    directory = RAW_DATA_DIR / season_directory_name(label)
+    directory.mkdir(parents=True, exist_ok=True)
+    fixture_path = directory / "fixtures.csv"
+    results_path = directory / "match_results.csv"
+    standings_path = directory / f"current_standings_{label.replace('-', '_')}.csv"
+    if label == "2026-27":
+        standings_path = RAW_CURRENT_DIR / "current_standings_2026_27.csv"
+    # Files are only replaced after all schedule and standings checks have passed.
+    _atomic_csv(frame, fixture_path)
+    _atomic_csv(
+        played[["Season", "Matchday", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR", "Source"]],
+        results_path,
+    )
+    _atomic_csv(table, standings_path)
+    return fixture_path, results_path, standings_path
+
+
 def run_refresh(season: str | None = None) -> dict:
     label = season or current_season_label()
     result = {"season": label, "started_at": datetime.now(timezone.utc).isoformat(), "sources": {}}
+    fallback_schedule = None
+    openfootball_fixture_path = None
     try:
-        fixtures, matches = refresh_openfootball(label)
-        result["sources"]["openfootball"] = {
-            "status": "ok", "fixtures_path": str(fixtures), "results_path": str(matches),
-            "fixtures": int(len(pd.read_csv(fixtures))), "played": int(len(pd.read_csv(matches))),
+        openfootball_fixture_path, openfootball_results_path = refresh_openfootball(label)
+        fallback_schedule = pd.read_csv(openfootball_fixture_path)
+        result["sources"]["openfootball_crosscheck"] = {
+            "status": "ok",
+            "fixtures": int(len(fallback_schedule)),
+            "played": int(len(pd.read_csv(openfootball_results_path))),
+            "canonical": False,
         }
     except Exception as exc:
-        result["sources"]["openfootball"] = {"status": "error", "error": str(exc)}
+        result["sources"]["openfootball_crosscheck"] = {"status": "error", "error": str(exc)}
+
+    bootstrap = None
     try:
-        path = refresh_fpl(season=label)
-        result["sources"]["fpl"] = {"status": "ok", "players_path": str(path), "players": int(len(pd.read_csv(path)))}
+        bootstrap = _request_json(BOOTSTRAP_URL)
+        player_path = refresh_fpl(bootstrap, season=label)
+        result["sources"]["fpl_players"] = {
+            "status": "ok", "players_path": str(player_path),
+            "players": int(len(pd.read_csv(player_path))),
+        }
     except Exception as exc:
-        result["sources"]["fpl"] = {"status": "error", "error": str(exc)}
+        result["sources"]["fpl_players"] = {"status": "error", "error": str(exc)}
+
+    try:
+        if bootstrap is None:
+            raise RuntimeError("FPL bootstrap is unavailable; cannot map fixture team IDs.")
+        fixtures_payload = _request_json(FIXTURES_URL)
+        fixture_path, results_path, standings_path = refresh_fpl_fixtures(
+            fixtures_payload, bootstrap["teams"], season=label,
+            fallback_schedule=fallback_schedule,
+        )
+        result["sources"]["fpl_fixtures_and_standings"] = {
+            "status": "ok",
+            "fixtures_path": str(fixture_path),
+            "results_path": str(results_path),
+            "standings_path": str(standings_path),
+            "fixtures": int(len(pd.read_csv(fixture_path))),
+            "played": int(len(pd.read_csv(results_path))),
+            "standings_verified_against_bootstrap": True,
+        }
+    except Exception as exc:
+        result["sources"]["fpl_fixtures_and_standings"] = {"status": "error", "error": str(exc)}
 
     status_dir = RAW_DATA_DIR / season_directory_name(label)
     status_dir.mkdir(parents=True, exist_ok=True)
     status_path = status_dir / "refresh_status.json"
-    status_path.parent.mkdir(parents=True, exist_ok=True)
     result["completed_at"] = datetime.now(timezone.utc).isoformat()
+    result["canonical_data_updated"] = (
+        result["sources"].get("fpl_fixtures_and_standings", {}).get("status") == "ok"
+    )
     status_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    if not any(source["status"] == "ok" for source in result["sources"].values()):
-        raise RuntimeError("All free data providers failed; retained last known-good snapshots.")
+    if not result["canonical_data_updated"]:
+        raise RuntimeError(
+            "Full FPL fixtures/standings refresh failed. Last known-good canonical "
+            "fixtures and standings were retained; see refresh_status.json."
+        )
     return result
 
 
