@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.team_strength_v3 import compute_team_strength
-from src.config import RAW_DATA_DIR
+from src.config import RAW_DATA_DIR, RAW_CURRENT_DIR
 from src.season import current_season_label, season_directory_name
 from src.h2h import get_head_to_head
 from src.predict import predict_match
@@ -134,13 +134,22 @@ def data_health():
     """Report the last automated refresh without hiding stale or missing providers."""
     season = current_season_label()
     status_path = RAW_DATA_DIR / season_directory_name(season) / "refresh_status.json"
+    metadata_path = RAW_CURRENT_DIR / "snapshot_metadata_v24.json"
+    snapshot_metadata = {}
+    if metadata_path.exists():
+        try:
+            snapshot_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            snapshot_metadata = {}
+    team_snapshot = snapshot_metadata.get("team_statistics_snapshot")
     if not status_path.exists():
         return {
             "season": season.replace("-", "/"),
             "status": "not_refreshed",
             "last_successful_refresh": None,
             "sources": {},
-            "message": "The V3 scheduled refresh has not run for this season yet.",
+            "team_statistics_snapshot": team_snapshot,
+            "message": "The full fixtures and standings refresh has not run for this season yet.",
         }
     try:
         payload = json.loads(status_path.read_text(encoding="utf-8"))
@@ -150,6 +159,7 @@ def data_health():
             "status": "invalid_status_file",
             "last_successful_refresh": None,
             "sources": {},
+            "team_statistics_snapshot": team_snapshot,
             "message": "The refresh status file could not be read.",
         }
     sources = payload.get("sources", {})
@@ -165,6 +175,7 @@ def data_health():
         "status": "ok" if canonical_data_updated else "partial" if successful else "failed",
         "canonical_data_updated": canonical_data_updated,
         "player_feed_updated": player_feed_updated,
+        "team_statistics_snapshot": team_snapshot,
         "started_at": payload.get("started_at"),
         "completed_at": payload.get("completed_at"),
         "last_successful_refresh": payload.get("completed_at") if canonical_data_updated else None,
@@ -242,6 +253,10 @@ def overview():
             "players": int(players["Player_ID"].nunique()),
             "historical_h2h_matches": d["historical_match_count"],
             "snapshot": snapshot,
+            "team_statistics_snapshot": (
+                json.loads((RAW_CURRENT_DIR / "snapshot_metadata_v24.json").read_text(encoding="utf-8")).get("team_statistics_snapshot")
+                if (RAW_CURRENT_DIR / "snapshot_metadata_v24.json").exists() else None
+            ),
             "highest_rated_team": str(strength.iloc[0]["Squad"]),
             "top_rating": float(strength.iloc[0]["Overall_Team_Strength"]),
             "model_type": d["model_bundle"]["metadata"]["ensemble_name"],
