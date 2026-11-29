@@ -20,7 +20,7 @@ from src.engine.production import load_or_train_model
 from src.season_simulator import get_matchday_predictions, simulate_final_table, load_remaining_fixtures, build_fixture_prediction_map
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-app = FastAPI(title="PitchIQ EPL Predictor", version="3.0.0", description="PitchIQ v3.0: leakage-safe Elo/Dixon-Coles/ML ensemble, probabilistic match forecasts, matchday predictions and Monte Carlo season table forecasts.")
+app = FastAPI(title="PitchIQ EPL Predictor", version="3.0.1", description="PitchIQ v3.0.1: leakage-safe Elo/Dixon-Coles/ML ensemble, probabilistic match forecasts, matchday predictions and Monte Carlo season table forecasts.")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / 'assets'), name="assets")
 
