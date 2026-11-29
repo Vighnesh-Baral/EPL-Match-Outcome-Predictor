@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.config import PROCESSED_DATA_DIR
+from src.config import PROCESSED_DATA_DIR, RAW_DATA_DIR, RAW_CURRENT_DIR
 from src.data_loader import load_current_season_results, load_historical_matches
 from src.dynamic_ratings import calculate_elo
-from src.season import current_season_label
+from src.season import current_season_label, season_directory_name
 from src.team_strength import compute_team_strength as compute_v25_team_strength
 
 
@@ -22,7 +22,10 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     # Keep Elo available as a separate diagnostic signal. It is not rescaled into
     # Overall_Team_Strength and therefore cannot force the top club to score 100.
     historical = load_historical_matches()
-    current = load_current_season_results()
+    season = current_season_label()
+    canonical_dir = RAW_CURRENT_DIR if season == "2026-27" else RAW_DATA_DIR / season_directory_name(season)
+    canonical_results = canonical_dir / "match_results.csv"
+    current = pd.read_csv(canonical_results) if canonical_results.exists() else load_current_season_results()
     matches = pd.concat([historical, current], ignore_index=True, sort=False)
     if len(matches) and {"Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"}.issubset(matches.columns):
         elo = calculate_elo(matches)
@@ -30,7 +33,6 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     else:
         strength["Elo_Rating"] = 1500.0
 
-    season = current_season_label()
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
     suffix = season.replace("-", "_")
     players.to_csv(PROCESSED_DATA_DIR / f"player_ratings_{suffix}.csv", index=False)
