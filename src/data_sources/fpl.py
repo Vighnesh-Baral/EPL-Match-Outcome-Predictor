@@ -15,6 +15,7 @@ from __future__ import annotations
 import pandas as pd
 
 BOOTSTRAP_URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
+FIXTURES_URL = "https://fantasy.premierleague.com/api/fixtures/"
 POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 
 
