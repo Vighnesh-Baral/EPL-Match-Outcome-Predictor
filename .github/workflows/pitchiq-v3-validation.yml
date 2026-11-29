@@ -33,3 +33,14 @@ jobs:
 
       - name: Run full regression suite
         run: python -m pytest -q
+
+      - name: Package PitchIQ V3.0 source archive
+        run: git archive --format=zip --prefix=PitchIQ_V3.0/ HEAD -o PitchIQ_V3.0.zip
+
+      - name: Upload PitchIQ V3.0 ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PitchIQ_V3.0
+          path: PitchIQ_V3.0.zip
+          if-no-files-found: error
+          retention-days: 7
