@@ -5,6 +5,7 @@ on:
     branches:
       - pitchiq-v3-free-data-foundation
       - pitchiq-v3.0.1-data-integrity-fix
+      - pitchiq-v3.0.1-data-integrity-fix
   pull_request:
     branches:
       - main
@@ -45,5 +46,27 @@ jobs:
           npm ci
           npm run build
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build V3 frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+
+      - name: Upload built frontend
+        uses: actions/upload-artifact@v4
+        with:
+          name: PitchIQ_V3.0.1_frontend_build
+          path: |
+            app/static/index.html
+            app/static/assets/
+          if-no-files-found: error
+          retention-days: 7
       - name: Run full regression suite
         run: python -m pytest -q
