@@ -7,6 +7,7 @@ import pandas as pd
 from src.config import PROCESSED_DATA_DIR, TEAMS_2026_27
 from src.data_loader import load_current_players, load_current_team_data, load_historical_matches
 from src.player_mapper import build_current_player_ratings
+from src.dynamic_ratings import rate_players
 
 
 def _numeric(series: pd.Series) -> pd.Series:
@@ -86,6 +87,20 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     teams = load_current_team_data()
     raw_players = load_current_players()
     players = build_current_player_ratings(raw_players)
+    # Keep the V2.5 composite team-strength methodology, but use the richer V3
+    # position-relative player index when the FPL feed provides minutes/metrics.
+    detailed = rate_players(raw_players)
+    detailed_cols = [
+        "Player_ID", "Player_Performance_Rating", "Player_Rating_Confidence",
+        "Player_Rating_Basis", "points_per90", "goal_involvement_per90",
+        "xgi_per90", "ict_per90",
+    ]
+    detailed = detailed[[column for column in detailed_cols if column in detailed.columns]]
+    players = players.merge(detailed, on="Player_ID", how="left", validate="one_to_one")
+    if "Player_Performance_Rating" in players.columns:
+        players["FPL_Contribution_Rating"] = players["Player_Performance_Rating"].combine_first(
+            players["FPL_Contribution_Rating"]
+        )
 
     if set(teams["Squad"]) != set(TEAMS_2026_27):
         raise ValueError("Team statistics do not cover the configured 20 clubs.")
