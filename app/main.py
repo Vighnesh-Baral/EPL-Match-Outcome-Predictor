@@ -183,7 +183,7 @@ def data_health():
         "successful_sources": successful,
         "failed_sources": failed,
         "message": (
-            "Full fixtures and league standings were verified against FPL."
+            "The full 380-fixture schedule passed integrity checks. League records are derived from FPL finished/finished-provisional scorelines."
             if canonical_data_updated else
             "The last verified league table and fixture snapshot is retained; the latest refresh did not pass full validation."
         ),
