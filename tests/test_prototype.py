@@ -55,8 +55,9 @@ def test_historical_feature_set_is_complete_and_finite():
     data = get_data()
     from src.historical_model import load_training_matches
     features = build_historical_features(load_training_matches())
-    assert len(features) == len(load_training_matches())
-    assert len(features) == 4191  # 4,180 historical fixtures + 11 current-season H2H rows
+    current_matches = load_training_matches()
+    assert len(features) == len(current_matches)
+    assert len(features) > len(load_historical_matches())
     assert np.isfinite(features[FEATURE_COLUMNS].to_numpy()).all()
     assert len(load_historical_matches()) == 4180
     assert data["model_bundle"]["metadata"]["training_matches"] == 4180

@@ -14,20 +14,69 @@ import math
 import numpy as np
 import pandas as pd
 
-from src.config import RAW_CURRENT_DIR, TEAMS_2026_27, standardize_team_name
+from src.config import RAW_CURRENT_DIR, RAW_DATA_DIR, TEAMS_2026_27, standardize_team_name
+from src.season import current_season_label, season_directory_name
 from src.data_loader import _read_csv
 from src.predict import predict_match
 
 FIXTURES_PATH = RAW_CURRENT_DIR / "fixtures_matchday_11_38.csv"
 STANDINGS_PATH = RAW_CURRENT_DIR / "current_standings_2026_27.csv"
-SNAPSHOT_PATH = RAW_CURRENT_DIR / "snapshot_metadata_v24.json"
+SNAPSHOT_PATH = RAW_CURRENT_DIR / "snapshot_metadata_v24.json"  # v2.5 fallback
+
+
+def _season_data_dir() -> Path:
+    season = current_season_label()
+    return RAW_CURRENT_DIR if season == "2026-27" else RAW_DATA_DIR / season_directory_name(season)
+
+def _dynamic_feed_has_sufficient_coverage(fixtures: pd.DataFrame) -> bool:
+    """Avoid replacing a fuller standings snapshot with a partial results feed."""
+    if current_season_label() != "2026-27" or not STANDINGS_PATH.exists():
+        return True
+    if "Played" not in fixtures.columns:
+        return False
+    baseline = _read_csv(STANDINGS_PATH)
+    if not {"Squad", "MP"}.issubset(baseline.columns):
+        return False
+    baseline["Squad"] = baseline["Squad"].map(standardize_team_name)
+    baseline["MP"] = pd.to_numeric(baseline["MP"], errors="coerce")
+    expected = baseline.set_index("Squad")["MP"]
+    played = fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
+    completed = fixtures.loc[played]
+    counts = pd.Series(0, index=expected.index, dtype=int)
+    for team in completed["HomeTeam"].map(standardize_team_name):
+        if team in counts.index:
+            counts.loc[team] += 1
+    for team in completed["AwayTeam"].map(standardize_team_name):
+        if team in counts.index:
+            counts.loc[team] += 1
+    # The dynamic feed must contain at least as many verified appearances for
+    # every club as the existing full table snapshot, otherwise a partial table
+    # or re-simulation of already-played but missing-score games would result.
+    return bool(expected.notna().all() and (counts >= expected).all())
+
+
 MAX_GOALS = 10
 
 
 def load_remaining_fixtures() -> pd.DataFrame:
-    if not FIXTURES_PATH.exists():
-        raise FileNotFoundError(f"Remaining fixture schedule not found: {FIXTURES_PATH}")
-    fixtures = _read_csv(FIXTURES_PATH)
+    """Load scheduled fixtures from the dynamic feed, retaining the v2.5 fallback."""
+    generated = _season_data_dir() / "fixtures.csv"
+    use_dynamic = generated.exists()
+    if use_dynamic:
+        probe = _read_csv(generated)
+        use_dynamic = _dynamic_feed_has_sufficient_coverage(probe)
+    if not use_dynamic and current_season_label() != "2026-27":
+        raise FileNotFoundError(f"Current-season fixture feed is unavailable or incomplete: {generated}")
+    path = generated if use_dynamic else FIXTURES_PATH
+    if not path.exists():
+        raise FileNotFoundError(f"Remaining fixture schedule not found: {path}")
+    fixtures = _read_csv(path)
+    if "Fixture" not in fixtures.columns:
+        fixtures = fixtures.copy()
+        fixtures["Fixture"] = np.arange(1, len(fixtures) + 1)
+    if "Status" not in fixtures.columns and "Played" in fixtures.columns:
+        played = fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
+        fixtures["Status"] = np.where(played, "Completed", "Scheduled")
     required = {"Matchday", "Fixture", "HomeTeam", "AwayTeam", "Status"}
     missing = required - set(fixtures.columns)
     if missing:
@@ -39,24 +88,81 @@ def load_remaining_fixtures() -> pd.DataFrame:
     fixtures["Status"] = fixtures["Status"].fillna("Scheduled").astype(str).str.strip().str.title()
     if fixtures[["Matchday", "HomeTeam", "AwayTeam"]].isna().any().any():
         raise ValueError("Fixture schedule contains missing matchday or club values.")
-    fixtures = fixtures[fixtures["Status"].str.lower() != "completed"].copy()
-    fixtures["Matchday"] = fixtures["Matchday"].astype(int)
     if fixtures.duplicated(["Matchday", "HomeTeam", "AwayTeam"]).any():
         raise ValueError("Fixture schedule contains duplicate matchday fixtures.")
-    expected = set(TEAMS_2026_27)
-    found = set(fixtures["HomeTeam"]) | set(fixtures["AwayTeam"])
-    if found != expected:
-        raise ValueError(f"Fixture clubs do not match the 20-team league. Missing={sorted(expected-found)}; unexpected={sorted(found-expected)}")
-    # A double round-robin league must have 14 remaining home and away fixtures
-    # per club after ten matchdays have been played.
-    home_counts = fixtures["HomeTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
-    away_counts = fixtures["AwayTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
-    if len(fixtures) != 280 or not (home_counts == 14).all() or not (away_counts == 14).all():
-        raise ValueError("Remaining fixture schedule failed the 280-fixture / 14-home / 14-away integrity check.")
+    # Preserve the V2.5 precomputed remaining-fixture bundle until the first V3 refresh.
+    if path == FIXTURES_PATH and len(fixtures) == 280:
+        expected = set(TEAMS_2026_27)
+        found = set(fixtures["HomeTeam"]) | set(fixtures["AwayTeam"])
+        home_counts = fixtures["HomeTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
+        away_counts = fixtures["AwayTeam"].value_counts().reindex(TEAMS_2026_27, fill_value=0)
+        if found != expected or not (home_counts == 14).all() or not (away_counts == 14).all():
+            raise ValueError("Legacy remaining fixture schedule failed its 280 / 14-home / 14-away integrity check.")
+        return fixtures.sort_values(["Matchday", "Fixture"], kind="stable").reset_index(drop=True)
+
+    all_teams = set(fixtures["HomeTeam"]) | set(fixtures["AwayTeam"])
+    if len(fixtures) != 380 or len(all_teams) != 20:
+        raise ValueError(f"Fixture schedule failed the 380-fixture / 20-club integrity check (rows={len(fixtures)}, clubs={len(all_teams)}).")
+    home_counts = fixtures["HomeTeam"].value_counts().reindex(sorted(all_teams), fill_value=0)
+    away_counts = fixtures["AwayTeam"].value_counts().reindex(sorted(all_teams), fill_value=0)
+    if not (home_counts == 19).all() or not (away_counts == 19).all():
+        raise ValueError("Fixture schedule must contain 19 home and 19 away fixtures per club.")
+    fixtures = fixtures[fixtures["Status"].str.lower() != "completed"].copy()
+    fixtures["Matchday"] = fixtures["Matchday"].astype(int)
     return fixtures.sort_values(["Matchday", "Fixture"], kind="stable").reset_index(drop=True)
 
 
 def load_current_standings() -> pd.DataFrame:
+    """Use a validated complete feed, otherwise retain the best verified snapshot."""
+    fixture_path = _season_data_dir() / "fixtures.csv"
+    if fixture_path.exists():
+        all_fixtures = _read_csv(fixture_path)
+        if _dynamic_feed_has_sufficient_coverage(all_fixtures):
+            played = all_fixtures["Played"].astype(str).str.lower().isin({"true", "1", "yes"})
+            schedule = all_fixtures.loc[played].copy()
+            clubs = sorted(set(all_fixtures["HomeTeam"].map(standardize_team_name)) |
+                           set(all_fixtures["AwayTeam"].map(standardize_team_name)))
+            rows = {
+                club: {"Squad": club, "MP": 0, "W": 0, "D": 0, "L": 0,
+                       "GF": 0, "GA": 0, "GD": 0, "Pts": 0}
+                for club in clubs
+            }
+            for match in schedule.itertuples(index=False):
+                home = standardize_team_name(match.HomeTeam)
+                away = standardize_team_name(match.AwayTeam)
+                hg, ag = int(match.FTHG), int(match.FTAG)
+                h, a = rows[home], rows[away]
+                h["MP"] += 1
+                a["MP"] += 1
+                h["GF"] += hg
+                h["GA"] += ag
+                a["GF"] += ag
+                a["GA"] += hg
+                if hg > ag:
+                    h["W"] += 1
+                    a["L"] += 1
+                    h["Pts"] += 3
+                elif hg < ag:
+                    a["W"] += 1
+                    h["L"] += 1
+                    a["Pts"] += 3
+                else:
+                    h["D"] += 1
+                    a["D"] += 1
+                    h["Pts"] += 1
+                    a["Pts"] += 1
+            for row in rows.values():
+                row["GD"] = row["GF"] - row["GA"]
+            table = pd.DataFrame(rows.values())
+            table = table.sort_values(
+                ["Pts", "GD", "GF", "Squad"],
+                ascending=[False, False, False, True],
+            ).reset_index(drop=True)
+            table["Rk"] = np.arange(1, len(table) + 1)
+            return table.sort_values("Squad").reset_index(drop=True)
+
+    if current_season_label() != "2026-27":
+        raise FileNotFoundError(f"Current-season standings feed is unavailable or incomplete: {fixture_path}")
     if not STANDINGS_PATH.exists():
         raise FileNotFoundError(f"Current standings snapshot not found: {STANDINGS_PATH}")
     table = _read_csv(STANDINGS_PATH)
@@ -124,8 +230,8 @@ def _scoreline_distribution(prediction: dict) -> np.ndarray:
 
 def get_matchday_predictions(matchday: int, strength: pd.DataFrame, form: pd.DataFrame,
                              historical_matches: pd.DataFrame, model_bundle: dict) -> dict:
-    if matchday < 11 or matchday > 38:
-        raise ValueError("Matchday must be between 11 and 38.")
+    if matchday < 1 or matchday > 38:
+        raise ValueError("Matchday must be between 1 and 38.")
     fixtures = load_remaining_fixtures()
     selected = fixtures[fixtures["Matchday"] == matchday]
     if selected.empty:
@@ -153,7 +259,7 @@ def get_matchday_predictions(matchday: int, strength: pd.DataFrame, form: pd.Dat
     most_confident = max(items, key=lambda x: x["confidence_pct"])
     closest = min(items, key=lambda x: x["probability_margin_pct"])
     return {
-        "season": "2026/27", "matchday": matchday, "fixtures_count": len(items),
+        "season": current_season_label().replace("-", "/"), "matchday": matchday, "fixtures_count": len(items),
         "summary": summary, "most_confident_fixture": {
             "home_team": most_confident["home_team"], "away_team": most_confident["away_team"],
             "outcome": most_confident["prediction"]["predicted_outcome"], "confidence_pct": most_confident["confidence_pct"]},
@@ -263,7 +369,7 @@ def simulate_final_table(strength: pd.DataFrame, form: pd.DataFrame, historical_
     except (OSError, json.JSONDecodeError):
         source_date, results_through = None, 10
     return {
-        "season": "2026/27", "simulations": simulations, "seed": seed,
+        "season": current_season_label().replace("-", "/"), "simulations": simulations, "seed": seed,
         "standings_through_matchday": results_through,
         "team_statistics_snapshot": source_date,
         "fixtures_simulated": int(len(fixtures)),

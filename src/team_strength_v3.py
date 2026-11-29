@@ -5,8 +5,6 @@ snapshot for squad/player indices. The existing API dataframe contract is preser
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 
 from src.config import RAW_CURRENT_DIR, RAW_DATA_DIR, TEAMS_2026_27, PROCESSED_DATA_DIR
@@ -15,29 +13,43 @@ from src.dynamic_ratings import build_dynamic_team_outputs
 from src.season import current_season_label, season_directory_name
 
 
-def _current_results(season: str) -> pd.DataFrame:
+def _season_directory(season: str):
     directory = RAW_DATA_DIR / season_directory_name(season)
-    if season == "2026-27":
-        directory = RAW_CURRENT_DIR
-    candidates = [directory / "match_results.csv", directory / "match_results_2026_27.csv"]
-    path = next((candidate for candidate in candidates if candidate.exists()), None)
-    if path is None:
-        return pd.DataFrame(columns=["Season", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"])
-    matches = pd.read_csv(path)
-    matches["Season"] = season
-    return matches
+    return RAW_CURRENT_DIR if season == "2026-27" else directory
+
+
+def _current_results(season: str) -> pd.DataFrame:
+    directory = _season_directory(season)
+    refreshed = directory / "match_results.csv"
+    if refreshed.exists():
+        matches = pd.read_csv(refreshed)
+        matches["Season"] = season
+        return matches
+    # Before the first V3 refresh, union the cached public schedule with the
+    # already validated repository-only result log (2026/27 legacy snapshot).
+    try:
+        from src.data_sources.openfootball import load_openfootball_season
+        from src.engine.production import known_current_results
+        from src.data_loader import load_current_season_results
+        schedule = load_openfootball_season(season)
+        repo_log = load_current_season_results() if season == "2026-27" else pd.DataFrame()
+        return known_current_results(schedule, repo_log, season=season)
+    except FileNotFoundError:
+        legacy = directory / "match_results_2026_27.csv"
+        if legacy.exists():
+            matches = pd.read_csv(legacy)
+            matches["Season"] = season
+            return matches
+    return pd.DataFrame(columns=["Season", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"])
 
 
 def _current_players(season: str) -> pd.DataFrame:
-    directory = RAW_DATA_DIR / season_directory_name(season)
-    if season == "2026-27":
-        directory = RAW_CURRENT_DIR
-    live_path = directory / "fpl_live_players.csv"
+    live_path = _season_directory(season) / "fpl_live_players.csv"
     if live_path.exists():
         players = pd.read_csv(live_path)
         players["team_name"] = players["team_name"].astype(str)
         return players
-    # Keeps v2.5 static snapshots usable before the scheduled feed has run.
+    # Keeps existing v2.5 snapshots usable before the scheduled feed has run.
     return load_current_players()
 
 
@@ -62,10 +74,7 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     season = current_season_label()
     historical = load_historical_matches()
     current = _current_results(season)
-    if current.empty:
-        # Backward-compatible v2.5 completed-results path when no V3 refresh exists.
-        current = pd.DataFrame()
-    else:
+    if not current.empty:
         current["Date"] = pd.to_datetime(current["Date"], errors="coerce")
     matches = pd.concat([historical, current], ignore_index=True, sort=False)
     players = _current_players(season)

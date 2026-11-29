@@ -1,65 +1,42 @@
-"""Tests for PitchIQ Version 2.5 features, Dixon-Coles model, and Ensemble."""
+"""Regression tests for the active PitchIQ production feature engine.
+
+The old historical_model module remains as a V2.4 compatibility module. These
+tests target the V2.5/V3 production engine that the API actually serves.
+"""
 import numpy as np
 import pandas as pd
-from fastapi.testclient import TestClient
 
-from app.main import app, get_data
-from src.config import TEAMS_2026_27
-from src.dixon_coles import dixon_coles_outcome_probs, tau_adjustment
-from src.historical_model import FEATURE_COLUMNS, build_historical_features, load_or_train_model, load_training_matches
-from src.predict import predict_match
-from src.team_strength import compute_team_strength
+from src.engine.features import FEATURE_COLUMNS, build_feature_table
+from src.engine.models import outcome_probs_from_scores, score_matrix
+from src.engine.production import load_or_train_model
 
 
-def test_dixon_coles_math_properties():
-    # Sum of probabilities must be exactly 1.0
-    h, d, a = dixon_coles_outcome_probs(1.5, 1.2, rho=-0.12)
-    assert abs((h + d + a) - 1.0) < 1e-6
-    assert 0 < h < 1 and 0 < d < 1 and 0 < a < 1
-
-    # Low-scoring tau adjustments
-    tau_00 = tau_adjustment(0, 0, 1.5, 1.2, -0.12)
-    assert tau_00 > 1.0  # Boosts 0-0 draws when rho < 0
-    tau_11 = tau_adjustment(1, 1, 1.5, 1.2, -0.12)
-    assert tau_11 > 1.0  # Boosts 1-1 draws when rho < 0
-
-
-def test_v25_feature_set_columns_and_invariants():
+def test_production_feature_set_is_complete_and_pre_match():
     matches = pd.DataFrame([
-        {"Date": "2024-08-17", "Season": "2024-25", "HomeTeam": "Arsenal", "AwayTeam": "Chelsea", "FTHG": 2, "FTAG": 0, "FTR": "H", "HST": 5, "AST": 2},
-        {"Date": "2024-08-17", "Season": "2024-25", "HomeTeam": "Liverpool", "AwayTeam": "Everton", "FTHG": 1, "FTAG": 1, "FTR": "D", "HST": 4, "AST": 3},
-        {"Date": "2024-08-24", "Season": "2024-25", "HomeTeam": "Arsenal", "AwayTeam": "Liverpool", "FTHG": 3, "FTAG": 1, "FTR": "H", "HST": 6, "AST": 4},
+        {"Date": "2024-08-17", "Season": "2024-25", "HomeTeam": "Arsenal", "AwayTeam": "Chelsea", "FTHG": 2, "FTAG": 0, "HST": 5, "AST": 2},
+        {"Date": "2024-08-17", "Season": "2024-25", "HomeTeam": "Liverpool", "AwayTeam": "Everton", "FTHG": 1, "FTAG": 1, "HST": 4, "AST": 3},
+        {"Date": "2024-08-24", "Season": "2024-25", "HomeTeam": "Arsenal", "AwayTeam": "Liverpool", "FTHG": 3, "FTAG": 1, "HST": 6, "AST": 4},
     ])
-    features = build_historical_features(matches)
-    assert set(FEATURE_COLUMNS).issubset(set(features.columns))
+    features, _ = build_feature_table(matches)
+    assert set(FEATURE_COLUMNS).issubset(features.columns)
     assert np.isfinite(features[FEATURE_COLUMNS].to_numpy()).all()
-
-    # Pre-match Elo is assigned before post-match update
-    assert features.loc[0, "home_elo"] == 1500.0
-    assert features.loc[1, "home_elo"] == 1500.0
-    # Arsenal won on 2024-08-17, so their pre-match Elo on 2024-08-24 must be higher than 1500
-    assert features.loc[2, "home_elo"] > 1500.0
+    assert features.loc[0, "elo_home"] == 1500.0
+    assert features.loc[1, "elo_home"] == 1500.0
+    assert features.loc[2, "elo_home"] > 1500.0
 
 
-def test_v25_model_bundle_metadata():
+def test_scoreline_model_produces_normalised_outcome_probabilities():
+    joint = score_matrix(np.array([1.5, 0.8]), np.array([1.2, 1.4]), rho=-0.08)
+    assert np.allclose(joint.sum(axis=(1, 2)), 1.0)
+    probabilities = outcome_probs_from_scores(joint)
+    assert np.allclose(probabilities.sum(axis=1), 1.0)
+    assert (probabilities > 0).all()
+
+
+def test_served_model_bundle_identifies_v3_and_frozen_v25_recipe():
     bundle = load_or_train_model()
     metadata = bundle["metadata"]
-    assert metadata["version"] == "2.5.0"
-    assert "Ensemble" in metadata["ensemble_name"]
-    assert metadata["training_matches"] == 4180
-    assert len(metadata["feature_columns"]) == len(FEATURE_COLUMNS)
-    assert "dixon_coles_rho" in metadata
-
-
-def test_v25_prediction_output_integrity():
-    strength, form, _ = compute_team_strength()
-    matches = get_data()["matches"]
-    bundle = load_or_train_model()
-    result = predict_match("Manchester City", "Arsenal", strength, form, matches, bundle)
-    probs = result["probabilities"]
-    assert round(sum(probs.values()), 2) == 100.00
-    assert all(0 <= p <= 100 for p in probs.values())
-    assert result["expected_goals"]["home"] > 0
-    assert result["expected_goals"]["away"] > 0
-    assert "dixon_coles_rho" in result["model_components"]
-
+    assert metadata["version"] == "3.0"
+    assert metadata["prediction_recipe_version"] == "2.5.0"
+    assert "V2.5 frozen 760-match holdout" in metadata["evaluation_basis"]
+    assert len(metadata["ensemble_members"]) == 7
