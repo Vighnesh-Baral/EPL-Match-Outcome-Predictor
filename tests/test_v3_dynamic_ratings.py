@@ -99,3 +99,60 @@ def test_api_cache_signature_changes_when_raw_snapshot_changes(tmp_path, monkeyp
     snapshot.write_text("id,minutes\\n1,180\\n", encoding="utf-8")
     after = api._raw_data_signature()
     assert before != after
+
+
+
+def make_fpl_fixtures():
+    clubs = [{"id": index, "name": f"Club {index}", "position": index,
+              "played": 38, "win": 19, "draw": 0, "loss": 19, "points": 57}
+             for index in range(1, 21)]
+    fixtures = []
+    fixture_id = 1
+    for home in range(1, 21):
+        for away in range(1, 21):
+            if home == away:
+                continue
+            fixtures.append({
+                "id": fixture_id, "event": (fixture_id - 1) // 10 + 1,
+                "kickoff_time": "2026-08-01T12:00:00Z",
+                "team_h": home, "team_a": away,
+                "team_h_score": 1, "team_a_score": 0,
+                "finished": True, "started": True,
+            })
+            fixture_id += 1
+    return fixtures, clubs
+
+
+def test_fpl_fixture_refresh_writes_full_verified_standings(tmp_path, monkeypatch):
+    fixtures, clubs = make_fpl_fixtures()
+    monkeypatch.setattr(refresh, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(refresh, "RAW_CURRENT_DIR", tmp_path / "2026_27")
+
+    fixture_path, results_path, standings_path = refresh.refresh_fpl_fixtures(
+        fixtures, clubs, season="2026-27"
+    )
+    canonical_fixtures = pd.read_csv(fixture_path)
+    results = pd.read_csv(results_path)
+    table = pd.read_csv(standings_path)
+
+    assert len(canonical_fixtures) == 380
+    assert len(results) == 380
+    assert len(table) == 20
+    arsenal = table.set_index("Squad").loc["Club 1"]
+    assert arsenal["MP"] == 38
+    assert arsenal["W"] == 19
+    assert arsenal["L"] == 19
+    assert arsenal["Pts"] == 57
+    assert arsenal["GD"] == 0
+
+
+def test_fpl_fixture_refresh_rejects_partial_or_mismatched_table(tmp_path, monkeypatch):
+    fixtures, clubs = make_fpl_fixtures()
+    clubs[0]["played"] = 6
+    monkeypatch.setattr(refresh, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(refresh, "RAW_CURRENT_DIR", tmp_path / "2026_27")
+
+    with pytest.raises(ValueError, match="standings mismatch"):
+        refresh.refresh_fpl_fixtures(fixtures, clubs, season="2026-27")
+    assert not (tmp_path / "2026_27" / "fixtures.csv").exists()
+    assert not (tmp_path / "2026_27" / "current_standings_2026_27.csv").exists()
