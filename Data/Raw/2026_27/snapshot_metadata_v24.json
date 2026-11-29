@@ -1,8 +1,8 @@
 {
-  "version": "2.4",
+  "version": "3.0.1",
   "standings_through_matchday": 10,
   "matchday_10_results_source": "User-provided Matchday 10 results screenshot in project conversation",
-  "team_statistics_snapshot": "2026-11-04 (9 matches in FBref advanced team statistics and FPL player snapshots)",
+  "team_statistics_snapshot": "2026-11-04 (FBref advanced team statistics only; not refreshed by the free FPL feed)",
   "fixture_schedule_source": "Official Premier League 2026/27 fixture list, published 2026-10-19; fixture dates and times are subject to change",
   "fixture_rows": 280,
   "future_matchdays": [
@@ -35,5 +35,7 @@
     37,
     38
   ],
-  "important_limitation": "League standings and completed results are refreshed through Matchday 10. FBref advanced metrics and FPL player metrics remain at their 2026-11-04 snapshot and are not retroactively refreshed to Matchday 10."
+  "important_limitation": "FBref advanced team statistics (shots, possession, goalkeeper and defensive metrics) remain at 2026-11-04. Fixtures, completed results, league points and current FPL player metrics can be refreshed independently from the free FPL API.",
+  "fpl_player_snapshot": "Live FPL bootstrap snapshot; timestamp recorded in fpl_live_players.csv and refresh_status.json after a successful refresh",
+  "standings_source": "FPL fixtures endpoint (380 fixture validation); full standings derived from finished and finished-provisional scorelines"
 }
