@@ -295,6 +295,34 @@ def refresh_fpl_fixtures(
         ascending=[False, False, False, True],
     ).reset_index(drop=True)
     table["Rk"] = range(1, len(table) + 1)
+    # Never replace a fuller trusted standings snapshot with a partial
+    # result feed, even when the provider returned all 380 scheduled fixtures.
+    baseline_dir = RAW_CURRENT_DIR if label == "2026-27" else RAW_DATA_DIR / season_directory_name(label)
+    baseline_path = baseline_dir / f"current_standings_{label.replace('-', '_')}.csv"
+    if label == "2026-27":
+        baseline_path = RAW_CURRENT_DIR / "current_standings_2026_27.csv"
+    if baseline_path.exists():
+        baseline = pd.read_csv(baseline_path)
+        if not {"Squad", "MP"}.issubset(baseline.columns):
+            raise ValueError("Existing trusted standings snapshot lacks Squad/MP columns.")
+        baseline["Squad"] = baseline["Squad"].map(standardize_team_name)
+        baseline["MP"] = pd.to_numeric(baseline["MP"], errors="coerce")
+        if baseline["Squad"].duplicated().any() or baseline["MP"].isna().any():
+            raise ValueError("Existing trusted standings snapshot has invalid club/match counts.")
+        previous_mp = baseline.set_index("Squad")["MP"]
+        current_mp = table.set_index("Squad")["MP"]
+        missing_clubs = set(previous_mp.index) - set(current_mp.index)
+        behind = [
+            (club, int(current_mp.get(club, -1)), int(matches))
+            for club, matches in previous_mp.items()
+            if club not in current_mp.index or int(current_mp.loc[club]) < int(matches)
+        ]
+        if missing_clubs or behind:
+            raise ValueError(
+                "FPL fixture results are less complete than the last trusted standings "
+                f"snapshot (club, new MP, trusted MP): {behind[:5]}."
+            )
+
     table["Last_Updated"] = datetime.now(timezone.utc).isoformat()
 
     directory = RAW_DATA_DIR / season_directory_name(label)
