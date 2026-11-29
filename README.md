@@ -1,4 +1,4 @@
-# PitchIQ — Premier League Match Predictor (Version 3.0)
+# PitchIQ — Premier League Match Predictor (Version 3.0.1)
 
 PitchIQ estimates Home / Draw / Away probabilities for Premier League fixtures and powers a Match Predictor,
 Matchday Predictor, season Table Predictor, Team and Player Intelligence, Head-to-Head and Model Performance views.
@@ -152,6 +152,39 @@ The table simulator uses the most complete validated current-season standings an
 The default is 10,000 simulations; the API accepts 1,000–50,000. The 280 fixture predictions are cached in-process and reused when the simulation count changes. Outputs include expected points/records/goals, average finishing position, 10th–90th percentile finishing range, title probability, top-four/top-six probability, relegation probability and position distributions.
 
 The projected table is ordered by expected points, expected goal difference and expected goals scored. If the free feed is incomplete relative to the last trusted table snapshot, PitchIQ retains the fuller snapshot instead of silently simulating missing past results. The Premier League can use head-to-head criteria for certain exact ties; the current simulator does not resolve those rare residual ties through head-to-head mini-tables and instead uses deterministic club ordering. Interpret projections as distributions, not guaranteed final positions.
+
+
+## V3.0.1 data integrity correction
+
+The initial V3.0 implementation incorrectly used the partial current-season match log
+to calculate league points (60 match records were available, while the trusted table
+snapshot covered Matchday 10). It also replaced the V2.5 composite team index with a
+within-season Elo percentile, which forced the leading club to 100 and changed the
+score's meaning.
+
+V3.0.1 corrects both issues:
+
+- Team Intelligence uses the V2.5 composite rating methodology and scale again. The
+  richer FPL per-90 player index can update squad-contribution inputs; Elo remains a
+  separate diagnostic, not a percentile-rescaled replacement score.
+- League points and W/D/L are never derived from the partial OpenFootball log. The
+  full 380-fixture FPL endpoint is the canonical schedule/result source; fixtures and
+  standings are only replaced after identity, club coverage, home/away counts,
+  completed scorelines and available cross-checks pass validation.
+- Finished-provisional scorelines are included when a fixture has a score. Live or
+  unfinished fixtures are excluded from the standings.
+- If validation fails or a provider is unavailable, PitchIQ keeps the last verified
+  league snapshot rather than displaying a partial table.
+- /api/data-health separates player-feed freshness from full league-data validation.
+  The dashboard labels the last player snapshot and shows when the league is still
+  using a fallback snapshot.
+- The Vite frontend is rebuilt and the version footer now reads 3.0.1.
+
+**Freshness limitation:** the free feed can update fixtures, final scores, standings
+and FPL player metrics. The FBref advanced team-stat files (shots, possession,
+goalkeeper and defensive metrics) remain at their 2026-11-04 snapshot. They are
+explicitly identified in the UI and DATA_SOURCES.md; they are not falsely described
+as live.
 
 ## Run locally on Windows
 
