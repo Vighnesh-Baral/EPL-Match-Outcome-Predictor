@@ -226,7 +226,8 @@ def refresh_fpl_fixtures(
     openfootball_scores = {}
     if fallback_schedule is not None and len(fallback_schedule):
         for old in fallback_schedule.itertuples(index=False):
-            if bool(getattr(old, "Played", False)):
+            played_flag = str(getattr(old, "Played", False)).strip().lower() in {"true", "1", "yes"}
+            if played_flag:
                 key = (standardize_team_name(str(old.HomeTeam)), standardize_team_name(str(old.AwayTeam)))
                 openfootball_scores[key] = (int(old.FTHG), int(old.FTAG))
     score_crosschecks = 0
@@ -263,8 +264,12 @@ def refresh_fpl_fixtures(
     table = pd.DataFrame(table_rows)
     # Cross-check computed fixture totals against the FPL team standings summary.
     summaries = {standardize_team_name(str(row["name"])): row for row in team_rows}
-    summary_played_total = sum(int(row.get("played", 0) or 0) for row in team_rows)
-    summary_available = summary_played_total > 0
+    summary_fields = ("played", "win", "draw", "loss", "points")
+    summary_available = all(
+        all(row.get(field) is not None and pd.notna(row.get(field)) for field in summary_fields)
+        and int(row.get("played", 0) or 0) > 0
+        for row in team_rows
+    )
     for row in table.itertuples(index=False):
         source = summaries.get(row.Squad, {})
         expected = {
