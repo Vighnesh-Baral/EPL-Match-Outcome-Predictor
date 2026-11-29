@@ -156,10 +156,13 @@ def refresh_fpl_fixtures(
         raise ValueError("FPL team IDs must be unique.")
     short_team_map = {name: name for name in team_map.values()}
     schedule_rounds: dict[tuple[str, str], int] = {}
+    schedule_dates: dict[tuple[str, str], pd.Timestamp] = {}
     if fallback_schedule is not None and len(fallback_schedule):
         for row in fallback_schedule.itertuples(index=False):
+            key = (str(row.HomeTeam), str(row.AwayTeam))
             if pd.notna(getattr(row, "Matchday", None)):
-                schedule_rounds[(str(row.HomeTeam), str(row.AwayTeam))] = int(row.Matchday)
+                schedule_rounds[key] = int(row.Matchday)
+            schedule_dates[key] = pd.to_datetime(getattr(row, "Date", pd.NaT), errors="coerce")
 
     rows = []
     fixture_ids = set()
@@ -178,14 +181,15 @@ def refresh_fpl_fixtures(
         if event is None:
             raise ValueError(f"FPL fixture {fixture_id} has no assigned matchday.")
         kickoff = pd.to_datetime(fixture.get("kickoff_time"), errors="coerce", utc=True)
-        if pd.isna(kickoff):
-            raise ValueError(f"FPL fixture {fixture_id} has no valid kickoff time.")
+        fallback_date = schedule_dates.get((home, away), pd.NaT)
+        if pd.isna(kickoff) and pd.notna(fallback_date):
+            kickoff = pd.Timestamp(fallback_date).tz_localize("UTC") if pd.Timestamp(fallback_date).tzinfo is None else pd.Timestamp(fallback_date).tz_convert("UTC")
         finished = bool(fixture.get("finished", False))
         home_score = pd.to_numeric(fixture.get("team_h_score"), errors="coerce")
         away_score = pd.to_numeric(fixture.get("team_a_score"), errors="coerce")
         played = finished and pd.notna(home_score) and pd.notna(away_score)
-        if finished and not played:
-            raise ValueError(f"FPL fixture {fixture_id} is marked finished but has no final score.")
+        if finished and (not played or pd.isna(kickoff)):
+            raise ValueError(f"FPL fixture {fixture_id} is marked finished but lacks a final score or kickoff date.")
         result = None
         if played:
             result = "H" if home_score > away_score else "A" if home_score < away_score else "D"
@@ -193,7 +197,7 @@ def refresh_fpl_fixtures(
             "Season": label,
             "Matchday": int(event),
             "Fixture": fixture_id,
-            "Date": kickoff.tz_convert(None),
+            "Date": kickoff.tz_convert(None) if pd.notna(kickoff) else pd.NaT,
             "HomeTeam": home,
             "AwayTeam": away,
             "FTHG": float(home_score) if played else pd.NA,
