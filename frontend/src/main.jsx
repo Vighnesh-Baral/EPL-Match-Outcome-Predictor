@@ -181,8 +181,8 @@ function Sidebar({ active, setActive, onHome, open, onClose, dataHealth }) {
   </aside></>;
 }
 
-function Topbar({ active, onMenu, onHome, overview }) {
-  return <header className="app-topbar"><button className="icon-button menu-button" onClick={onMenu}><Menu size={18} /></button><div className="app-crumbs"><button onClick={onHome}>PitchIQ</button><ChevronRight size={13} /><b>{active}</b></div><div className="topbar-right"><span className="data-date"><CalendarDays size={14} /> Snapshot · {toDate(overview?.snapshot)}</span><span className="season-chip"><i /> 2026/27</span><div className="user-avatar">PI</div></div></header>;
+function Topbar({ active, onMenu, onHome, overview, dataHealth }) {
+  return <header className="app-topbar"><button className="icon-button menu-button" onClick={onMenu}><Menu size={18} /></button><div className="app-crumbs"><button onClick={onHome}>PitchIQ</button><ChevronRight size={13} /><b>{active}</b></div><div className="topbar-right"><span className="data-date"><CalendarDays size={14} /> Player snapshot · {toDate(overview?.snapshot)}</span><span className={`season-chip ${dataHealth?.canonical_data_updated ? "data-verified" : "data-fallback"}`}><i /> 2026/27 · {dataHealth?.canonical_data_updated ? "VERIFIED" : "FALLBACK"}</span><div className="user-avatar">PI</div></div></header>;
 }
 
 function PageHeader({ eyebrow, title, subtitle, aside }) {
@@ -546,7 +546,7 @@ function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileO
   else if (active === 'Player intelligence') content = <PlayerIntelligencePage teams={teams}/>;
   else if (active === 'Head to head') content = <HeadToHeadPage teams={teams}/>;
   else if (active === 'Model performance') content = <ModelPerformancePage overview={overview}/>;
-  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose} dataHealth={dataHealth}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview}/>{content}</div></div>;
+  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose} dataHealth={dataHealth}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview} dataHealth={dataHealth}/>{content}</div></div>;
 }
 
 function App() {
