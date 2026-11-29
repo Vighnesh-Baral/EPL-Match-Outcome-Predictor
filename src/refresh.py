@@ -16,7 +16,7 @@ from src.data_sources.openfootball import RAW_URL, parse_openfootball_text
 from src.data_sources.fpl import BOOTSTRAP_URL, FIXTURES_URL
 from src.season import current_season_label, season_directory_name
 
-USER_AGENT = "PitchIQ/3.0.1 (open-data research project)
+USER_AGENT = "PitchIQ/3.0.1 (open-data research project)"
 
 
 def _request_text(url: str, timeout: int = 30) -> str:
