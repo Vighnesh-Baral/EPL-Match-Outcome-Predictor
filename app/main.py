@@ -155,15 +155,27 @@ def data_health():
     sources = payload.get("sources", {})
     successful = [name for name, state in sources.items() if state.get("status") == "ok"]
     failed = [name for name, state in sources.items() if state.get("status") != "ok"]
+    canonical_data_updated = (
+        sources.get("fpl_fixtures_and_standings", {}).get("status") == "ok"
+        and payload.get("canonical_data_updated") is True
+    )
+    player_feed_updated = sources.get("fpl_players", {}).get("status") == "ok"
     return {
         "season": season.replace("-", "/"),
-        "status": "ok" if successful and not failed else "partial" if successful else "failed",
+        "status": "ok" if canonical_data_updated else "partial" if successful else "failed",
+        "canonical_data_updated": canonical_data_updated,
+        "player_feed_updated": player_feed_updated,
         "started_at": payload.get("started_at"),
         "completed_at": payload.get("completed_at"),
-        "last_successful_refresh": payload.get("completed_at") if successful else None,
+        "last_successful_refresh": payload.get("completed_at") if canonical_data_updated else None,
         "sources": sources,
         "successful_sources": successful,
         "failed_sources": failed,
+        "message": (
+            "Full fixtures and league standings were verified against FPL."
+            if canonical_data_updated else
+            "The last verified league table and fixture snapshot is retained; the latest refresh did not pass full validation."
+        ),
     }
 
 
