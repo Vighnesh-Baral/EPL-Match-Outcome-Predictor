@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - pitchiq-v3-free-data-foundation
+      - pitchiq-v3.0.1-data-integrity-fix
   pull_request:
     branches:
       - main
@@ -30,6 +31,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build V3 frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run build
 
       - name: Run full regression suite
         run: python -m pytest -q
