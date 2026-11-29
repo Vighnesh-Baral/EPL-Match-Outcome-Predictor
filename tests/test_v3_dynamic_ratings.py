@@ -215,3 +215,38 @@ def test_v3_team_adapter_preserves_v25_composite_rating_scale(tmp_path, monkeypa
     assert indexed.loc["Arsenal", "Overall_Team_Strength"] == pytest.approx(83.2)
     assert indexed.loc["Manchester City", "Overall_Team_Strength"] == pytest.approx(81.7)
     assert strength["Overall_Team_Strength"].max() < 100
+
+
+
+def test_fpl_fixture_refresh_never_replaces_fuller_trusted_table_with_partial_results(tmp_path, monkeypatch):
+    fixtures, clubs = make_fpl_fixtures()
+    for fixture in fixtures:
+        fixture["finished"] = False
+        fixture["finished_provisional"] = False
+        fixture["team_h_score"] = None
+        fixture["team_a_score"] = None
+    for club in clubs:
+        club["played"] = 0
+        club["win"] = 0
+        club["draw"] = 0
+        club["loss"] = 0
+        club["points"] = 0
+
+    raw_current = tmp_path / "2026_27"
+    raw_current.mkdir(parents=True)
+    pd.DataFrame([
+        {"Squad": f"Club {index}", "MP": 10}
+        for index in range(1, 21)
+    ]).to_csv(raw_current / "current_standings_2026_27.csv", index=False)
+
+    monkeypatch.setattr(refresh, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(refresh, "RAW_CURRENT_DIR", raw_current)
+
+    with pytest.raises(ValueError, match="less complete than the last trusted standings snapshot"):
+        refresh.refresh_fpl_fixtures(fixtures, clubs, season="2026-27")
+
+    assert not (raw_current / "fixtures.csv").exists()
+    assert not (raw_current / "match_results.csv").exists()
+    assert not (raw_current / "current_standings_2026_27.csv").empty
+    trusted = pd.read_csv(raw_current / "current_standings_2026_27.csv")
+    assert (trusted["MP"] == 10).all()
