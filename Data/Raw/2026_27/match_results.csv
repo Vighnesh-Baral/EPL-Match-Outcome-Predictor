@@ -1,0 +1,61 @@
+Season,Matchday,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR
+2026-27,1,2026-08-21,Arsenal,Coventry City,3.0,0.0,H
+2026-27,1,2026-08-22,Hull City,Manchester United,2.0,0.0,H
+2026-27,1,2026-08-22,Ipswich Town,Sunderland,2.0,1.0,H
+2026-27,1,2026-08-22,Nottingham Forest,Leeds United,0.0,1.0,A
+2026-27,1,2026-08-22,Everton,Crystal Palace,2.0,0.0,H
+2026-27,1,2026-08-22,Brentford,Tottenham Hotspur,3.0,0.0,H
+2026-27,1,2026-08-23,Manchester City,Bournemouth,2.0,1.0,H
+2026-27,1,2026-08-23,Brighton,Aston Villa,4.0,0.0,H
+2026-27,1,2026-08-23,Newcastle United,Liverpool,2.0,2.0,D
+2026-27,1,2026-08-24,Fulham,Chelsea,2.0,3.0,A
+2026-27,2,2026-08-28,Crystal Palace,Manchester City,1.0,4.0,A
+2026-27,2,2026-08-29,Liverpool,Nottingham Forest,2.0,2.0,D
+2026-27,2,2026-08-29,Bournemouth,Everton,1.0,1.0,D
+2026-27,2,2026-08-29,Coventry City,Hull City,0.0,1.0,A
+2026-27,2,2026-08-29,Tottenham Hotspur,Newcastle United,0.0,2.0,A
+2026-27,2,2026-08-30,Sunderland,Fulham,1.0,0.0,H
+2026-27,2,2026-08-30,Chelsea,Brighton,4.0,3.0,H
+2026-27,2,2026-08-30,Leeds United,Brentford,1.0,1.0,D
+2026-27,2,2026-08-30,Manchester United,Ipswich Town,5.0,2.0,H
+2026-27,2,2026-08-31,Aston Villa,Arsenal,0.0,1.0,A
+2026-27,3,2026-09-04,Ipswich Town,Liverpool,0.0,2.0,A
+2026-27,3,2026-09-05,Newcastle United,Bournemouth,2.0,2.0,D
+2026-27,3,2026-09-05,Nottingham Forest,Tottenham Hotspur,0.0,0.0,D
+2026-27,3,2026-09-05,Manchester City,Coventry City,1.0,0.0,H
+2026-27,3,2026-09-05,Brighton,Leeds United,1.0,1.0,D
+2026-27,3,2026-09-05,Brentford,Sunderland,1.0,1.0,D
+2026-27,3,2026-09-05,Fulham,Crystal Palace,2.0,3.0,A
+2026-27,3,2026-09-05,Hull City,Aston Villa,0.0,0.0,D
+2026-27,3,2026-09-06,Everton,Manchester United,2.0,2.0,D
+2026-27,3,2026-09-06,Arsenal,Chelsea,2.0,1.0,H
+2026-27,4,2026-09-12,Crystal Palace,Ipswich Town,2.0,3.0,A
+2026-27,4,2026-09-12,Liverpool,Fulham,0.0,0.0,D
+2026-27,4,2026-09-12,Aston Villa,Nottingham Forest,1.0,2.0,A
+2026-27,4,2026-09-12,Bournemouth,Brentford,2.0,2.0,D
+2026-27,4,2026-09-12,Chelsea,Hull City,2.0,2.0,D
+2026-27,4,2026-09-12,Tottenham Hotspur,Everton,0.0,0.0,D
+2026-27,4,2026-09-12,Sunderland,Arsenal,0.0,2.0,A
+2026-27,4,2026-09-13,Coventry City,Brighton,0.0,5.0,A
+2026-27,4,2026-09-13,Manchester United,Manchester City,0.0,1.0,A
+2026-27,4,2026-09-14,Leeds United,Newcastle United,4.0,1.0,H
+2026-27,5,2026-09-18,Brentford,Chelsea,3.0,0.0,H
+2026-27,5,2026-09-19,Tottenham Hotspur,Aston Villa,2.0,3.0,A
+2026-27,5,2026-09-19,Everton,Ipswich Town,1.0,0.0,H
+2026-27,5,2026-09-19,Brighton,Arsenal,3.0,0.0,H
+2026-27,5,2026-09-19,Newcastle United,Hull City,2.0,1.0,H
+2026-27,5,2026-09-19,Nottingham Forest,Coventry City,0.0,1.0,A
+2026-27,5,2026-09-20,Bournemouth,Liverpool,0.0,1.0,A
+2026-27,5,2026-09-20,Leeds United,Crystal Palace,0.0,0.0,D
+2026-27,5,2026-09-20,Manchester City,Sunderland,5.0,3.0,H
+2026-27,5,2026-09-20,Fulham,Manchester United,1.0,1.0,D
+2026-27,10,2026-11-07,Arsenal,Hull City,1.0,0.0,H
+2026-27,10,2026-11-07,Nottingham Forest,Manchester City,3.0,1.0,H
+2026-27,10,2026-11-07,Leeds United,Tottenham Hotspur,1.0,0.0,H
+2026-27,10,2026-11-07,Fulham,Newcastle United,1.0,1.0,D
+2026-27,10,2026-11-07,Everton,Coventry City,3.0,1.0,H
+2026-27,10,2026-11-07,Crystal Palace,Liverpool,1.0,3.0,A
+2026-27,10,2026-11-07,Sunderland,Chelsea,1.0,0.0,H
+2026-27,10,2026-11-07,Ipswich Town,Bournemouth,1.0,2.0,A
+2026-27,10,2026-11-07,Brighton,Brentford,2.0,0.0,H
+2026-27,10,2026-11-07,Manchester United,Aston Villa,4.0,4.0,D

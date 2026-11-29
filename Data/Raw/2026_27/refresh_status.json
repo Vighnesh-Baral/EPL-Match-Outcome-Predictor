@@ -1,0 +1,19 @@
+{
+  "season": "2026-27",
+  "started_at": "2026-11-29T23:55:16.402491+00:00",
+  "sources": {
+    "openfootball": {
+      "status": "ok",
+      "fixtures_path": "/home/runner/work/EPL-Match-Outcome-Predictor/EPL-Match-Outcome-Predictor/Data/Raw/2026_27/fixtures.csv",
+      "results_path": "/home/runner/work/EPL-Match-Outcome-Predictor/EPL-Match-Outcome-Predictor/Data/Raw/2026_27/match_results.csv",
+      "fixtures": 380,
+      "played": 60
+    },
+    "fpl": {
+      "status": "ok",
+      "players_path": "/home/runner/work/EPL-Match-Outcome-Predictor/EPL-Match-Outcome-Predictor/Data/Raw/2026_27/fpl_live_players.csv",
+      "players": 675
+    }
+  },
+  "completed_at": "2026-11-29T23:55:16.683176+00:00"
+}
