@@ -247,6 +247,6 @@ def test_fpl_fixture_refresh_never_replaces_fuller_trusted_table_with_partial_re
 
     assert not (raw_current / "fixtures.csv").exists()
     assert not (raw_current / "match_results.csv").exists()
-    assert not (raw_current / "current_standings_2026_27.csv").empty
+    assert (raw_current / "current_standings_2026_27.csv").exists()
     trusted = pd.read_csv(raw_current / "current_standings_2026_27.csv")
     assert (trusted["MP"] == 10).all()
