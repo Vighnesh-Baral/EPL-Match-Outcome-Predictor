@@ -91,7 +91,38 @@ def load_current_team_data() -> pd.DataFrame:
 
 
 def load_current_players() -> pd.DataFrame:
-    """Join current FPL roster and current FPL stats by stable player ID."""
+    """Load the newest validated FPL player snapshot, falling back to V2.5 CSVs.
+
+    The automated V3 feed is preferred only after it has a complete, unique roster.
+    This prevents an incomplete live response from replacing the last trusted snapshot.
+    """
+    live_path = RAW_CURRENT_DIR / "fpl_live_players.csv"
+    if live_path.exists():
+        live = _read_csv(live_path)
+        required_live = {"id", "player_name", "team_name", "position_group", "total_points", "event_points"}
+        missing_live = required_live - set(live.columns)
+        if not missing_live and len(live) >= 300 and live["id"].notna().all() and not live["id"].duplicated().any():
+            live = live.copy()
+            live["id"] = pd.to_numeric(live["id"], errors="coerce").astype("Int64")
+            live["team_name"] = live["team_name"].map(standardize_team_name)
+            live["position_group"] = live["position_group"].astype(str).str.upper()
+            live["player_name"] = live["player_name"].fillna("Unknown player").astype(str)
+            for col in ["total_points", "event_points", "minutes", "goals_scored", "assists",
+                        "clean_sheets", "saves", "bonus", "expected_goals",
+                        "expected_assists", "expected_goal_involvements",
+                        "expected_goals_conceded", "ict_index", "influence",
+                        "creativity", "threat", "now_cost"]:
+                if col in live.columns:
+                    live[col] = pd.to_numeric(live[col], errors="coerce")
+            live["total_points"] = live["total_points"].fillna(0.0)
+            live["event_points"] = live["event_points"].fillna(0.0)
+            if (live["team_name"].notna().all()
+                    and set(live["team_name"]) == set(TEAMS_2026_27)
+                    and live["position_group"].isin(["GK", "DEF", "MID", "FWD"]).all()):
+                return live.rename(columns={"id": "id"}).sort_values(
+                    ["team_name", "position_group", "player_name"]
+                ).reset_index(drop=True)
+
     metadata = _read_csv(RAW_CURRENT_DIR / "fpl_players-selected-columns.csv")
     stats = _read_csv(RAW_CURRENT_DIR / "fpl_player_statistics-selected-columns.csv")
     if "id" not in metadata or "player_id" not in stats:
