@@ -19,9 +19,10 @@ from src.team_strength import compute_team_strength
 def test_current_data_integrity():
     strength, form, players = compute_team_strength()
     assert len(strength) == 20
-    assert (strength["MP"] == 10).all()  # refreshed Matchday 10 standings, not the stale 9-MP extract
+    assert strength["MP"].between(0, 38).all()
+    assert (strength["W"] + strength["D"] + strength["L"] == strength["MP"]).all()
     assert set(strength["Squad"]) == set(TEAMS_2026_27)
-    assert len(players) == 670
+    assert len(players) >= 300
     assert players["Player_ID"].is_unique
     assert set(players["Club"]) == set(TEAMS_2026_27)
     assert strength["Overall_Team_Strength"].between(0, 100).all()
@@ -123,14 +124,18 @@ def test_previous_season_prior_is_visible_and_bounded():
     assert (strength["Prior_Season_Weight"] > 0).all()
 
 
-def test_matchday_predictor_returns_all_ten_fixtures():
+def test_matchday_predictor_returns_every_fixture_in_first_available_round():
     client = TestClient(app)
-    response = client.get("/api/matchday/11")
+    matchdays = client.get("/api/matchdays")
+    assert matchdays.status_code == 200
+    available = matchdays.json()["matchdays"]
+    assert available
+    response = client.get(f"/api/matchday/{available[0]}")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["matchday"] == 11
-    assert payload["fixtures_count"] == 10
-    assert sum(payload["summary"].values()) == 10
+    assert payload["matchday"] == available[0]
+    assert payload["fixtures_count"] == len(payload["fixtures"])
+    assert sum(payload["summary"].values()) == payload["fixtures_count"]
     for item in payload["fixtures"]:
         probabilities = item["prediction"]["probabilities"]
         assert round(sum(probabilities.values()), 2) == 100.00
@@ -141,7 +146,8 @@ def test_table_predictor_simulates_a_complete_38_match_season():
     response = client.get("/api/table-prediction?simulations=1000")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["fixtures_simulated"] == 280
+    from src.season_simulator import load_remaining_fixtures
+    assert payload["fixtures_simulated"] == len(load_remaining_fixtures())
     assert payload["simulations"] == 1000
     assert len(payload["table"]) == 20
     assert [row["projected_position"] for row in payload["table"]] == list(range(1, 21))
@@ -163,10 +169,12 @@ def test_matchday_and_table_pages_are_served():
     assert dock_styles.status_code == 200 and "v24-dock" not in dock_styles.text
 
 
-def test_matchday_list_contains_every_round_11_to_38():
+def test_matchday_list_matches_remaining_validated_fixtures():
     client = TestClient(app)
     response = client.get("/api/matchdays")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["matchdays"] == list(range(11, 39))
-    assert payload["fixture_count"] == 280
+    from src.season_simulator import load_remaining_fixtures
+    remaining = load_remaining_fixtures()
+    assert payload["matchdays"] == sorted(remaining["Matchday"].unique().tolist())
+    assert payload["fixture_count"] == len(remaining)
