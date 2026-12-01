@@ -117,9 +117,13 @@ def test_2026_27_brighton_arsenal_result_is_in_h2h():
 
 def test_previous_season_prior_is_visible_and_bounded():
     strength, _, _ = compute_team_strength()
-    assert strength["Prior_Season_Weight"].between(0, 0.15).all()
+    # V2.5.1: the prior weight is data-driven, k/(n+k) with k measured from 11 seasons of results
+    # (previously a hand-set 15% that decayed with matches played).  At 10 matches it is roughly 0.4-0.65.
+    from src.ratings.reference import team_reference
+    assert strength["Prior_Season_Weight"].between(0, 1).all()
     assert strength["Prior_Season_Strength"].between(0, 100).all()
-    assert (strength["Prior_Season_Weight"] > 0).all()
+    expected = np.mean([k / (10 + k) for k in (team_reference()["metrics"][m]["k_matches"] for m in ("gf", "ga", "gd"))])
+    assert np.allclose(strength["Prior_Season_Weight"], expected, atol=0.01)
 
 
 def test_matchday_predictor_returns_all_ten_fixtures():

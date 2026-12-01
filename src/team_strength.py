@@ -83,93 +83,26 @@ def _select_squad(players: pd.DataFrame) -> dict:
 
 
 def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Team strength, form and player ratings (V2.5.1 evidence-weighted methodology).
+
+    See ``src/ratings`` for the player and team engines.  Output columns are a superset of V2.5.
+    """
+    from src.ratings.players import build_player_ratings
+    from src.ratings.teams import compute_team_ratings
+
     teams = load_current_team_data()
     raw_players = load_current_players()
-    players = build_current_player_ratings(raw_players)
 
     if set(teams["Squad"]) != set(TEAMS_2026_27):
         raise ValueError("Team statistics do not cover the configured 20 clubs.")
-    if set(players["Club"]) != set(TEAMS_2026_27):
+    if set(raw_players["team_name"]) != set(TEAMS_2026_27):
         raise ValueError("FPL player data do not cover the configured 20 clubs.")
 
-    squad_rows = []
-    for team in TEAMS_2026_27:
-        squad_rows.append({"Squad": team, **_select_squad(players[players["Club"] == team])})
-    squad = pd.DataFrame(squad_rows)
-    df = teams.merge(squad, on="Squad", how="left", validate="one_to_one")
-
-    # Performance indicators are all 2026/27 club-level observations.
-    mp = df["MP"].replace(0, np.nan)
-    df["GF_per_match"] = df["GF"] / mp
-    df["GA_per_match"] = df["GA"] / mp
-    df["TklW_per_match"] = _numeric(df["misc_TklW"]) / mp
-    df["Int_per_match"] = _numeric(df["misc_Int"]) / mp
-    df["Ast_per_match"] = _numeric(df["std_Ast"]) / mp
-    df["SoTA_per_match"] = _numeric(df["gk_SoTA"]) / mp
-
-    perf_attack = _mean_scores(df, [
-        ("GF_per_match", True), ("shoot_SoT/90", True), ("shoot_Sh/90", True), ("shoot_G/Sh", True)
-    ])
-    perf_mid = _mean_scores(df, [
-        ("std_Poss", True), ("Ast_per_match", True), ("TklW_per_match", True), ("Int_per_match", True)
-    ])
-    perf_def = _mean_scores(df, [
-        ("GA_per_match", False), ("SoTA_per_match", False), ("gk_CS%", True), ("Int_per_match", True)
-    ])
-    perf_gk = _mean_scores(df, [
-        ("gk_Save%", True), ("gk_GA90", False), ("gk_CS%", True)
-    ])
-
-    # Equal 50/50 blending is an explicit starting heuristic: measured team output
-    # and current FPL contribution are both 2026/27 data. It is not fitted yet.
-    df["Attacking_Strength"] = (0.50 * perf_attack + 0.50 * df["FPL_Attack_Rating"]).round(2)
-    df["Midfield_Strength"] = (0.50 * perf_mid + 0.50 * df["FPL_Midfield_Rating"]).round(2)
-    df["Defensive_Strength"] = (0.50 * perf_def + 0.50 * df["FPL_Defence_Rating"]).round(2)
-    df["Goalkeeping_Strength"] = (0.50 * perf_gk + 0.50 * df["FPL_GK_Rating"]).round(2)
-
-    # Current-season rating is primary, but a small 2025/26 Premier League
-    # prior prevents nine matches from completely erasing established strength.
-    # The prior is based on last season's points, goal difference and goal rates.
-    component_cols = ["Attacking_Strength", "Midfield_Strength", "Defensive_Strength", "Goalkeeping_Strength", "Squad_Depth_Score"]
-    df["Current_Season_Strength"] = df[component_cols].mean(axis=1)
-
-    previous = load_historical_matches()
-    previous = previous[previous["Season"].astype(str) == "2025-26"].copy()
-    if not previous.empty:
-        rows = []
-        for club in TEAMS_2026_27:
-            home = previous[previous["HomeTeam"] == club]
-            away = previous[previous["AwayTeam"] == club]
-            mp = len(home) + len(away)
-            gf = float(home["FTHG"].sum() + away["FTAG"].sum())
-            ga = float(home["FTAG"].sum() + away["FTHG"].sum())
-            points = float((home["FTR"] == "H").sum() * 3 + (home["FTR"] == "D").sum() +
-                           (away["FTR"] == "A").sum() * 3 + (away["FTR"] == "D").sum())
-            rows.append({"Squad": club, "Prior_MP_2025_26": mp, "Prior_PPM_2025_26": points / mp if mp else np.nan,
-                         "Prior_GDPM_2025_26": (gf - ga) / mp if mp else np.nan,
-                         "Prior_GFPM_2025_26": gf / mp if mp else np.nan,
-                         "Prior_GAPM_2025_26": ga / mp if mp else np.nan})
-        prior = pd.DataFrame(rows)
-        prior["Prior_Season_Strength"] = (
-            0.40 * percentile_score(prior["Prior_PPM_2025_26"]) +
-            0.30 * percentile_score(prior["Prior_GDPM_2025_26"]) +
-            0.15 * percentile_score(prior["Prior_GFPM_2025_26"]) +
-            0.15 * percentile_score(prior["Prior_GAPM_2025_26"], higher_is_better=False)
-        ).round(2)
-        df = df.merge(prior, on="Squad", how="left", validate="one_to_one")
-    else:
-        df["Prior_MP_2025_26"] = 0
-        df["Prior_Season_Strength"] = np.nan
-
-    # Clubs without 2025/26 Premier League records (promoted clubs) receive a
-    # neutral prior, not invented Championship performance. Prior influence
-    # starts at 15% and fades with current-season matches played.
-    df["Prior_Season_Strength"] = pd.to_numeric(df["Prior_Season_Strength"], errors="coerce").fillna(50.0)
-    df["Prior_Season_Weight"] = (0.15 * np.exp(-pd.to_numeric(df["MP"], errors="coerce").fillna(0) / 18.0)).round(4)
-    df["Overall_Team_Strength"] = (
-        (1.0 - df["Prior_Season_Weight"]) * df["Current_Season_Strength"] +
-        df["Prior_Season_Weight"] * df["Prior_Season_Strength"]
-    ).round(2)
+    mp = dict(zip(teams["Squad"], teams["MP"].astype(int)))
+    players = build_player_ratings(raw_players, mp)
+    df = compute_team_ratings(teams, players, load_historical_matches())
+    df["GF_per_match"] = df["GF"] / df["MP"].replace(0, np.nan)
+    df["GA_per_match"] = df["GA"] / df["MP"].replace(0, np.nan)
 
     # Parse current table's Last 5 form string (e.g. "L W W W W").
     def points_from_form(value: object) -> tuple[int, str]:
@@ -198,6 +131,9 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         "Starting_XI_FPL_Rating", "Bench_FPL_Rating", "Squad_Depth_Score", "Current_Season_Strength", "Prior_Season_Strength", "Prior_Season_Weight", "Prior_MP_2025_26", "Overall_Team_Strength",
         "FPL_Attack_Rating", "FPL_Midfield_Rating", "FPL_Defence_Rating", "FPL_GK_Rating",
         "Squad_Size", "GK_Count", "DEF_Count", "MID_Count", "FWD_Count", "Squad_Selection_Complete",
+        "Perf_Attack", "Perf_Midfield", "Perf_Defence", "Perf_Goalkeeper",
+        "Squad_Attack", "Squad_Midfield", "Squad_Defence", "Squad_Goalkeeper",
+        "Squad_Evidence_Share", "Rating_Confidence", "Promoted_Prior",
     ]
     team_strength = df[out_cols].sort_values("Overall_Team_Strength", ascending=False).reset_index(drop=True)
 
