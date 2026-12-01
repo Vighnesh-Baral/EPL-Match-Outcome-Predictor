@@ -129,6 +129,15 @@ def load_current_players() -> pd.DataFrame:
         if mismatch.any():
             raise DataValidationError(f"FPL metadata/statistics club mismatch for {int(mismatch.sum())} players.")
 
+    rich_path = RAW_CURRENT_DIR / "fpl_players_full_2026_27.csv"
+    if rich_path.exists():
+        rich = _read_csv(rich_path)
+        drop = [c for c in rich.columns if c in players.columns and c not in ("player_id",)]
+        rich = rich.drop(columns=drop, errors="ignore").rename(columns={"player_id": "id"})
+        players = players.merge(rich, on="id", how="left", validate="one_to_one")
+        if players["minutes"].isna().all():
+            players = players.drop(columns=["minutes"])
+
     if players["id"].nunique() != len(players):
         raise DataValidationError("Player ID uniqueness failed after FPL merge.")
     if set(players["team_name"].unique()) != set(TEAMS_2026_27):

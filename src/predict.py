@@ -19,13 +19,24 @@ from src.engine.production import ML_MODELS, GOAL_MODELS
 
 @lru_cache(maxsize=1)
 def _schedule_lookup() -> dict[tuple[str, str], tuple[pd.Timestamp, str | None]]:
-    """(home, away) -> (date, kick-off) from the cached OpenFootball 2026/27 schedule."""
+    """(home, away) -> (date, kick-off): refreshed schedule file first, cached OpenFootball as fallback."""
+    from src.config import RAW_CURRENT_DIR
+    path = RAW_CURRENT_DIR / "schedule_2026_27.csv"
+    if path.exists():
+        sched = pd.read_csv(path)
+        sched = sched[sched["Date"].notna()]
+        return {(r.HomeTeam, r.AwayTeam): (pd.Timestamp(r.Date), None if pd.isna(r.KickOff) else str(r.KickOff))
+                for r in sched.itertuples()}
     try:
         from src.data_sources.openfootball import load_openfootball_season
         sched = load_openfootball_season("2026-27")
     except FileNotFoundError:
         return {}
     return {(r.HomeTeam, r.AwayTeam): (r.Date, r.KickOff) for r in sched.itertuples()}
+
+
+def clear_schedule_cache() -> None:
+    _schedule_lookup.cache_clear()
 
 
 def fixture_schedule(home: str, away: str) -> dict[str, str | None]:

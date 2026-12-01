@@ -18,13 +18,51 @@ from src.config import RAW_CURRENT_DIR, TEAMS_2026_27, standardize_team_name
 from src.data_loader import _read_csv
 from src.predict import predict_match
 
-FIXTURES_PATH = RAW_CURRENT_DIR / "fixtures_matchday_11_38.csv"
+FIXTURES_PATH = RAW_CURRENT_DIR / "fixtures_matchday_11_38.csv"        # legacy fallback
+SCHEDULE_PATH = RAW_CURRENT_DIR / "schedule_2026_27.csv"               # canonical, written by src.ingestion.refresh
 STANDINGS_PATH = RAW_CURRENT_DIR / "current_standings_2026_27.csv"
 SNAPSHOT_PATH = RAW_CURRENT_DIR / "snapshot_metadata_v24.json"
 MAX_GOALS = 10
 
 
+def load_schedule() -> pd.DataFrame:
+    """The full 380-fixture schedule (Completed / Live / Scheduled) with dates when known."""
+    schedule = _read_csv(SCHEDULE_PATH)
+    required = {"Matchday", "Fixture", "HomeTeam", "AwayTeam", "Status"}
+    missing = required - set(schedule.columns)
+    if missing:
+        raise ValueError(f"Schedule is missing columns: {sorted(missing)}")
+    schedule = schedule.copy()
+    schedule["HomeTeam"] = schedule["HomeTeam"].map(standardize_team_name)
+    schedule["AwayTeam"] = schedule["AwayTeam"].map(standardize_team_name)
+    schedule["Matchday"] = pd.to_numeric(schedule["Matchday"], errors="coerce").fillna(0).astype(int)
+    schedule["Status"] = schedule["Status"].fillna("Scheduled").astype(str).str.strip().str.title()
+    if len(schedule) != 380 or schedule.duplicated(["HomeTeam", "AwayTeam"]).any():
+        raise ValueError("Schedule must contain 380 unique home/away fixtures.")
+    if set(schedule["HomeTeam"]) | set(schedule["AwayTeam"]) != set(TEAMS_2026_27):
+        raise ValueError("Schedule clubs do not match the 20-team league.")
+    return schedule
+
+
+def _remaining_from_schedule() -> pd.DataFrame:
+    schedule = load_schedule()
+    remaining = schedule[schedule["Status"] != "Completed"].copy()
+    # Every club must have exactly (38 - matches played) fixtures left.
+    try:
+        standings = load_current_standings()
+        left = (remaining["HomeTeam"].value_counts().add(remaining["AwayTeam"].value_counts(), fill_value=0)
+                .reindex(TEAMS_2026_27, fill_value=0))
+        expected = 38 - standings.set_index("Squad")["MP"].reindex(TEAMS_2026_27)
+        if not np.allclose(left.to_numpy(dtype=float), expected.to_numpy(dtype=float)):
+            raise ValueError("Remaining fixtures do not match 38 minus matches played for every club.")
+    except FileNotFoundError:
+        pass
+    return remaining.sort_values(["Matchday", "Fixture"], kind="stable").reset_index(drop=True)
+
+
 def load_remaining_fixtures() -> pd.DataFrame:
+    if SCHEDULE_PATH.exists():
+        return _remaining_from_schedule()
     if not FIXTURES_PATH.exists():
         raise FileNotFoundError(f"Remaining fixture schedule not found: {FIXTURES_PATH}")
     fixtures = _read_csv(FIXTURES_PATH)
@@ -72,8 +110,10 @@ def load_current_standings() -> pd.DataFrame:
         raise ValueError("Current standings contains duplicate clubs or invalid numeric totals.")
     if set(table["Squad"]) != set(TEAMS_2026_27) or len(table) != 20:
         raise ValueError("Current standings must contain exactly the current 20 Premier League clubs.")
-    if not (table["MP"] == 10).all():
-        raise ValueError("The current standings snapshot is not consistently through Matchday 10.")
+    if (table["MP"] < 0).any() or (table["MP"] > 38).any():
+        raise ValueError("Current standings contain an impossible number of matches played.")
+    if int(table["MP"].sum()) % 2:
+        raise ValueError("Current standings are internally inconsistent (odd total of matches played).")
     if not np.allclose(table["W"] + table["D"] + table["L"], table["MP"]):
         raise ValueError("Current standings W/D/L totals do not equal matches played.")
     if not np.allclose(table["GF"] - table["GA"], table["GD"]):
@@ -124,8 +164,8 @@ def _scoreline_distribution(prediction: dict) -> np.ndarray:
 
 def get_matchday_predictions(matchday: int, strength: pd.DataFrame, form: pd.DataFrame,
                              historical_matches: pd.DataFrame, model_bundle: dict) -> dict:
-    if matchday < 11 or matchday > 38:
-        raise ValueError("Matchday must be between 11 and 38.")
+    if matchday < 1 or matchday > 38:
+        raise ValueError("Matchday must be between 1 and 38.")
     fixtures = load_remaining_fixtures()
     selected = fixtures[fixtures["Matchday"] == matchday]
     if selected.empty:
@@ -256,12 +296,15 @@ def simulate_final_table(strength: pd.DataFrame, form: pd.DataFrame, historical_
         row["projected_position"] = pos
         row["matches_played"] = 38
 
-    try:
-        snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
-        source_date = snapshot.get("team_statistics_snapshot")
-        results_through = snapshot.get("standings_through_matchday", 10)
-    except (OSError, json.JSONDecodeError):
-        source_date, results_through = None, 10
+    results_through = int(standings["MP"].min())
+    source_date = None
+    for path in (RAW_CURRENT_DIR / "snapshot_metadata.json", SNAPSHOT_PATH):
+        try:
+            snapshot = json.loads(path.read_text(encoding="utf-8"))
+            source_date = snapshot.get("refreshed_at") or snapshot.get("team_statistics_snapshot")
+            break
+        except (OSError, json.JSONDecodeError):
+            continue
     return {
         "season": "2026/27", "simulations": simulations, "seed": seed,
         "standings_through_matchday": results_through,
@@ -270,10 +313,9 @@ def simulate_final_table(strength: pd.DataFrame, form: pd.DataFrame, historical_
         "method": "Monte Carlo scoreline simulation. Each fixture uses PitchIQ's final H/D/A probabilities; conditional scorelines are sampled from the Poisson goal distributions.",
         "ranking_rule": "Points, goal difference, goals scored; exact residual ties use deterministic club ordering.",
         "limitations": [
-            "Current league standings are the supplied Matchday 10 snapshot.",
-            "FBref advanced team metrics and FPL player inputs remain at the 4 November 2026 snapshot, so they do not include all Matchday 10 performance.",
-            "The 2026/27 completed-results file is partial and is used for head-to-head context only, not historical model fitting.",
-            "Fixture dates and kick-off times are not embedded in the matchday schedule; matchday and home/away assignments are used.",
+            f"Current standings run through matchday {results_through} (minimum matches played by any club); see the data status panel for the exact source and refresh time.",
+            "Standings are derived from the validated fixture schedule; if a refresh fails, the last valid snapshot is retained and its age is shown.",
+            "Fixture dates and kick-off times are subject to change by the league and broadcasters.",
         ],
         "model": model_bundle["metadata"]["ensemble_name"],
         "table": rows,

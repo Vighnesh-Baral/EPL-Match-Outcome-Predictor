@@ -41,6 +41,7 @@ TEAM_ALIASES = {
     "Nottingham": "Nottingham Forest",
     "Spurs": "Tottenham Hotspur",
     "Tottenham": "Tottenham Hotspur",
+    "Sheffield Utd": "Sheffield United",
     "Cardiff City": "Cardiff",
     "Huddersfield Town": "Huddersfield",
     "Luton Town": "Luton",

@@ -1,0 +1,381 @@
+Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_id
+1,1,Arsenal,Coventry City,Completed,2026-08-21,20:00,3.0,0.0,openfootball+matchday_snapshot,1
+1,2,Hull City,Manchester United,Completed,2026-08-22,12:30,2.0,0.0,openfootball+matchday_snapshot,2
+1,3,Everton,Crystal Palace,Completed,2026-08-22,15:00,2.0,0.0,openfootball+matchday_snapshot,3
+1,4,Ipswich Town,Sunderland,Completed,2026-08-22,15:00,2.0,1.0,openfootball+matchday_snapshot,4
+1,5,Nottingham Forest,Leeds United,Completed,2026-08-22,15:00,0.0,1.0,openfootball+matchday_snapshot,5
+1,6,Brentford,Tottenham Hotspur,Completed,2026-08-22,17:30,3.0,0.0,openfootball+matchday_snapshot,6
+1,7,Brighton,Aston Villa,Completed,2026-08-23,14:00,4.0,0.0,openfootball+matchday_snapshot,7
+1,8,Manchester City,Bournemouth,Completed,2026-08-23,14:00,2.0,1.0,openfootball+matchday_snapshot,8
+1,9,Newcastle United,Liverpool,Completed,2026-08-23,16:30,2.0,2.0,openfootball+matchday_snapshot,9
+1,10,Fulham,Chelsea,Completed,2026-08-24,20:00,2.0,3.0,openfootball+matchday_snapshot,10
+2,1,Crystal Palace,Manchester City,Completed,2026-08-28,20:00,1.0,4.0,openfootball+matchday_snapshot,11
+2,2,Liverpool,Nottingham Forest,Completed,2026-08-29,12:30,2.0,2.0,openfootball+matchday_snapshot,12
+2,3,Bournemouth,Everton,Completed,2026-08-29,15:00,1.0,1.0,openfootball+matchday_snapshot,13
+2,4,Coventry City,Hull City,Completed,2026-08-29,15:00,0.0,1.0,openfootball+matchday_snapshot,14
+2,5,Tottenham Hotspur,Newcastle United,Completed,2026-08-29,17:30,0.0,2.0,openfootball+matchday_snapshot,15
+2,6,Chelsea,Brighton,Completed,2026-08-30,14:00,4.0,3.0,openfootball+matchday_snapshot,16
+2,7,Leeds United,Brentford,Completed,2026-08-30,14:00,1.0,1.0,openfootball+matchday_snapshot,17
+2,8,Sunderland,Fulham,Completed,2026-08-30,14:00,1.0,0.0,openfootball+matchday_snapshot,18
+2,9,Manchester United,Ipswich Town,Completed,2026-08-30,16:30,5.0,2.0,openfootball+matchday_snapshot,19
+2,10,Aston Villa,Arsenal,Completed,2026-08-31,20:00,0.0,1.0,openfootball+matchday_snapshot,20
+3,1,Ipswich Town,Liverpool,Completed,2026-09-04,20:00,0.0,2.0,openfootball+matchday_snapshot,21
+3,2,Newcastle United,Bournemouth,Completed,2026-09-05,12:30,2.0,2.0,openfootball+matchday_snapshot,22
+3,3,Brentford,Sunderland,Completed,2026-09-05,15:00,1.0,1.0,openfootball+matchday_snapshot,23
+3,4,Brighton,Leeds United,Completed,2026-09-05,15:00,1.0,1.0,openfootball+matchday_snapshot,24
+3,5,Fulham,Crystal Palace,Completed,2026-09-05,15:00,2.0,3.0,openfootball+matchday_snapshot,25
+3,6,Manchester City,Coventry City,Completed,2026-09-05,15:00,1.0,0.0,openfootball+matchday_snapshot,26
+3,7,Nottingham Forest,Tottenham Hotspur,Completed,2026-09-05,15:00,0.0,0.0,openfootball+matchday_snapshot,27
+3,8,Hull City,Aston Villa,Completed,2026-09-05,17:30,0.0,0.0,openfootball+matchday_snapshot,28
+3,9,Everton,Manchester United,Completed,2026-09-06,14:00,2.0,2.0,openfootball+matchday_snapshot,29
+3,10,Arsenal,Chelsea,Completed,2026-09-06,16:30,2.0,1.0,openfootball+matchday_snapshot,30
+4,1,Aston Villa,Nottingham Forest,Completed,2026-09-12,15:00,1.0,2.0,openfootball+matchday_snapshot,31
+4,2,Bournemouth,Brentford,Completed,2026-09-12,15:00,2.0,2.0,openfootball+matchday_snapshot,32
+4,3,Chelsea,Hull City,Completed,2026-09-12,15:00,2.0,2.0,openfootball+matchday_snapshot,33
+4,4,Crystal Palace,Ipswich Town,Completed,2026-09-12,15:00,2.0,3.0,openfootball+matchday_snapshot,34
+4,5,Liverpool,Fulham,Completed,2026-09-12,15:00,0.0,0.0,openfootball+matchday_snapshot,35
+4,6,Tottenham Hotspur,Everton,Completed,2026-09-12,17:30,0.0,0.0,openfootball+matchday_snapshot,36
+4,7,Sunderland,Arsenal,Completed,2026-09-12,20:00,0.0,2.0,openfootball+matchday_snapshot,37
+4,8,Coventry City,Brighton,Completed,2026-09-13,14:00,0.0,5.0,openfootball+matchday_snapshot,38
+4,9,Manchester United,Manchester City,Completed,2026-09-13,16:30,0.0,1.0,openfootball+matchday_snapshot,39
+4,10,Leeds United,Newcastle United,Completed,2026-09-14,20:00,4.0,1.0,openfootball+matchday_snapshot,40
+5,1,Brentford,Chelsea,Completed,2026-09-18,20:00,3.0,0.0,openfootball+matchday_snapshot,41
+5,2,Tottenham Hotspur,Aston Villa,Completed,2026-09-19,12:30,2.0,3.0,openfootball+matchday_snapshot,42
+5,3,Brighton,Arsenal,Completed,2026-09-19,15:00,3.0,0.0,openfootball+matchday_snapshot,43
+5,4,Everton,Ipswich Town,Completed,2026-09-19,15:00,1.0,0.0,openfootball+matchday_snapshot,44
+5,5,Newcastle United,Hull City,Completed,2026-09-19,15:00,2.0,1.0,openfootball+matchday_snapshot,45
+5,6,Nottingham Forest,Coventry City,Completed,2026-09-19,17:30,0.0,1.0,openfootball+matchday_snapshot,46
+5,7,Bournemouth,Liverpool,Completed,2026-09-20,14:00,0.0,1.0,openfootball+matchday_snapshot,47
+5,8,Leeds United,Crystal Palace,Completed,2026-09-20,14:00,0.0,0.0,openfootball+matchday_snapshot,48
+5,9,Manchester City,Sunderland,Completed,2026-09-20,14:00,5.0,3.0,openfootball+matchday_snapshot,49
+5,10,Fulham,Manchester United,Completed,2026-09-20,16:30,1.0,1.0,openfootball+matchday_snapshot,50
+6,1,Arsenal,Leeds United,Completed,2026-10-10,12:30,,,openfootball+matchday_snapshot,51
+6,2,Aston Villa,Brentford,Completed,2026-10-10,15:00,,,openfootball+matchday_snapshot,52
+6,3,Chelsea,Bournemouth,Completed,2026-10-10,15:00,,,openfootball+matchday_snapshot,53
+6,4,Ipswich Town,Fulham,Completed,2026-10-10,15:00,,,openfootball+matchday_snapshot,54
+6,5,Sunderland,Brighton,Completed,2026-10-10,15:00,,,openfootball+matchday_snapshot,55
+6,6,Manchester United,Tottenham Hotspur,Completed,2026-10-10,17:30,,,openfootball+matchday_snapshot,56
+6,7,Crystal Palace,Nottingham Forest,Completed,2026-10-11,14:00,,,openfootball+matchday_snapshot,57
+6,8,Hull City,Everton,Completed,2026-10-11,14:00,,,openfootball+matchday_snapshot,58
+6,9,Liverpool,Manchester City,Completed,2026-10-11,16:30,,,openfootball+matchday_snapshot,59
+6,10,Coventry City,Newcastle United,Completed,2026-10-12,20:00,,,openfootball+matchday_snapshot,60
+7,1,Everton,Chelsea,Completed,2026-10-17,12:30,,,openfootball+matchday_snapshot,61
+7,2,Brentford,Liverpool,Completed,2026-10-17,15:00,,,openfootball+matchday_snapshot,62
+7,3,Fulham,Hull City,Completed,2026-10-17,15:00,,,openfootball+matchday_snapshot,63
+7,4,Manchester City,Ipswich Town,Completed,2026-10-17,15:00,,,openfootball+matchday_snapshot,64
+7,5,Newcastle United,Aston Villa,Completed,2026-10-17,17:30,,,openfootball+matchday_snapshot,65
+7,6,Bournemouth,Sunderland,Completed,2026-10-18,14:00,,,openfootball+matchday_snapshot,66
+7,7,Brighton,Crystal Palace,Completed,2026-10-18,14:00,,,openfootball+matchday_snapshot,67
+7,8,Leeds United,Manchester United,Completed,2026-10-18,14:00,,,openfootball+matchday_snapshot,68
+7,9,Nottingham Forest,Arsenal,Completed,2026-10-18,16:30,,,openfootball+matchday_snapshot,69
+7,10,Tottenham Hotspur,Coventry City,Completed,2026-10-19,20:00,,,openfootball+matchday_snapshot,70
+8,1,Ipswich Town,Nottingham Forest,Completed,2026-10-23,20:00,,,openfootball+matchday_snapshot,71
+8,2,Aston Villa,Manchester City,Completed,2026-10-24,12:30,,,openfootball+matchday_snapshot,72
+8,3,Arsenal,Everton,Completed,2026-10-24,15:00,,,openfootball+matchday_snapshot,73
+8,4,Coventry City,Fulham,Completed,2026-10-24,15:00,,,openfootball+matchday_snapshot,74
+8,5,Chelsea,Tottenham Hotspur,Completed,2026-10-24,17:30,,,openfootball+matchday_snapshot,75
+8,6,Crystal Palace,Newcastle United,Completed,2026-10-25,14:00,,,openfootball+matchday_snapshot,76
+8,7,Hull City,Brentford,Completed,2026-10-25,14:00,,,openfootball+matchday_snapshot,77
+8,8,Liverpool,Brighton,Completed,2026-10-25,14:00,,,openfootball+matchday_snapshot,78
+8,9,Manchester United,Bournemouth,Completed,2026-10-25,14:00,,,openfootball+matchday_snapshot,79
+8,10,Sunderland,Leeds United,Completed,2026-10-25,16:30,,,openfootball+matchday_snapshot,80
+9,1,Chelsea,Manchester United,Completed,2026-10-31,12:30,,,openfootball+matchday_snapshot,81
+9,2,Bournemouth,Leeds United,Completed,2026-10-31,15:00,,,openfootball+matchday_snapshot,82
+9,3,Brentford,Nottingham Forest,Completed,2026-10-31,15:00,,,openfootball+matchday_snapshot,83
+9,4,Coventry City,Sunderland,Completed,2026-10-31,15:00,,,openfootball+matchday_snapshot,84
+9,5,Hull City,Ipswich Town,Completed,2026-10-31,15:00,,,openfootball+matchday_snapshot,85
+9,6,Manchester City,Brighton,Completed,2026-10-31,15:00,,,openfootball+matchday_snapshot,86
+9,7,Tottenham Hotspur,Crystal Palace,Completed,2026-10-31,17:30,,,openfootball+matchday_snapshot,87
+9,8,Aston Villa,Fulham,Completed,2026-10-31,20:00,,,openfootball+matchday_snapshot,88
+9,9,Liverpool,Arsenal,Completed,2026-11-01,16:30,,,openfootball+matchday_snapshot,89
+9,10,Newcastle United,Everton,Completed,2026-11-02,20:00,,,openfootball+matchday_snapshot,90
+10,1,Arsenal,Hull City,Completed,2026-11-07,15:00,1.0,0.0,openfootball+matchday_snapshot,91
+10,2,Brighton,Brentford,Completed,2026-11-07,15:00,2.0,0.0,openfootball+matchday_snapshot,92
+10,3,Crystal Palace,Liverpool,Completed,2026-11-07,15:00,1.0,3.0,openfootball+matchday_snapshot,93
+10,4,Everton,Coventry City,Completed,2026-11-07,15:00,3.0,1.0,openfootball+matchday_snapshot,94
+10,5,Fulham,Newcastle United,Completed,2026-11-07,15:00,1.0,1.0,openfootball+matchday_snapshot,95
+10,6,Ipswich Town,Bournemouth,Completed,2026-11-07,15:00,1.0,2.0,openfootball+matchday_snapshot,96
+10,7,Leeds United,Tottenham Hotspur,Completed,2026-11-07,15:00,1.0,0.0,openfootball+matchday_snapshot,97
+10,8,Manchester United,Aston Villa,Completed,2026-11-07,15:00,4.0,4.0,openfootball+matchday_snapshot,98
+10,9,Nottingham Forest,Manchester City,Completed,2026-11-07,15:00,3.0,1.0,openfootball+matchday_snapshot,99
+10,10,Sunderland,Chelsea,Completed,2026-11-07,15:00,1.0,0.0,openfootball+matchday_snapshot,100
+11,1,Aston Villa,Sunderland,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,101
+11,2,Bournemouth,Nottingham Forest,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,102
+11,3,Brentford,Everton,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,103
+11,4,Chelsea,Leeds United,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,104
+11,5,Coventry City,Crystal Palace,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,105
+11,6,Hull City,Brighton,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,106
+11,7,Liverpool,Manchester United,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,107
+11,8,Manchester City,Fulham,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,108
+11,9,Newcastle United,Arsenal,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,109
+11,10,Tottenham Hotspur,Ipswich Town,Scheduled,2026-11-21,15:00,,,openfootball+matchday_snapshot,110
+12,1,Arsenal,Manchester City,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,111
+12,2,Brighton,Newcastle United,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,112
+12,3,Crystal Palace,Hull City,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,113
+12,4,Everton,Liverpool,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,114
+12,5,Fulham,Bournemouth,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,115
+12,6,Ipswich Town,Aston Villa,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,116
+12,7,Leeds United,Coventry City,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,117
+12,8,Manchester United,Brentford,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,118
+12,9,Nottingham Forest,Chelsea,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,119
+12,10,Sunderland,Tottenham Hotspur,Scheduled,2026-11-28,15:00,,,openfootball+matchday_snapshot,120
+13,1,Aston Villa,Everton,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,121
+13,2,Bournemouth,Brighton,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,122
+13,3,Brentford,Arsenal,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,123
+13,4,Chelsea,Crystal Palace,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,124
+13,5,Coventry City,Ipswich Town,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,125
+13,6,Hull City,Nottingham Forest,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,126
+13,7,Liverpool,Sunderland,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,127
+13,8,Manchester City,Leeds United,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,128
+13,9,Newcastle United,Manchester United,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,129
+13,10,Tottenham Hotspur,Fulham,Scheduled,2026-12-02,20:00,,,openfootball+matchday_snapshot,130
+14,1,Aston Villa,Crystal Palace,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,131
+14,2,Bournemouth,Hull City,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,132
+14,3,Brentford,Manchester City,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,133
+14,4,Chelsea,Liverpool,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,134
+14,5,Everton,Fulham,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,135
+14,6,Leeds United,Ipswich Town,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,136
+14,7,Manchester United,Coventry City,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,137
+14,8,Newcastle United,Sunderland,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,138
+14,9,Nottingham Forest,Brighton,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,139
+14,10,Tottenham Hotspur,Arsenal,Scheduled,2026-12-05,15:00,,,openfootball+matchday_snapshot,140
+15,1,Arsenal,Bournemouth,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,141
+15,2,Brighton,Everton,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,142
+15,3,Coventry City,Aston Villa,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,143
+15,4,Crystal Palace,Manchester United,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,144
+15,5,Fulham,Brentford,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,145
+15,6,Hull City,Tottenham Hotspur,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,146
+15,7,Ipswich Town,Newcastle United,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,147
+15,8,Liverpool,Leeds United,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,148
+15,9,Manchester City,Chelsea,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,149
+15,10,Sunderland,Nottingham Forest,Scheduled,2026-12-12,15:00,,,openfootball+matchday_snapshot,150
+16,1,Arsenal,Manchester United,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,151
+16,2,Bournemouth,Coventry City,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,152
+16,3,Brentford,Newcastle United,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,153
+16,4,Brighton,Ipswich Town,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,154
+16,5,Chelsea,Aston Villa,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,155
+16,6,Leeds United,Fulham,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,156
+16,7,Liverpool,Tottenham Hotspur,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,157
+16,8,Manchester City,Hull City,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,158
+16,9,Nottingham Forest,Everton,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,159
+16,10,Sunderland,Crystal Palace,Scheduled,2026-12-19,15:00,,,openfootball+matchday_snapshot,160
+17,1,Aston Villa,Leeds United,Scheduled,2026-12-26,12:30,,,openfootball+matchday_snapshot,161
+17,2,Everton,Sunderland,Scheduled,2026-12-26,15:00,,,openfootball+matchday_snapshot,162
+17,3,Fulham,Brighton,Scheduled,2026-12-26,15:00,,,openfootball+matchday_snapshot,163
+17,4,Ipswich Town,Brentford,Scheduled,2026-12-26,15:00,,,openfootball+matchday_snapshot,164
+17,5,Tottenham Hotspur,Bournemouth,Scheduled,2026-12-26,15:00,,,openfootball+matchday_snapshot,165
+17,6,Hull City,Liverpool,Scheduled,2026-12-26,17:30,,,openfootball+matchday_snapshot,166
+17,7,Newcastle United,Manchester City,Scheduled,2026-12-26,20:00,,,openfootball+matchday_snapshot,167
+17,8,Coventry City,Chelsea,Scheduled,2026-12-27,14:00,,,openfootball+matchday_snapshot,168
+17,9,Manchester United,Nottingham Forest,Scheduled,2026-12-27,16:30,,,openfootball+matchday_snapshot,169
+17,10,Crystal Palace,Arsenal,Scheduled,2026-12-27,19:00,,,openfootball+matchday_snapshot,170
+18,1,Hull City,Leeds United,Scheduled,2026-12-29,19:30,,,openfootball+matchday_snapshot,171
+18,2,Tottenham Hotspur,Brighton,Scheduled,2026-12-29,19:30,,,openfootball+matchday_snapshot,172
+18,3,Everton,Manchester City,Scheduled,2026-12-29,20:15,,,openfootball+matchday_snapshot,173
+18,4,Coventry City,Brentford,Scheduled,2026-12-30,19:30,,,openfootball+matchday_snapshot,174
+18,5,Crystal Palace,Bournemouth,Scheduled,2026-12-30,19:30,,,openfootball+matchday_snapshot,175
+18,6,Fulham,Arsenal,Scheduled,2026-12-30,19:30,,,openfootball+matchday_snapshot,176
+18,7,Manchester United,Sunderland,Scheduled,2026-12-30,19:30,,,openfootball+matchday_snapshot,177
+18,8,Newcastle United,Nottingham Forest,Scheduled,2026-12-30,19:30,,,openfootball+matchday_snapshot,178
+18,9,Aston Villa,Liverpool,Scheduled,2026-12-30,20:15,,,openfootball+matchday_snapshot,179
+18,10,Ipswich Town,Chelsea,Scheduled,2026-12-30,20:15,,,openfootball+matchday_snapshot,180
+19,1,Leeds United,Everton,Scheduled,2027-01-01,20:00,,,openfootball+matchday_snapshot,181
+19,2,Brighton,Manchester United,Scheduled,2027-01-02,12:30,,,openfootball+matchday_snapshot,182
+19,3,Arsenal,Ipswich Town,Scheduled,2027-01-02,15:00,,,openfootball+matchday_snapshot,183
+19,4,Brentford,Crystal Palace,Scheduled,2027-01-02,15:00,,,openfootball+matchday_snapshot,184
+19,5,Liverpool,Coventry City,Scheduled,2027-01-02,15:00,,,openfootball+matchday_snapshot,185
+19,6,Nottingham Forest,Fulham,Scheduled,2027-01-02,15:00,,,openfootball+matchday_snapshot,186
+19,7,Sunderland,Hull City,Scheduled,2027-01-02,15:00,,,openfootball+matchday_snapshot,187
+19,8,Bournemouth,Aston Villa,Scheduled,2027-01-02,17:30,,,openfootball+matchday_snapshot,188
+19,9,Chelsea,Newcastle United,Scheduled,2027-01-03,14:00,,,openfootball+matchday_snapshot,189
+19,10,Manchester City,Tottenham Hotspur,Scheduled,2027-01-03,16:30,,,openfootball+matchday_snapshot,190
+20,1,Arsenal,Brentford,Scheduled,2027-01-05,19:30,,,openfootball+matchday_snapshot,191
+20,2,Brighton,Bournemouth,Scheduled,2027-01-05,19:30,,,openfootball+matchday_snapshot,192
+20,3,Everton,Aston Villa,Scheduled,2027-01-05,19:30,,,openfootball+matchday_snapshot,193
+20,4,Nottingham Forest,Hull City,Scheduled,2027-01-05,19:30,,,openfootball+matchday_snapshot,194
+20,5,Sunderland,Liverpool,Scheduled,2027-01-05,20:15,,,openfootball+matchday_snapshot,195
+20,6,Crystal Palace,Chelsea,Scheduled,2027-01-06,19:30,,,openfootball+matchday_snapshot,196
+20,7,Fulham,Tottenham Hotspur,Scheduled,2027-01-06,19:30,,,openfootball+matchday_snapshot,197
+20,8,Ipswich Town,Coventry City,Scheduled,2027-01-06,19:30,,,openfootball+matchday_snapshot,198
+20,9,Leeds United,Manchester City,Scheduled,2027-01-06,20:15,,,openfootball+matchday_snapshot,199
+20,10,Manchester United,Newcastle United,Scheduled,2027-01-07,20:00,,,openfootball+matchday_snapshot,200
+21,1,Aston Villa,Manchester United,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,201
+21,2,Bournemouth,Ipswich Town,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,202
+21,3,Brentford,Brighton,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,203
+21,4,Chelsea,Sunderland,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,204
+21,5,Coventry City,Everton,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,205
+21,6,Hull City,Arsenal,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,206
+21,7,Liverpool,Crystal Palace,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,207
+21,8,Manchester City,Nottingham Forest,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,208
+21,9,Newcastle United,Fulham,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,209
+21,10,Tottenham Hotspur,Leeds United,Scheduled,2027-01-16,15:00,,,openfootball+matchday_snapshot,210
+22,1,Arsenal,Newcastle United,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,211
+22,2,Brighton,Manchester City,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,212
+22,3,Crystal Palace,Tottenham Hotspur,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,213
+22,4,Everton,Brentford,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,214
+22,5,Fulham,Aston Villa,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,215
+22,6,Ipswich Town,Hull City,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,216
+22,7,Leeds United,Chelsea,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,217
+22,8,Manchester United,Liverpool,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,218
+22,9,Nottingham Forest,Bournemouth,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,219
+22,10,Sunderland,Coventry City,Scheduled,2027-01-23,15:00,,,openfootball+matchday_snapshot,220
+23,1,Aston Villa,Ipswich Town,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,221
+23,2,Bournemouth,Fulham,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,222
+23,3,Brentford,Manchester United,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,223
+23,4,Chelsea,Nottingham Forest,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,224
+23,5,Coventry City,Leeds United,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,225
+23,6,Hull City,Crystal Palace,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,226
+23,7,Liverpool,Everton,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,227
+23,8,Manchester City,Arsenal,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,228
+23,9,Newcastle United,Brighton,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,229
+23,10,Tottenham Hotspur,Sunderland,Scheduled,2027-01-30,15:00,,,openfootball+matchday_snapshot,230
+24,1,Arsenal,Liverpool,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,231
+24,2,Brighton,Hull City,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,232
+24,3,Crystal Palace,Coventry City,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,233
+24,4,Everton,Newcastle United,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,234
+24,5,Fulham,Manchester City,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,235
+24,6,Ipswich Town,Tottenham Hotspur,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,236
+24,7,Leeds United,Bournemouth,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,237
+24,8,Manchester United,Chelsea,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,238
+24,9,Nottingham Forest,Brentford,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,239
+24,10,Sunderland,Aston Villa,Scheduled,2027-02-06,15:00,,,openfootball+matchday_snapshot,240
+25,1,Aston Villa,Bournemouth,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,241
+25,2,Coventry City,Liverpool,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,242
+25,3,Crystal Palace,Brentford,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,243
+25,4,Everton,Leeds United,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,244
+25,5,Fulham,Nottingham Forest,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,245
+25,6,Hull City,Sunderland,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,246
+25,7,Ipswich Town,Arsenal,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,247
+25,8,Manchester United,Brighton,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,248
+25,9,Newcastle United,Chelsea,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,249
+25,10,Tottenham Hotspur,Manchester City,Scheduled,2027-02-10,20:00,,,openfootball+matchday_snapshot,250
+26,1,Arsenal,Fulham,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,251
+26,2,Bournemouth,Crystal Palace,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,252
+26,3,Brentford,Coventry City,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,253
+26,4,Brighton,Tottenham Hotspur,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,254
+26,5,Chelsea,Ipswich Town,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,255
+26,6,Leeds United,Aston Villa,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,256
+26,7,Liverpool,Hull City,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,257
+26,8,Manchester City,Newcastle United,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,258
+26,9,Nottingham Forest,Manchester United,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,259
+26,10,Sunderland,Everton,Scheduled,2027-02-20,15:00,,,openfootball+matchday_snapshot,260
+27,1,Aston Villa,Chelsea,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,261
+27,2,Coventry City,Bournemouth,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,262
+27,3,Crystal Palace,Sunderland,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,263
+27,4,Everton,Nottingham Forest,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,264
+27,5,Fulham,Leeds United,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,265
+27,6,Hull City,Manchester City,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,266
+27,7,Ipswich Town,Brighton,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,267
+27,8,Manchester United,Arsenal,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,268
+27,9,Newcastle United,Brentford,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,269
+27,10,Tottenham Hotspur,Liverpool,Scheduled,2027-02-27,15:00,,,openfootball+matchday_snapshot,270
+28,1,Arsenal,Crystal Palace,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,271
+28,2,Bournemouth,Tottenham Hotspur,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,272
+28,3,Brentford,Ipswich Town,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,273
+28,4,Brighton,Fulham,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,274
+28,5,Chelsea,Coventry City,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,275
+28,6,Leeds United,Hull City,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,276
+28,7,Liverpool,Aston Villa,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,277
+28,8,Manchester City,Everton,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,278
+28,9,Nottingham Forest,Newcastle United,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,279
+28,10,Sunderland,Manchester United,Scheduled,2027-03-03,20:00,,,openfootball+matchday_snapshot,280
+29,1,Aston Villa,Hull City,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,281
+29,2,Bournemouth,Newcastle United,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,282
+29,3,Chelsea,Arsenal,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,283
+29,4,Coventry City,Manchester City,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,284
+29,5,Crystal Palace,Fulham,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,285
+29,6,Leeds United,Brighton,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,286
+29,7,Liverpool,Ipswich Town,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,287
+29,8,Manchester United,Everton,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,288
+29,9,Sunderland,Brentford,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,289
+29,10,Tottenham Hotspur,Nottingham Forest,Scheduled,2027-03-13,15:00,,,openfootball+matchday_snapshot,290
+30,1,Arsenal,Sunderland,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,291
+30,2,Brentford,Bournemouth,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,292
+30,3,Brighton,Coventry City,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,293
+30,4,Everton,Tottenham Hotspur,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,294
+30,5,Fulham,Liverpool,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,295
+30,6,Hull City,Chelsea,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,296
+30,7,Ipswich Town,Crystal Palace,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,297
+30,8,Manchester City,Manchester United,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,298
+30,9,Newcastle United,Leeds United,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,299
+30,10,Nottingham Forest,Aston Villa,Scheduled,2027-03-20,15:00,,,openfootball+matchday_snapshot,300
+31,1,Aston Villa,Brighton,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,301
+31,2,Bournemouth,Manchester City,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,302
+31,3,Chelsea,Fulham,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,303
+31,4,Coventry City,Arsenal,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,304
+31,5,Crystal Palace,Everton,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,305
+31,6,Leeds United,Nottingham Forest,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,306
+31,7,Liverpool,Newcastle United,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,307
+31,8,Manchester United,Hull City,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,308
+31,9,Sunderland,Ipswich Town,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,309
+31,10,Tottenham Hotspur,Brentford,Scheduled,2027-04-10,15:00,,,openfootball+matchday_snapshot,310
+32,1,Arsenal,Aston Villa,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,311
+32,2,Brentford,Leeds United,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,312
+32,3,Brighton,Chelsea,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,313
+32,4,Everton,Bournemouth,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,314
+32,5,Fulham,Sunderland,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,315
+32,6,Hull City,Coventry City,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,316
+32,7,Ipswich Town,Manchester United,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,317
+32,8,Manchester City,Crystal Palace,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,318
+32,9,Newcastle United,Tottenham Hotspur,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,319
+32,10,Nottingham Forest,Liverpool,Scheduled,2027-04-17,15:00,,,openfootball+matchday_snapshot,320
+33,1,Aston Villa,Coventry City,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,321
+33,2,Bournemouth,Arsenal,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,322
+33,3,Brentford,Fulham,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,323
+33,4,Chelsea,Manchester City,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,324
+33,5,Everton,Brighton,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,325
+33,6,Leeds United,Liverpool,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,326
+33,7,Manchester United,Crystal Palace,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,327
+33,8,Newcastle United,Ipswich Town,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,328
+33,9,Nottingham Forest,Sunderland,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,329
+33,10,Tottenham Hotspur,Hull City,Scheduled,2027-04-24,15:00,,,openfootball+matchday_snapshot,330
+34,1,Arsenal,Tottenham Hotspur,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,331
+34,2,Brighton,Nottingham Forest,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,332
+34,3,Coventry City,Manchester United,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,333
+34,4,Crystal Palace,Aston Villa,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,334
+34,5,Fulham,Everton,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,335
+34,6,Hull City,Bournemouth,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,336
+34,7,Ipswich Town,Leeds United,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,337
+34,8,Liverpool,Chelsea,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,338
+34,9,Manchester City,Brentford,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,339
+34,10,Sunderland,Newcastle United,Scheduled,2027-05-01,15:00,,,openfootball+matchday_snapshot,340
+35,1,Bournemouth,Manchester United,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,341
+35,2,Brentford,Aston Villa,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,342
+35,3,Brighton,Sunderland,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,343
+35,4,Everton,Hull City,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,344
+35,5,Fulham,Ipswich Town,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,345
+35,6,Leeds United,Arsenal,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,346
+35,7,Manchester City,Liverpool,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,347
+35,8,Newcastle United,Coventry City,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,348
+35,9,Nottingham Forest,Crystal Palace,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,349
+35,10,Tottenham Hotspur,Chelsea,Scheduled,2027-05-08,15:00,,,openfootball+matchday_snapshot,350
+36,1,Arsenal,Nottingham Forest,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,351
+36,2,Aston Villa,Newcastle United,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,352
+36,3,Chelsea,Everton,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,353
+36,4,Coventry City,Tottenham Hotspur,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,354
+36,5,Crystal Palace,Brighton,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,355
+36,6,Hull City,Fulham,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,356
+36,7,Ipswich Town,Manchester City,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,357
+36,8,Liverpool,Brentford,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,358
+36,9,Manchester United,Leeds United,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,359
+36,10,Sunderland,Bournemouth,Scheduled,2027-05-15,15:00,,,openfootball+matchday_snapshot,360
+37,1,Bournemouth,Chelsea,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,361
+37,2,Brentford,Hull City,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,362
+37,3,Brighton,Liverpool,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,363
+37,4,Everton,Arsenal,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,364
+37,5,Fulham,Coventry City,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,365
+37,6,Leeds United,Sunderland,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,366
+37,7,Manchester City,Aston Villa,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,367
+37,8,Newcastle United,Crystal Palace,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,368
+37,9,Nottingham Forest,Ipswich Town,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,369
+37,10,Tottenham Hotspur,Manchester United,Scheduled,2027-05-23,15:00,,,openfootball+matchday_snapshot,370
+38,1,Arsenal,Brighton,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,371
+38,2,Aston Villa,Tottenham Hotspur,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,372
+38,3,Chelsea,Brentford,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,373
+38,4,Coventry City,Nottingham Forest,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,374
+38,5,Crystal Palace,Leeds United,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,375
+38,6,Hull City,Newcastle United,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,376
+38,7,Ipswich Town,Everton,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,377
+38,8,Liverpool,Bournemouth,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,378
+38,9,Manchester United,Fulham,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,379
+38,10,Sunderland,Manchester City,Scheduled,2027-05-30,16:00,,,openfootball+matchday_snapshot,380
