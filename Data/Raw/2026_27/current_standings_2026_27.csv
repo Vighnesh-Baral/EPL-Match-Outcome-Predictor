@@ -1,21 +1,21 @@
-Rk,Squad,MP,W,D,L,GF,GA,GD,Pts,Pts/MP,Last 5,Attendance,Top Team Scorer,Goalkeeper,Notes
-1,Arsenal,10,9,0,1,15,5,10,27,2.7,W W W W W,60215,Kai Havertz Bukayo Saka - 3,David Raya,
-2,Brighton,10,7,1,2,26,7,19,22,2.2,W W L W W,31698,Pascal Groß Yasin Ayari... - 3,Bart Verbruggen,
-3,Manchester City,10,7,0,3,21,13,8,21,2.1,W W L L L,60608,Erling Haaland - 9,Gianluigi Donnarumma,
-4,Liverpool,10,5,3,2,14,10,4,18,1.8,L W W L W,60338,Alexander Isak - 6,Alisson,
-5,Chelsea,10,5,1,4,19,16,3,16,1.6,W W L W L,39486,Morgan Rogers João Pedro - 5,Emiliano Martínez,
-6,Everton,10,4,4,2,12,10,2,16,1.6,D L L W W,52100,Thierno Barry - 4,Jordan Pickford,
-7,Bournemouth,10,4,3,3,16,14,2,15,1.5,L W W W W,11551,Marcus Tavernier - 5,Đorđe Petrović,
-8,Brentford,10,3,5,2,16,11,5,14,1.4,D L D W L,17169,Kevin Schade - 3,Caoimhín Kelleher,
-9,Leeds United,10,3,5,2,10,8,2,14,1.4,L D D L W,36528,Dominic Calvert-Lewin - 3,James Trafford,
-10,Aston Villa,10,3,4,3,14,17,-3,13,1.3,D W W D D,36309,Nicolas Jackson - 5,Zion Suzuki,
-11,Tottenham,10,3,3,4,10,11,-1,12,1.2,D W W W L,60777,Jan Paul van Hecke - 2,Antonín Kinský,
-12,Newcastle,10,3,3,4,13,16,-3,12,1.2,L L W L D,52565,Joe Willock Harvey Barnes... - 2,Lukáš Horníček,
-13,Hull City,10,2,5,3,11,11,0,11,1.1,D L D D L,24414,Bachir Belloumi - 3,Kostas Tzolakis,
-14,Ipswich Town,10,3,2,5,15,20,-5,11,1.1,W L D D L,29583,Zian Flemming Leif Davis... - 2,Christian Walton,
-15,Fulham,10,2,4,4,10,12,-2,10,1.0,L W W D D,27324,Joshua King - 2,Bernd Leno,
-16,Nottingham,10,2,3,5,9,13,-4,9,0.9,L L D L W,30746,Dan Ndoye - 2,Matz Sels,
-17,Coventry City,10,3,0,7,10,19,-9,9,0.9,W L L W L,31289,Jack Rudoni - 3,Carl Rushworth,
-18,Manchester Utd,10,1,5,4,14,19,-5,8,0.8,D D L L D,74154,Bryan Mbeumo - 4,Senne Lammens,
-19,Sunderland,10,2,2,6,8,17,-9,8,0.8,L L D L W,46755,Brian Brobbey - 3,Robin Roefs,
-20,Crystal Palace,10,2,1,7,10,24,-14,7,0.7,W L L L L,25034,Tyrick Mitchell - 2,Walter Benítez,
+Squad,MP,W,D,L,GF,GA,GD,Pts,Pts/MP,Last 5,Rk,Last_Updated
+Arsenal,12,9,2,1,19,9,10,29,2.4166666666666665,W W W D D,1,2026-12-01T00:02:34.979029+00:00
+Manchester City,12,7,2,3,24,16,8,23,1.9166666666666667,L L L D D,2,2026-12-01T00:02:34.979029+00:00
+Brighton,12,7,1,4,26,10,16,22,1.8333333333333333,L W W L L,3,2026-12-01T00:02:34.979029+00:00
+Liverpool,12,6,4,2,19,11,8,22,1.8333333333333333,W L W W D,4,2026-12-01T00:02:34.979029+00:00
+Bournemouth,12,6,3,3,20,15,5,21,1.75,W W W W W,5,2026-12-01T00:02:34.979029+00:00
+Brentford,12,5,5,2,24,11,13,20,1.6666666666666667,D W L W W,6,2026-12-01T00:02:34.979029+00:00
+Leeds United,12,5,5,2,17,9,8,20,1.6666666666666667,D L W W W,7,2026-12-01T00:02:34.979029+00:00
+Tottenham Hotspur,12,5,3,4,14,11,3,18,1.5,W W L W W,8,2026-12-01T00:02:34.979029+00:00
+Hull City,12,4,5,3,16,13,3,17,1.4166666666666667,D D L W W,9,2026-12-01T00:02:34.979029+00:00
+Everton,12,4,5,3,13,15,-2,17,1.4166666666666667,L W W L D,10,2026-12-01T00:02:34.979029+00:00
+Chelsea,12,5,1,6,22,23,-1,16,1.3333333333333333,L W L L L,11,2026-12-01T00:02:34.979029+00:00
+Newcastle United,12,4,4,4,16,18,-2,16,1.3333333333333333,W L D D W,12,2026-12-01T00:02:34.979029+00:00
+Aston Villa,12,3,6,3,16,19,-3,15,1.25,W D D D D,13,2026-12-01T00:02:34.979029+00:00
+Nottingham Forest,12,3,3,6,12,17,-5,12,1.0,D L W L W,14,2026-12-01T00:02:34.979029+00:00
+Ipswich Town,12,3,3,6,17,24,-7,12,1.0,D D L L D,15,2026-12-01T00:02:34.979029+00:00
+Coventry City,12,4,0,8,13,24,-11,12,1.0,L W L W L,16,2026-12-01T00:02:34.979029+00:00
+Fulham,12,2,5,5,12,15,-3,11,0.9166666666666666,W D D D L,17,2026-12-01T00:02:34.979029+00:00
+Sunderland,12,2,3,7,8,19,-11,9,0.75,D L W D L,18,2026-12-01T00:02:34.979029+00:00
+Manchester United,12,1,5,6,14,27,-13,8,0.6666666666666666,L L D L L,19,2026-12-01T00:02:34.979029+00:00
+Crystal Palace,12,2,1,9,14,30,-16,7,0.5833333333333334,L L L L L,20,2026-12-01T00:02:34.979029+00:00
