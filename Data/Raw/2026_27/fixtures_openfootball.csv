@@ -49,16 +49,16 @@ Season,Matchday,Date,KickOff,HomeTeam,AwayTeam,FTHG,FTAG,HTHG,HTAG,FTR,Played
 2026-27,5,2026-09-20,14:00,Leeds United,Crystal Palace,0.0,0.0,,,D,True
 2026-27,5,2026-09-20,14:00,Manchester City,Sunderland,5.0,3.0,3.0,2.0,H,True
 2026-27,5,2026-09-20,16:30,Fulham,Manchester United,1.0,1.0,0.0,0.0,D,True
-2026-27,6,2026-10-10,12:30,Arsenal,Leeds United,,,,,,False
-2026-27,6,2026-10-10,15:00,Sunderland,Brighton,,,,,,False
-2026-27,6,2026-10-10,15:00,Chelsea,Bournemouth,,,,,,False
-2026-27,6,2026-10-10,15:00,Ipswich Town,Fulham,,,,,,False
-2026-27,6,2026-10-10,15:00,Aston Villa,Brentford,,,,,,False
-2026-27,6,2026-10-10,17:30,Manchester United,Tottenham Hotspur,,,,,,False
-2026-27,6,2026-10-11,14:00,Hull City,Everton,,,,,,False
-2026-27,6,2026-10-11,14:00,Crystal Palace,Nottingham Forest,,,,,,False
-2026-27,6,2026-10-11,16:30,Liverpool,Manchester City,,,,,,False
-2026-27,6,2026-10-12,20:00,Coventry City,Newcastle United,,,,,,False
+2026-27,6,2026-10-10,12:30,Arsenal,Leeds United,2.0,1.0,0.0,0.0,H,True
+2026-27,6,2026-10-10,15:00,Sunderland,Brighton,0.0,2.0,0.0,0.0,A,True
+2026-27,6,2026-10-10,15:00,Chelsea,Bournemouth,5.0,1.0,2.0,0.0,H,True
+2026-27,6,2026-10-10,15:00,Ipswich Town,Fulham,2.0,1.0,0.0,0.0,H,True
+2026-27,6,2026-10-10,15:00,Aston Villa,Brentford,2.0,2.0,1.0,1.0,D,True
+2026-27,6,2026-10-10,17:30,Manchester United,Tottenham Hotspur,1.0,1.0,0.0,0.0,D,True
+2026-27,6,2026-10-11,14:00,Hull City,Everton,2.0,2.0,0.0,0.0,D,True
+2026-27,6,2026-10-11,14:00,Crystal Palace,Nottingham Forest,3.0,1.0,2.0,1.0,H,True
+2026-27,6,2026-10-11,16:30,Liverpool,Manchester City,0.0,3.0,0.0,0.0,A,True
+2026-27,6,2026-10-12,20:00,Coventry City,Newcastle United,4.0,1.0,1.0,0.0,H,True
 2026-27,7,2026-10-17,12:30,Everton,Chelsea,,,,,,False
 2026-27,7,2026-10-17,15:00,Fulham,Hull City,,,,,,False
 2026-27,7,2026-10-17,15:00,Manchester City,Ipswich Town,,,,,,False

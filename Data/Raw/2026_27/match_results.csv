@@ -119,3 +119,4 @@ Season,Matchday,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,Source
 2026-27,12,2026-11-29 14:05:00,Fulham,Bournemouth,1.0,2.0,A,FPL public fixtures endpoint
 2026-27,12,2026-11-29 14:05:00,Sunderland,Tottenham Hotspur,0.0,2.0,A,FPL public fixtures endpoint
 2026-27,12,2026-11-29 16:30:00,Arsenal,Manchester City,2.0,2.0,D,FPL public fixtures endpoint
+2026-27,13,2026-12-01 20:00:00,Coventry City,Ipswich Town,2.0,0.0,H,FPL public fixtures endpoint

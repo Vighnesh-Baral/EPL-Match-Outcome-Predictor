@@ -119,7 +119,7 @@ Season,Matchday,Fixture,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,Played,Status,Sourc
 2026-27,12,115,2026-11-29 14:05:00,Fulham,Bournemouth,1.0,2.0,A,True,Completed,FPL public fixtures endpoint
 2026-27,12,120,2026-11-29 14:05:00,Sunderland,Tottenham Hotspur,0.0,2.0,A,True,Completed,FPL public fixtures endpoint
 2026-27,12,111,2026-11-29 16:30:00,Arsenal,Manchester City,2.0,2.0,D,True,Completed,FPL public fixtures endpoint
-2026-27,13,125,2026-12-01 20:00:00,Coventry City,Ipswich Town,,,,False,Scheduled,FPL public fixtures endpoint
+2026-27,13,125,2026-12-01 20:00:00,Coventry City,Ipswich Town,2.0,0.0,H,True,Completed (provisional),FPL public fixtures endpoint
 2026-27,13,124,2026-12-02 19:30:00,Chelsea,Crystal Palace,,,,False,Scheduled,FPL public fixtures endpoint
 2026-27,13,126,2026-12-02 19:30:00,Hull City,Nottingham Forest,,,,False,Scheduled,FPL public fixtures endpoint
 2026-27,13,127,2026-12-02 19:30:00,Liverpool,Sunderland,,,,False,Scheduled,FPL public fixtures endpoint
