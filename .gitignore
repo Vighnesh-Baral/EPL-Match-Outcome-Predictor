@@ -22,3 +22,7 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Retained-snapshot backups and raw archive cache (local only)
+Data/Snapshots/
+Data/Raw/fpl_history/

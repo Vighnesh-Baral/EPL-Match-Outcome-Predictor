@@ -1,4 +1,4 @@
-# PitchIQ — Premier League Match Predictor (Version 2.5)
+# PitchIQ — Premier League Match Predictor (Version 2.5.1)
 
 PitchIQ estimates Home / Draw / Away probabilities for Premier League fixtures and powers a Match Predictor,
 Matchday Predictor, season Table Predictor, Team and Player Intelligence, Head-to-Head and Model Performance views.
@@ -11,6 +11,23 @@ and measures it with rolling chronological backtesting against v2.4 and naive ba
 the log loss improves from **1.0233 to 1.0091** (Brier 0.6151 -> 0.6046, accuracy 48.7% -> 50.0%). That gap is **not statistically
 conclusive** (paired-bootstrap 95% interval [-0.030, +0.002]; accuracy's own 95% interval is about +/-3.5 pp), and draws are still not
 predictable. Full tables: `reports/v25/EVALUATION_REPORT.md`. The v2.4 audit is in `reports/v25/AUDIT_V2_4.md`.
+
+## V2.5.1 — Intelligent Upgrade (data automation, evidence-based ratings)
+
+V2.5.1 keeps the V2.5 product, UI and prediction ensemble intact and improves what feeds them. See `CHANGELOG.md`.
+
+- **Automated data refresh.** `python -m src.ingestion.refresh` (also `POST /api/refresh`, the *Refresh now* button on Overview, and the scheduled
+  GitHub Actions workflow `.github/workflows/refresh-data.yml`) pulls the FPL fixtures/bootstrap APIs and OpenFootball, validates **20 clubs and the full
+  380-fixture schedule**, *derives* standings from finished fixtures, and publishes through a staged, rolled-back-on-failure transaction. A complete table is never replaced by a
+  partial or older one, and a failed source keeps the last valid snapshot. Overview shows per-source last-pulled time, data-through date and status (`GET /api/data-status`).
+- **Evidence-weighted ratings.** Player ratings are position-specific (per-90 output, xG/xA, defensive contributions, minutes) with an explicit confidence and
+  evidence basis; no player is silently rated 50. Team ratings blend 65% shrunk current-season performance and 35% squad quality (top team 90.4, not forced).
+  Method, and what is measured versus judgement: `reports/v25/RATING_METHODOLOGY.md`.
+- **Prediction experiments.** Shots-based xG ratings and historical-FPL squad-availability features were tested under a pre-registered rule; **neither was adopted**
+  and no accuracy improvement is claimed (`reports/v25/EXPERIMENTS_V251.md`). The V2.5 benchmark stands: accuracy 50.0%, log loss 1.0091, Brier 0.6046 (760 matches).
+- **Model Performance** reads the evaluation report at request time and states explicitly when it is unavailable, instead of showing blanks.
+- **Honest limits.** The FPL endpoints could not be reached from the build sandbox, so the live path is verified with schema-faithful synthetic payloads only; the first real
+  refresh happens on GitHub Actions or via *Refresh now*. Until then the 2026/27 table is the supplied matchday snapshot.
 
 ## What changed from v2.4
 

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "overall": "never_refreshed",
+  "last_attempt_at": "2026-12-02T04:29:36+00:00",
+  "last_success_at": null,
+  "messages": [
+    "Shipped state: OpenFootball was pulled once; the FPL feed has not run yet (it runs on GitHub Actions or via Refresh now)."
+  ],
+  "sources": {
+    "fpl_fixtures": {
+      "status": "never_refreshed",
+      "fetched_at": null,
+      "source_data_through": null,
+      "source_updated_at": null,
+      "records": null,
+      "last_success_at": null,
+      "error": null,
+      "url": null,
+      "note": null
+    },
+    "fpl_players": {
+      "status": "never_refreshed",
+      "fetched_at": null,
+      "source_data_through": null,
+      "source_updated_at": null,
+      "records": null,
+      "last_success_at": null,
+      "error": null,
+      "url": null,
+      "note": null
+    },
+    "openfootball": {
+      "status": "ok",
+      "fetched_at": "2026-12-02T04:29:36+00:00",
+      "source_data_through": "2026-10-12",
+      "source_updated_at": null,
+      "records": 380,
+      "last_success_at": "2026-12-02T04:29:36+00:00",
+      "error": null,
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2026-27/1-premierleague.txt",
+      "note": "60 results published; schedule complete"
+    },
+    "standings": {
+      "status": "never_refreshed",
+      "fetched_at": null,
+      "source_data_through": null,
+      "source_updated_at": null,
+      "records": null,
+      "last_success_at": null,
+      "error": null,
+      "url": null,
+      "note": "Manual snapshot through the last completed matchday; replaced automatically by the first successful FPL refresh."
+    }
+  },
+  "committed_files": []
+}

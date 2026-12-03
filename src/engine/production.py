@@ -97,19 +97,8 @@ def _fit_models(table: pd.DataFrame, train_end_season: str) -> dict[str, Any]:
 
 
 def _test_metrics_for_ui() -> list[dict[str, Any]]:
-    path = REPORTS_DIR / "v25" / "test_results.json"
-    if not path.exists():
-        return []
-    data = json.loads(path.read_text(encoding="utf-8"))
-    rows = []
-    for name, m in data["metrics"].items():
-        if name.startswith("Always-home"):
-            continue
-        label = ENSEMBLE_NAME if "production recipe" in name else name.replace("  <- production recipe", "")
-        rows.append({"model": label, "accuracy": m["accuracy"], "log_loss": m["log_loss"], "brier_score": m["brier"],
-                     "rps": m["rps"], "macro_f1": m["macro_f1"], "home_recall": m["home_recall"],
-                     "draw_recall": m["draw_recall"], "away_recall": m["away_recall"]})
-    return rows
+    from src.engine.evaluation import load_evaluation
+    return load_evaluation()["metrics"]
 
 
 def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFrame | None = None,

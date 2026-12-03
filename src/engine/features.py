@@ -35,6 +35,9 @@ import pandas as pd
 SEED_PTS_PER_MATCH = 1.37          # only used until real matches accumulate
 SEED_GOALS_HOME, SEED_GOALS_AWAY = 1.50, 1.20
 SEED_SOT = 4.3
+# xG proxy fitted on StatsBomb 2015/16 (the warm-up season, so it precedes every evaluation window):
+# xG ~ intercept + b_sot * shots_on_target + b_other * (shots - shots_on_target)   (R^2 = 0.52, n = 760 team-matches)
+XG_COEF = (0.0422, 0.1670, 0.0611)
 
 
 @dataclass
@@ -47,6 +50,7 @@ class RatingParams:
     goal_eta: float = 0.015               # online attack/defence learning rate
     goal_season_regression: float = 0.10
     prior_strength: float = 30.0          # pseudo-matches for running league means
+    xg_proxy: bool = False                # experimental: shots-based expected-goals ratings (see XG_COLUMNS)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -74,6 +78,9 @@ FEATURE_COLUMNS = [
     # head to head (shrunk toward the league average)
     "h2h_ppm", "h2h_gd", "h2h_n",
 ]
+
+XG_COLUMNS = ["att_x_home", "def_x_home", "att_x_away", "def_x_away", "lam_x_home", "lam_x_away", "lam_x_diff",
+              "h_xg5", "a_xg5", "h_xga5", "a_xga5", "h_xg10", "a_xg10", "h_xga10", "a_xga10"]
 
 # Candidate feature groups used by the ablation study.
 FEATURE_GROUPS = {
@@ -115,6 +122,11 @@ class FeatureEngine:
         self.elo: dict[str, float] = defaultdict(_elo0)
         self.att: dict[str, float] = defaultdict(_zero)
         self.dfn: dict[str, float] = defaultdict(_zero)
+        self.att_x: dict[str, float] = defaultdict(_zero)
+        self.dfn_x: dict[str, float] = defaultdict(_zero)
+        self.sum_xg_home = 0.0
+        self.sum_xg_away = 0.0
+        self.n_xg = 0
         self.hist: dict[str, list[dict]] = defaultdict(list)
         self.venue_hist: dict[tuple[str, str], list[dict]] = defaultdict(list)
         self.pair_hist: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -178,10 +190,14 @@ class FeatureEngine:
                 self.elo[team] = (1 - p.elo_season_regression) * self.elo[team] + p.elo_season_regression * 1500.0
                 self.att[team] *= (1 - p.goal_season_regression)
                 self.dfn[team] *= (1 - p.goal_season_regression)
+                self.att_x[team] *= (1 - p.goal_season_regression)
+                self.dfn_x[team] *= (1 - p.goal_season_regression)
             else:  # promoted, or returning after at least one season away: stale ratings are discarded
                 self.elo[team] = 1500.0 + p.elo_promoted_delta
                 self.att[team] = prior_att
                 self.dfn[team] = prior_def
+                self.att_x[team] = prior_att
+                self.dfn_x[team] = prior_def
                 self.was_promoted.add(team)
         self.prev_teams = teams
         self.season_teams = teams
@@ -199,6 +215,16 @@ class FeatureEngine:
         lm = self.league_means()
         lam_h = lm["goals_home"] * math.exp(self.att[home] - self.dfn[away])
         lam_a = lm["goals_away"] * math.exp(self.att[away] - self.dfn[home])
+        return float(np.clip(lam_h, 0.15, 5.0)), float(np.clip(lam_a, 0.15, 5.0))
+
+    def xg_means(self) -> tuple[float, float]:
+        k = self.params.prior_strength
+        return ((self.sum_xg_home + k * SEED_GOALS_HOME) / (self.n_xg + k), (self.sum_xg_away + k * SEED_GOALS_AWAY) / (self.n_xg + k))
+
+    def xg_lambdas(self, home: str, away: str) -> tuple[float, float]:
+        mh, ma = self.xg_means()
+        lam_h = mh * math.exp(self.att_x[home] - self.dfn_x[away])
+        lam_a = ma * math.exp(self.att_x[away] - self.dfn_x[home])
         return float(np.clip(lam_h, 0.15, 5.0)), float(np.clip(lam_a, 0.15, 5.0))
 
     # ------------------------------------------------------------------ features (read-only)
@@ -263,6 +289,16 @@ class FeatureEngine:
             "h_mp_season": float(self.season_mp[home]), "a_mp_season": float(self.season_mp[away]),
             "h2h_ppm": h2h_ppm, "h2h_gd": h2h_gd, "h2h_n": float(n_pair),
         }
+        if self.params.xg_proxy:
+            lx_h, lx_a = self.xg_lambdas(home, away)
+            row.update({
+                "att_x_home": self.att_x[home], "def_x_home": self.dfn_x[home], "att_x_away": self.att_x[away],
+                "def_x_away": self.dfn_x[away], "lam_x_home": lx_h, "lam_x_away": lx_a, "lam_x_diff": lx_h - lx_a,
+                "h_xg5": roll(hh, "xg", 5, lm["goals_home"]), "a_xg5": roll(ah, "xg", 5, lm["goals_away"]),
+                "h_xga5": roll(hh, "xga", 5, lm["goals_away"]), "a_xga5": roll(ah, "xga", 5, lm["goals_home"]),
+                "h_xg10": roll(hh, "xg", 10, lm["goals_home"]), "a_xg10": roll(ah, "xg", 10, lm["goals_away"]),
+                "h_xga10": roll(hh, "xga", 10, lm["goals_away"]), "a_xga10": roll(ah, "xga", 10, lm["goals_home"]),
+            })
         return row
 
     # ------------------------------------------------------------------ update (mutating)
@@ -281,9 +317,13 @@ class FeatureEngine:
         sot_h = float("nan") if hst is None or pd.isna(hst) else float(hst)
         sot_a = float("nan") if ast is None or pd.isna(ast) else float(ast)
 
-        rec_h = {"date": date, "pts": pts_h, "gf": hg, "ga": ag, "gd": hg - ag,
+        xg_h = xg_a = float("nan")
+        if p.xg_proxy and None not in (hst, ast, hs, as_) and not any(pd.isna(v) for v in (hst, ast, hs, as_)):
+            xg_h = XG_COEF[0] + XG_COEF[1] * float(hst) + XG_COEF[2] * (float(hs) - float(hst))
+            xg_a = XG_COEF[0] + XG_COEF[1] * float(ast) + XG_COEF[2] * (float(as_) - float(ast))
+        rec_h = {"xg": xg_h, "xga": xg_a, "date": date, "pts": pts_h, "gf": hg, "ga": ag, "gd": hg - ag,
                  "perf": s_home - e_home, "gdx": (hg - ag) - (lam_h - lam_a), "sot": sot_h, "sota": sot_a}
-        rec_a = {"date": date, "pts": pts_a, "gf": ag, "ga": hg, "gd": ag - hg,
+        rec_a = {"xg": xg_a, "xga": xg_h, "date": date, "pts": pts_a, "gf": ag, "ga": hg, "gd": ag - hg,
                  "perf": s_away - e_away, "gdx": (ag - hg) - (lam_a - lam_h), "sot": sot_a, "sota": sot_h}
         self.hist[home].append(rec_h)
         self.hist[away].append(rec_a)
@@ -306,6 +346,18 @@ class FeatureEngine:
         self.dfn[away] -= p.goal_eta * err_h
         self.att[away] += p.goal_eta * err_a
         self.dfn[home] -= p.goal_eta * err_a
+
+        if p.xg_proxy and not math.isnan(xg_h):
+            lx_h, lx_a = self.xg_lambdas(home, away)
+            ex_h = float(np.clip(xg_h - lx_h, -3.0, 3.0))
+            ex_a = float(np.clip(xg_a - lx_a, -3.0, 3.0))
+            self.att_x[home] += p.goal_eta * ex_h
+            self.dfn_x[away] -= p.goal_eta * ex_h
+            self.att_x[away] += p.goal_eta * ex_a
+            self.dfn_x[home] -= p.goal_eta * ex_a
+            self.sum_xg_home += xg_h
+            self.sum_xg_away += xg_a
+            self.n_xg += 1
 
         # running league sums and season tallies
         self.n_matches += 1
@@ -362,6 +414,7 @@ def build_feature_table(matches: pd.DataFrame, params: RatingParams | None = Non
     table = pd.DataFrame(rows)
     table["FTR"] = np.where(table["FTHG"] > table["FTAG"], "H", np.where(table["FTHG"] < table["FTAG"], "A", "D"))
     table["y"] = table["FTR"].map({"H": 0, "D": 1, "A": 2}).astype(int)
-    if not np.isfinite(table[FEATURE_COLUMNS].to_numpy(dtype=float)).all():
+    extra = [c for c in XG_COLUMNS if c in table.columns]
+    if not np.isfinite(table[FEATURE_COLUMNS + extra].to_numpy(dtype=float)).all():
         raise ValueError("Non-finite values in the feature table.")
     return table, eng

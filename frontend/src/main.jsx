@@ -48,6 +48,55 @@ function useReveal(deps = []) {
   }, deps);
 }
 
+
+function relTime(iso) {
+  if (!iso) return null;
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (!Number.isFinite(mins)) return null;
+  if (mins < 2) return 'just now';
+  if (mins < 90) return `${mins} min ago`;
+  const hours = Math.round(mins / 60);
+  return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
+}
+function statusTone(status) {
+  const o = status?.overall;
+  return o === 'ok' ? '' : o === 'failed' ? 'bad' : o === 'degraded' ? 'warn' : 'idle';
+}
+function statusSummary(status) {
+  if (!status) return 'Checking sources…';
+  if (status.overall === 'ok') return `Refreshed ${relTime(status.last_success_at) || 'recently'}`;
+  if (status.overall === 'failed') return 'Refresh failed · snapshot kept';
+  if (status.overall === 'degraded') return 'Partial · last valid data kept';
+  return 'Automatic refresh pending';
+}
+function DataStatusPanel({ status, onRefreshed }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  async function refresh() {
+    setBusy(true); setMessage('');
+    try {
+      const res = await getJSON('/api/refresh', { method: 'POST' });
+      setMessage(`Refresh finished: ${String(res.overall).replace('_', ' ')}.`);
+      await onRefreshed?.();
+    } catch (err) { setMessage(err.message); }
+    finally { setBusy(false); }
+  }
+  if (!status) return null;
+  const badge = (src) => src.status === 'ok' ? (src.freshness === 'stale' ? 'stale' : 'ok') : src.status === 'failed' ? 'failed' : src.status === 'retained' ? 'retained' : 'idle';
+  return <section className="surface-panel status-panel">
+    <div className="panel-heading"><div><span className="panel-kicker">DATA PIPELINE</span><h2>Source status</h2><p>Each source reports when it was last pulled and the latest match date it contains. Failed refreshes keep the last valid snapshot.</p></div>
+      <button className="button-dark refresh-btn" onClick={refresh} disabled={busy}><Activity size={15}/> {busy ? 'Refreshing…' : 'Refresh now'}</button></div>
+    <div className="status-table"><div className="status-row status-head"><span>SOURCE</span><span>STATUS</span><span>LAST PULLED</span><span>DATA THROUGH</span><span>RECORDS</span></div>
+      {status.sources.map(src => <div className="status-row" key={src.key}><span><b>{src.label}</b>{src.error && <small className="status-error">{src.error}</small>}{!src.error && src.note && <small>{src.note}</small>}</span>
+        <span><i className={`status-badge ${badge(src)}`}>{badge(src) === 'idle' ? 'PENDING' : badge(src).toUpperCase()}</i></span>
+        <span>{src.fetched_at ? <>{relTime(src.fetched_at)}<small>{new Date(src.fetched_at).toLocaleString()}</small></> : <small>never</small>}</span>
+        <span>{src.source_data_through || <small>—</small>}</span><span>{src.records ?? <small>—</small>}</span></div>)}
+      {status.static_sources?.map(src => <div className="status-row" key={src.label}><span><b>{src.label}</b><small>{src.note}</small></span><span><i className="status-badge idle">STATIC</i></span><span><small>{src.as_of ? new Date(src.as_of).toLocaleDateString() : 'fixed dataset'}</small></span><span><small>—</small></span><span><small>—</small></span></div>)}
+    </div>
+    {message && <div className="table-footnote">{message}</div>}
+  </section>;
+}
+
 function Brand({ onClick, inverse = false }) {
   return <button className={`brand ${inverse ? 'brand-inverse' : ''}`} onClick={onClick} aria-label="PitchIQ home">
     <span className="brand-mark"><Activity size={18} strokeWidth={2.2} /></span>
@@ -172,12 +221,12 @@ const NAV_GROUPS = [
   { label: 'ANALYSIS', items: [['Head to head', Activity], ['Model performance', BarChart3]] },
 ];
 
-function Sidebar({ active, setActive, onHome, open, onClose }) {
+function Sidebar({ active, setActive, onHome, open, onClose, status }) {
   return <><div className={`sidebar-backdrop ${open ? 'show' : ''}`} onClick={onClose} /><aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
     <div className="sidebar-top"><Brand onClick={onHome} /><button className="icon-button mobile-close" onClick={onClose}><X size={17} /></button></div>
     <button className="competition-switch" onClick={() => setActive('Overview')}><span className="competition-monogram">PL</span><span><b>Premier League</b><small>2026 / 27 season</small></span><ChevronDown size={15} /></button>
     <nav className="side-nav">{NAV_GROUPS.map(group => <div className="nav-group" key={group.label}><div className="nav-group-label">{group.label}</div>{group.items.map(([label, Icon]) => <button key={label} className={`nav-link ${active === label ? 'active' : ''}`} onClick={() => { setActive(label); onClose(); }}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{active === label && <i />}</button>)}</div>)}</nav>
-    <div className="sidebar-bottom"><div className="sidebar-status"><span className="pulse-dot"/><div><b>Data connection</b><small>API snapshot linked</small></div><Check size={14} /></div><div className="sidebar-foot"><span>PITCHIQ / 2.4</span><span>INDEPENDENT PROJECT</span></div></div>
+    <div className="sidebar-bottom"><div className="sidebar-status"><span className={`pulse-dot ${statusTone(status)}`}/><div><b>Data connection</b><small>{statusSummary(status)}</small></div><Check size={14} /></div><div className="sidebar-foot"><span>PITCHIQ / 2.5</span><span>INDEPENDENT PROJECT</span></div></div>
   </aside></>;
 }
 
@@ -205,7 +254,7 @@ function EmptyState({ title, text, action }) {
   return <div className="empty-state"><CircleHelp size={23} /><b>{title}</b><p>{text}</p>{action}</div>;
 }
 
-function Dashboard({ overview, teams, onNavigate, onPredict }) {
+function Dashboard({ overview, teams, onNavigate, onPredict, onRefreshed }) {
   const [query, setQuery] = useState('');
   const sorted = useMemo(() => [...teams].sort((a, b) => Number(b.Overall_Team_Strength) - Number(a.Overall_Team_Strength)), [teams]);
   const pointsLeaders = useMemo(() => [...teams].sort((a, b) => Number(b.Pts) - Number(a.Pts)).slice(0, 5), [teams]);
@@ -243,6 +292,7 @@ function Dashboard({ overview, teams, onNavigate, onPredict }) {
       <section className="surface-panel forecast-teaser"><div><span className="panel-kicker">MATCH CENTRE</span><h2>Start with a fixture.</h2><p>Compare two clubs and inspect the probability split, expected goals and rating inputs.</p></div><button className="button-dark" onClick={() => onNavigate('Match predictor')}>Open predictor <ArrowRight size={16}/></button></section>
       <section className="surface-panel evidence-teaser"><div className="evidence-teaser-icon"><BarChart3 size={19}/></div><div><span className="panel-kicker">MODEL PERFORMANCE</span><h2>{model ? `${(model.accuracy * 100).toFixed(1)}%` : '—'} historical accuracy</h2><p>v2.5 ensemble · 2024/25–2025/26 holdout</p></div><button className="round-arrow" onClick={() => onNavigate('Model performance')} aria-label="Open model performance"><ArrowUpRight size={17}/></button></section>
     </div>
+    <DataStatusPanel status={overview?.data_status} onRefreshed={onRefreshed}/>
     <PageFooter />
   </div>;
 }
@@ -324,16 +374,18 @@ function TeamIntelligencePage({ teams }) {
   }, [selected]);
   const fields = [['Attack', 'Attacking_Strength'], ['Midfield', 'Midfield_Strength'], ['Defence', 'Defensive_Strength'], ['Goalkeeping', 'Goalkeeping_Strength'], ['Squad depth', 'Squad_Depth_Score']];
   return <div className="workspace-page">
-    <PageHeader eyebrow="TEAM INTELLIGENCE / 03" title="The shape of a team." subtitle="Explore independent club ratings and the components that make up each team's profile." aside={<span className="method-chip"><Shield size={14}/> Current-season snapshot</span>} />
+    <PageHeader eyebrow="TEAM INTELLIGENCE / 03" title="The shape of a team." subtitle="Explore independent club ratings and the components that make up each team's profile." aside={<span className="method-chip"><Shield size={14}/> Performance + squad quality</span>} />
     <div className="team-intel-layout">
       <section className="surface-panel team-directory"><div className="panel-heading"><div><span className="panel-kicker">CLUB DIRECTORY</span><h2>All clubs</h2><p>Sorted by overall team-strength index.</p></div></div><label className="wide-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search a club"/><span>{filtered.length} clubs</span></label>
         <div className="club-list">{filtered.map((team, index) => <button className={`club-list-row ${selected === team.Squad ? 'selected' : ''}`} key={team.Squad} onClick={() => setSelected(team.Squad)}><span className="club-list-rank">{String(sorted.findIndex(t => t.Squad === team.Squad) + 1).padStart(2, '0')}</span><ClubMark name={team.Squad}/><span className="club-list-info"><b>{team.Squad}</b><small>{team.MP ?? '—'} matches · {team.Pts ?? '—'} points</small></span><span className="club-list-rating">{number(team.Overall_Team_Strength)}</span><ChevronRight size={15}/></button>)}{!filtered.length && <div className="table-empty">No clubs found.</div>}</div>
       </section>
       <section className="surface-panel team-detail-panel">{!selected ? <div className="prediction-empty"><div className="empty-orbit"><Shield size={28}/></div><span className="panel-kicker">CLUB PROFILE</span><h2>Select a club<br/><em>to inspect its profile.</em></h2><p>Choose a club from the directory to view its strength breakdown, league snapshot and squad overview.</p></div> : loading ? <div className="detail-loading"><span className="spin-loader"/><b>Loading club profile…</b></div> : detail?.error ? <EmptyState title="Could not load this profile" text={detail.error}/> : detail?.team ? <>
-        <div className="team-detail-head"><div><span className="panel-kicker">TEAM PROFILE / 2026–27</span><div className="team-detail-name"><ClubMark name={selected}/><h2>{selected}</h2></div><p>Independent current-season strength profile.</p></div><div className="overall-score"><strong>{number(detail.team.Overall_Team_Strength)}</strong><span>OVERALL / 100</span></div></div>
+        <div className="team-detail-head"><div><span className="panel-kicker">TEAM PROFILE / 2026–27</span><div className="team-detail-name"><ClubMark name={selected}/><h2>{selected}</h2></div><p>Evidence-weighted strength profile.</p></div><div className="overall-score"><strong>{number(detail.team.Overall_Team_Strength)}</strong><span>OVERALL / 100</span></div></div>
         <div className="team-component-list">{fields.map(([label, key]) => <div className="team-component" key={key}><span>{label}</span><RatingTrack value={detail.team[key]}/><b>{number(detail.team[key])}</b></div>)}</div>
+        <div className="component-split"><div className="panel-kicker">WHAT DRIVES THE SCORE</div>{[['Attack', 'Perf_Attack', 'Squad_Attack'], ['Midfield', 'Perf_Midfield', 'Squad_Midfield'], ['Defence', 'Perf_Defence', 'Squad_Defence'], ['Goalkeeping', 'Perf_Goalkeeper', 'Squad_Goalkeeper']].map(([label, perf, squad]) => <div key={label}><span>{label}</span><small>Performance <b>{detail.team[perf] != null ? number(detail.team[perf]) : 'n/a'}</b></small><small>Squad <b>{number(detail.team[squad])}</b></small></div>)}<p className="model-caveat">65% current-season performance, shrunk toward last season by measured reliability{detail.team.Promoted_Prior ? ' (promoted club: prior set to the measured promoted-club level)' : ''}, plus 35% squad quality. Rating confidence {number((detail.team.Rating_Confidence ?? 0) * 100, 0)}% · {number((detail.team.Squad_Evidence_Share ?? 0) * 100, 0)}% of the starting XI has player-level evidence.</p></div>
         <div className="team-detail-stats"><div><span>LEAGUE POSITION</span><strong>{detail.team.Rk ?? '—'}</strong></div><div><span>PLAYED</span><strong>{detail.team.MP ?? '—'}</strong></div><div><span>POINTS</span><strong>{detail.team.Pts ?? '—'}</strong></div><div><span>GOAL DIFFERENCE</span><strong>{detail.team.GD > 0 ? '+' : ''}{detail.team.GD ?? '—'}</strong></div></div>
         <div className="squad-overview"><div className="panel-kicker">SQUAD SNAPSHOT</div><div><span>Starting XI FPL rating</span><b>{number(detail.team.Starting_XI_FPL_Rating)}</b></div><div><span>Bench rating</span><b>{number(detail.team.Bench_FPL_Rating)}</b></div><div><span>Players in dataset</span><b>{detail.players?.length ?? '—'}</b></div></div>
+        <div className="club-players"><div className="panel-kicker">TOP RATED PLAYERS</div>{[...(detail.players || [])].sort((a, b) => (Number(b.Rating_Confidence >= 0.3) - Number(a.Rating_Confidence >= 0.3)) || (Number(b.Rating || 0) - Number(a.Rating || 0))).slice(0, 6).map(pl => <div key={pl.Player_ID}><span><b>{pl.player_name}</b><small>{pl.Position} · {pl.Rating_Basis}</small></span><strong>{number(pl.Rating, 0)}</strong><i className={`conf-chip ${String(pl.Confidence_Label || '').toLowerCase().replace(' ', '-')}`}>{pl.Confidence_Label}</i></div>)}</div>
       </> : <div className="prediction-empty"><h2>Choose a club.</h2></div>}</section>
     </div>
     <PageFooter />
@@ -347,14 +399,14 @@ function PlayerIntelligencePage({ teams }) {
   const [query, setQuery] = useState('');
   const [club, setClub] = useState('All clubs');
   const [position, setPosition] = useState('All positions');
+  const [evidence, setEvidence] = useState('Evidence-based only');
   useEffect(() => {
     let cancelled = false;
     async function load() {
       setLoading(true); setError('');
       try {
-        const all = await Promise.all(teams.map(team => getJSON(`/api/teams/${encodeURIComponent(team.Squad)}`)));
-        const roster = all.flatMap(data => (data.players || []).map(player => ({ ...player, Club: player.Club || data.team?.Squad })));
-        if (!cancelled) setPlayers(roster);
+        const data = await getJSON('/api/players?limit=800');
+        if (!cancelled) setPlayers(data.players || []);
       } catch (err) { if (!cancelled) setError(err.message); }
       finally { if (!cancelled) setLoading(false); }
     }
@@ -365,16 +417,17 @@ function PlayerIntelligencePage({ teams }) {
     const matchesQuery = `${player.player_name || ''} ${player.Club || ''}`.toLowerCase().includes(query.toLowerCase());
     const matchesClub = club === 'All clubs' || player.Club === club;
     const matchesPosition = position === 'All positions' || player.Position === position;
-    return matchesQuery && matchesClub && matchesPosition;
-  }).sort((a, b) => Number(b.FPL_Contribution_Rating || 0) - Number(a.FPL_Contribution_Rating || 0)), [players, query, club, position]);
+    const matchesEvidence = evidence === 'Include price-implied' || (player.Rating_Basis !== 'Price-implied' && player.Rating_Basis !== 'Limited evidence');
+    return matchesQuery && matchesClub && matchesPosition && matchesEvidence;
+  }).sort((a, b) => Number(b.Rating || 0) - Number(a.Rating || 0)), [players, query, club, position, evidence]);
   const topPlayer = filtered[0];
   return <div className="workspace-page">
-    <PageHeader eyebrow="PLAYER INTELLIGENCE / 04" title="The people behind the numbers." subtitle="Explore the current FPL player snapshot by club, position, points and contribution rating." aside={<span className="method-chip"><Users size={14}/> Player snapshot</span>} />
-    <div className="player-toolbar surface-panel"><label className="wide-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search players or clubs"/><span>{loading ? 'Loading…' : `${formatNumber(filtered.length)} players`}</span></label><select value={club} onChange={e => setClub(e.target.value)}><option>All clubs</option>{teams.map(team => <option key={team.Squad}>{team.Squad}</option>)}</select><select value={position} onChange={e => setPosition(e.target.value)}><option>All positions</option><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select></div>
+    <PageHeader eyebrow="PLAYER INTELLIGENCE / 04" title="The people behind the numbers." subtitle="Position-specific ratings from per-90 output, expected goals and assists, defensive contributions and minutes, with an explicit confidence for every player." aside={<span className="method-chip"><Users size={14}/> Player snapshot</span>} />
+    <div className="player-toolbar surface-panel"><label className="wide-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search players or clubs"/><span>{loading ? 'Loading…' : `${formatNumber(filtered.length)} players`}</span></label><select value={club} onChange={e => setClub(e.target.value)}><option>All clubs</option>{teams.map(team => <option key={team.Squad}>{team.Squad}</option>)}</select><select value={position} onChange={e => setPosition(e.target.value)}><option>All positions</option><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select><select value={evidence} onChange={e => setEvidence(e.target.value)}><option>Evidence-based only</option><option>Include price-implied</option></select></div>
     {error && <div className="inline-error-panel">{error}</div>}
-    {loading ? <div className="surface-panel loading-panel"><span className="spin-loader"/><b>Collecting player snapshots from club profiles…</b><p>This page reads the existing team-detail endpoints; no player metrics are fabricated.</p></div> : <>
-      {topPlayer && <section className="player-feature surface-panel"><div className="player-feature-symbol"><Users size={22}/></div><div><span className="panel-kicker">TOP CONTRIBUTION RATING / FILTERED VIEW</span><h2>{topPlayer.player_name}</h2><p>{topPlayer.Club} · {topPlayer.Position} · {topPlayer.total_points ?? 0} total points</p></div><div className="player-feature-score"><strong>{number(topPlayer.FPL_Contribution_Rating)}</strong><span>CONTRIBUTION INDEX</span></div></section>}
-      <section className="surface-panel player-table-panel"><div className="panel-heading"><div><span className="panel-kicker">PLAYER DIRECTORY</span><h2>Current player records</h2><p>Use the filters to narrow the current-season snapshot.</p></div></div><div className="player-table"><div className="player-table-head"><span>PLAYER</span><span>CLUB / POSITION</span><span>FPL POINTS</span><span>CONTRIBUTION</span><span>PRICE</span></div>{filtered.slice(0, 100).map(player => <div className="player-table-row" key={`${player.Player_ID}-${player.Club}`}><div className="player-name-cell"><span className="player-initials">{initials(player.player_name)}</span><b>{player.player_name}</b></div><div className="player-club-cell"><b>{player.Club}</b><small>{player.Position}</small></div><strong>{player.total_points ?? '—'}</strong><strong>{number(player.FPL_Contribution_Rating)}</strong><span>£{number(player.now_cost, 1)}m</span></div>)}{!filtered.length && <div className="table-empty">No players match the selected filters.</div>}</div>{filtered.length > 100 && <div className="table-footnote">Showing the first 100 matching players. Refine your search to narrow the list.</div>}</section>
+    {loading ? <div className="surface-panel loading-panel"><span className="spin-loader"/><b>Loading player ratings…</b><p>Ratings combine current-season and 2025/26 evidence; players without minutes are rated by price and labelled as such.</p></div> : <>
+      {topPlayer && <section className="player-feature surface-panel"><div className="player-feature-symbol"><Users size={22}/></div><div><span className="panel-kicker">TOP RATING / FILTERED VIEW</span><h2>{topPlayer.player_name}</h2><p>{topPlayer.Club} · {topPlayer.Position} · {topPlayer.total_points ?? 0} total points</p></div><div className="player-feature-score"><strong>{number(topPlayer.Rating)}</strong><span>RATING · {String(topPlayer.Confidence_Label || '').toUpperCase()} CONFIDENCE</span></div></section>}
+      <section className="surface-panel player-table-panel"><div className="panel-heading"><div><span className="panel-kicker">PLAYER DIRECTORY</span><h2>Current player records</h2><p>Use the filters to narrow the current-season snapshot.</p></div></div><div className="player-table player-table-v2"><div className="player-table-head"><span>PLAYER</span><span>CLUB / POSITION</span><span>RATING</span><span>ATK · CRE · DEF</span><span>CONFIDENCE</span><span>FPL PTS</span><span>PRICE</span></div>{filtered.slice(0, 100).map(player => <div className="player-table-row" key={`${player.Player_ID}-${player.Club}`}><div className="player-name-cell"><span className="player-initials">{initials(player.player_name)}</span><span><b>{player.player_name}</b>{player.Transfer_Status && player.Transfer_Status !== 'Retained_Same_Club' && <small className="transfer-note">{String(player.Transfer_Status).replace('Unmatched_New_Signing', 'No 2025/26 record matched').replace(/_/g, ' ')}</small>}</span></div><div className="player-club-cell"><b>{player.Club}</b><small>{player.Position}</small></div><strong>{number(player.Rating, 0)}</strong><span className="sub-ratings">{player.Position === 'GK' ? `GK ${number(player.Defending_Rating, 0)}` : `${number(player.Attack_Rating, 0)} · ${number(player.Creativity_Rating, 0)} · ${number(player.Defending_Rating, 0)}`}</span><span><i className={`conf-chip ${String(player.Confidence_Label || '').toLowerCase().replace(' ', '-')}`}>{player.Confidence_Label}</i><small className="basis-note">{player.Rating_Basis}</small></span><strong>{player.total_points ?? '—'}</strong><span>£{number(player.now_cost, 1)}m</span></div>)}{!filtered.length && <div className="table-empty">No players match the selected filters.</div>}</div>{filtered.length > 100 && <div className="table-footnote">Showing the first 100 matching players. Refine your search to narrow the list.</div>}</section>
     </>}
     <PageFooter />
   </div>;
@@ -409,15 +462,17 @@ function HeadToHeadPage({ teams }) {
 
 function ModelPerformancePage({ overview }) {
   const metrics = overview?.test_metrics || [];
-  const blend = metrics.find(item => item.model === overview?.model_metadata?.ensemble_name) || metrics.find(item => item.model === 'PitchIQ v2.5 Ensemble');
+  const blend = metrics.find(item => item.is_production) || metrics.find(item => item.model === overview?.model_metadata?.ensemble_name);
+  const evalStatus = overview?.evaluation;
   const sortedByLog = [...metrics].filter(item => item.log_loss != null).sort((a, b) => a.log_loss - b.log_loss);
   return <div className="workspace-page">
     <PageHeader eyebrow="MODEL PERFORMANCE / 06" title="Evidence, not promises." subtitle="Inspect the model's historical holdout results and the blend used for current predictions." aside={<span className="method-chip"><BarChart3 size={14}/> Backtest report</span>} />
-    <div className="performance-callout"><div><span className="panel-kicker">TEST PERIOD / 2024–25 TO 2025–26</span><h2>Historical holdout performance</h2><p>The test set is separate from the training window. Results describe past fixtures and should not be interpreted as a guarantee of future prediction quality.</p></div><div className="performance-callout-meta"><strong>{blend ? formatNumber(overview?.model_metadata?.test_matches ?? 760) : '—'}</strong><span>TEST FIXTURES</span></div></div>
+    {evalStatus && !evalStatus.available && <div className="inline-error-panel">Evaluation metrics are unavailable: {evalStatus.reason}</div>}
+    <div className="performance-callout"><div><span className="panel-kicker">TEST PERIOD / 2024–25 TO 2025–26</span><h2>Historical holdout performance</h2><p>The test set is separate from the training window. Results describe past fixtures and should not be interpreted as a guarantee of future prediction quality.</p></div><div className="performance-callout-meta"><strong>{blend && evalStatus?.test_matches ? formatNumber(evalStatus.test_matches) : '—'}</strong><span>TEST FIXTURES{evalStatus?.generated_at ? ` · REPORT ${new Date(evalStatus.generated_at).toLocaleDateString()}` : ''}</span></div></div>
     <div className="performance-stat-grid"><StatCard label="BLENDED ACCURACY" value={blend ? `${(blend.accuracy * 100).toFixed(1)}%` : '—'} helper={overview?.model_metadata?.ensemble_name || 'Selected classifier + Poisson'} icon={Target}/><StatCard label="BLENDED LOG LOSS" value={blend ? number(blend.log_loss, 3) : '—'} helper="Lower is better" icon={Activity}/><StatCard label="BLENDED BRIER SCORE" value={blend ? number(blend.brier_score, 3) : '—'} helper="Lower is better" icon={Gauge}/><StatCard label="TRAINING RECORDS" value={formatNumber(overview?.training_matches)} helper={overview?.training_period || '—'} icon={Database}/></div>
     <section className="surface-panel class-recall-panel"><div className="panel-heading"><div><span className="panel-kicker">CLASS-LEVEL DIAGNOSTICS</span><h2>Which outcomes does the model recognise?</h2><p>Recall measures the share of actual outcomes correctly identified as each class.</p></div></div><div className="class-recall-grid"><div><span>HOME WIN RECALL</span><b>{blend ? `${(blend.home_recall * 100).toFixed(1)}%` : '—'}</b></div><div className="draw-recall-warning"><span>DRAW RECALL</span><b>{blend ? `${(blend.draw_recall * 100).toFixed(1)}%` : '—'}</b><small>Known weakness; draw boosts degraded validation probability scores.</small></div><div><span>AWAY WIN RECALL</span><b>{blend ? `${(blend.away_recall * 100).toFixed(1)}%` : '—'}</b></div></div></section>
     {(() => { const v24 = metrics.find(i => i.model?.startsWith('v2.4 RF+Poisson (as shipped')); return blend && v24 ? <p className="model-caveat">On the same {formatNumber(overview?.model_metadata?.test_matches ?? 760)} fixtures, v2.5 log loss is {number(blend.log_loss, 3)} against {number(v24.log_loss, 3)} for v2.4 (lower is better). The gap is small relative to sampling noise, and draws are not separable from the available data, so the model almost never picks a draw as the single most likely result.</p> : null; })()}
-    <section className="surface-panel model-results-panel"><div className="panel-heading"><div><span className="panel-kicker">MODEL COMPARISON</span><h2>Holdout results by model</h2><p>Baselines, the v2.4 model and every v2.5 component on the same fixtures.</p></div></div><div className="model-result-head"><span>MODEL</span><span>ACCURACY</span><span>LOG LOSS</span><span>BRIER SCORE</span></div>{metrics.map(item => <div className={`model-result-row ${item.model === overview?.model_metadata?.ensemble_name ? 'model-result-highlight' : ''}`} key={item.model}><div><b>{item.model}</b>{item.model === overview?.model_metadata?.ensemble_name && <small>Selected blend</small>}</div><strong>{(item.accuracy * 100).toFixed(1)}%</strong><strong>{number(item.log_loss, 3)}</strong><strong>{number(item.brier_score, 3)}</strong></div>)}{!metrics.length && <div className="table-empty">Model test metrics are not available from the API.</div>}<div className="table-footnote">Accuracy = correct class rate. Log loss and Brier score evaluate probability quality; lower values are better.</div></section>
+    <section className="surface-panel model-results-panel"><div className="panel-heading"><div><span className="panel-kicker">MODEL COMPARISON</span><h2>Holdout results by model</h2><p>Baselines, the v2.4 model and every v2.5 component on the same fixtures.</p></div></div><div className="model-result-head"><span>MODEL</span><span>ACCURACY</span><span>LOG LOSS</span><span>BRIER SCORE</span></div>{metrics.map(item => <div className={`model-result-row ${item.is_production ? 'model-result-highlight' : ''}`} key={item.model}><div><b>{item.model}</b>{item.is_production && <small>Selected blend</small>}</div><strong>{(item.accuracy * 100).toFixed(1)}%</strong><strong>{number(item.log_loss, 3)}</strong><strong>{number(item.brier_score, 3)}</strong></div>)}{!metrics.length && <div className="table-empty">Model test metrics are not available from the API.</div>}<div className="table-footnote">Accuracy = correct class rate. Log loss and Brier score evaluate probability quality; lower values are better.</div></section>
     <section className="surface-panel model-method-panel"><div className="panel-heading"><div><span className="panel-kicker">PREDICTION PIPELINE</span><h2>How the forecast is assembled</h2></div></div><div className="pipeline-steps"><div><span>01</span><b>Ratings and features</b><p>Elo, attack/defence ratings, opponent-adjusted form, rest days and head-to-head, built only from earlier results.</p></div><i><ArrowRight size={15}/></i><div><span>02</span><b>Seven models</b><p>Elo, two logistic models, random forest, XGBoost, home/away Poisson goals and Dixon-Coles.</p></div><i><ArrowRight size={15}/></i><div><span>03</span><b>Equal-weight blend</b><p>{number((overview?.model_metadata?.ml_probability_weight ?? 0) * 100, 0)}% classifiers / {number((overview?.model_metadata?.poisson_probability_weight ?? 0) * 100, 0)}% goal models. No draw or home-advantage adjustment is applied.</p></div></div><p className="model-caveat">{overview?.training_status || 'Training metadata is not available.'}</p></section>
     <PageFooter />
   </div>;
@@ -428,7 +483,7 @@ function MatchdayFixtureCard({ item }) {
   const prediction = item.prediction;
   const probabilities = prediction.probabilities;
   return <article className="surface-panel matchday-fixture-card">
-    <div className="matchday-fixture-top"><span>FIXTURE {String(item.fixture_number).padStart(2, '0')}</span><span className="prediction-outcome">{prediction.predicted_outcome}</span></div>
+    <div className="matchday-fixture-top"><span>FIXTURE {String(item.fixture_number).padStart(2, '0')}{item.date ? ` · ${item.date}${item.kickoff ? ` ${item.kickoff}` : ''}` : ''}</span><span className="prediction-outcome">{prediction.predicted_outcome}</span></div>
     <div className="matchday-fixture-teams">
       <div className="matchday-club"><ClubMark name={item.home_team}/><b>{item.home_team}</b><small>HOME</small></div>
       <div className="matchday-score"><strong>{number(prediction.expected_goals.home, 2)}</strong><span>EXPECTED GOALS</span><strong>{number(prediction.expected_goals.away, 2)}</strong></div>
@@ -477,7 +532,7 @@ function MatchdayPredictorPage() {
       </div>
       <div className="matchday-section-heading"><div><span className="panel-kicker">MATCHDAY {data.matchday} / ALL FIXTURES</span><h2>Fixture-by-fixture forecast</h2></div><span className="method-chip"><Activity size={14}/> {data.model}</span></div>
       <div className="matchday-fixture-grid">{data.fixtures.map(item => <MatchdayFixtureCard key={`${item.home_team}-${item.away_team}`} item={item}/>)}</div>
-      <p className="model-caveat">Probabilities represent model estimates, not certainties. Matchday fixture dates and kick-off times are not included in the current schedule snapshot.</p>
+      <p className="model-caveat">Probabilities represent model estimates, not certainties. Dates and kick-off times come from the refreshed league schedule (UK time) and may change.</p>
     </>}
     <PageFooter />
   </div>;
@@ -533,11 +588,11 @@ function ConnectionError({ error, onRetry }) {
   return <div className="connection-error"><div className="error-symbol"><Database size={24}/></div><Eyebrow>DATA CONNECTION</Eyebrow><h2>We couldn't reach the data engine.</h2><p>{error}</p><span>Start the FastAPI backend, then retry the connection.</span><button className="button-dark" onClick={onRetry}><RefreshCw size={15}/> Retry connection</button></div>;
 }
 
-function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileOpen, onClose, onRetry, error }) {
+function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileOpen, onClose, onRetry, error, onRefreshed }) {
   let content;
   if (error) content = <ConnectionError error={error} onRetry={onRetry}/>;
   else if (!overview) content = <LoadingScreen/>;
-  else if (active === 'Overview') content = <Dashboard overview={overview} teams={teams} onNavigate={setActive}/>;
+  else if (active === 'Overview') content = <Dashboard overview={overview} teams={teams} onNavigate={setActive} onRefreshed={onRefreshed}/>;
   else if (active === 'Match predictor') content = <PredictorPage teams={teams}/>;
   else if (active === 'Matchday predictor') content = <MatchdayPredictorPage/>;
   else if (active === 'Table predictor') content = <TablePredictorPage/>;
@@ -545,7 +600,7 @@ function Workspace({ overview, teams, active, setActive, onHome, onMenu, mobileO
   else if (active === 'Player intelligence') content = <PlayerIntelligencePage teams={teams}/>;
   else if (active === 'Head to head') content = <HeadToHeadPage teams={teams}/>;
   else if (active === 'Model performance') content = <ModelPerformancePage overview={overview}/>;
-  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview}/>{content}</div></div>;
+  return <div className="workspace-shell"><Sidebar active={active} setActive={setActive} onHome={onHome} open={mobileOpen} onClose={onClose} status={overview?.data_status}/><div className="workspace-main"><Topbar active={active} onMenu={onMenu} onHome={onHome} overview={overview}/>{content}</div></div>;
 }
 
 function App() {
@@ -564,10 +619,13 @@ function App() {
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   }
+  async function loadSilently() {
+    try { const [o, t] = await Promise.all([getJSON('/api/overview'), getJSON('/api/teams')]); setOverview(o); setTeams(t.teams || []); } catch (err) { setError(err.message); }
+  }
   useEffect(() => { loadData(); }, []);
   function enterWorkspace() { setMode('workspace'); setActive('Overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   function goHome() { setMode('landing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  return mode === 'landing' ? <LandingPage overview={overview} teams={teams} onEnter={enterWorkspace}/> : <Workspace overview={loading ? null : overview} teams={teams} active={active} setActive={setActive} onHome={goHome} onMenu={() => setMobileOpen(true)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} onRetry={loadData} error={error}/>;
+  return mode === 'landing' ? <LandingPage overview={overview} teams={teams} onEnter={enterWorkspace}/> : <Workspace overview={loading ? null : overview} teams={teams} active={active} setActive={setActive} onHome={goHome} onMenu={() => setMobileOpen(true)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} onRetry={loadData} error={error} onRefreshed={loadSilently}/>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
