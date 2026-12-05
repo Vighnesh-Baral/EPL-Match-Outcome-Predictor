@@ -119,16 +119,16 @@ Season,Matchday,Fixture,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,Played,Status,Sourc
 2026-27,12,115,2026-11-29 14:05:00,Fulham,Bournemouth,1.0,2.0,A,True,Completed,FPL public fixtures endpoint
 2026-27,12,120,2026-11-29 14:05:00,Sunderland,Tottenham Hotspur,0.0,2.0,A,True,Completed,FPL public fixtures endpoint
 2026-27,12,111,2026-11-29 16:30:00,Arsenal,Manchester City,2.0,2.0,D,True,Completed,FPL public fixtures endpoint
-2026-27,13,125,2026-12-01 20:00:00,Coventry City,Ipswich Town,2.0,0.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,124,2026-12-02 19:30:00,Chelsea,Crystal Palace,2.0,1.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,126,2026-12-02 19:30:00,Hull City,Nottingham Forest,1.0,1.0,D,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,127,2026-12-02 19:30:00,Liverpool,Sunderland,2.0,1.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,128,2026-12-02 19:30:00,Manchester City,Leeds United,2.0,0.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,121,2026-12-02 20:15:00,Aston Villa,Everton,2.0,1.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,122,2026-12-02 20:15:00,Bournemouth,Brighton,0.0,0.0,D,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,123,2026-12-02 20:15:00,Brentford,Arsenal,1.0,1.0,D,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,129,2026-12-02 20:15:00,Newcastle United,Manchester United,2.0,1.0,H,True,Completed (provisional),FPL public fixtures endpoint
-2026-27,13,130,2026-12-03 20:00:00,Tottenham Hotspur,Fulham,1.0,1.0,D,True,Completed (provisional),FPL public fixtures endpoint
+2026-27,13,125,2026-12-01 20:00:00,Coventry City,Ipswich Town,2.0,0.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,124,2026-12-02 19:30:00,Chelsea,Crystal Palace,2.0,1.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,126,2026-12-02 19:30:00,Hull City,Nottingham Forest,1.0,1.0,D,True,Completed,FPL public fixtures endpoint
+2026-27,13,127,2026-12-02 19:30:00,Liverpool,Sunderland,2.0,1.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,128,2026-12-02 19:30:00,Manchester City,Leeds United,2.0,0.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,121,2026-12-02 20:15:00,Aston Villa,Everton,2.0,1.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,122,2026-12-02 20:15:00,Bournemouth,Brighton,0.0,0.0,D,True,Completed,FPL public fixtures endpoint
+2026-27,13,123,2026-12-02 20:15:00,Brentford,Arsenal,1.0,1.0,D,True,Completed,FPL public fixtures endpoint
+2026-27,13,129,2026-12-02 20:15:00,Newcastle United,Manchester United,2.0,1.0,H,True,Completed,FPL public fixtures endpoint
+2026-27,13,130,2026-12-03 20:00:00,Tottenham Hotspur,Fulham,1.0,1.0,D,True,Completed,FPL public fixtures endpoint
 2026-27,14,134,2026-12-05 12:30:00,Chelsea,Liverpool,,,,False,Scheduled,FPL public fixtures endpoint
 2026-27,14,131,2026-12-05 15:00:00,Aston Villa,Crystal Palace,,,,False,Scheduled,FPL public fixtures endpoint
 2026-27,14,132,2026-12-05 15:00:00,Bournemouth,Hull City,,,,False,Scheduled,FPL public fixtures endpoint
