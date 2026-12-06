@@ -129,3 +129,10 @@ Season,Matchday,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,Source
 2026-27,13,2026-12-02 20:15:00,Brentford,Arsenal,1.0,1.0,D,FPL public fixtures endpoint
 2026-27,13,2026-12-02 20:15:00,Newcastle United,Manchester United,2.0,1.0,H,FPL public fixtures endpoint
 2026-27,13,2026-12-03 20:00:00,Tottenham Hotspur,Fulham,1.0,1.0,D,FPL public fixtures endpoint
+2026-27,14,2026-12-05 12:30:00,Chelsea,Liverpool,3.0,0.0,H,FPL public fixtures endpoint
+2026-27,14,2026-12-05 15:00:00,Aston Villa,Crystal Palace,3.0,3.0,D,FPL public fixtures endpoint
+2026-27,14,2026-12-05 15:00:00,Bournemouth,Hull City,0.0,2.0,A,FPL public fixtures endpoint
+2026-27,14,2026-12-05 15:00:00,Leeds United,Ipswich Town,2.0,1.0,H,FPL public fixtures endpoint
+2026-27,14,2026-12-05 16:35:00,Manchester United,Coventry City,3.0,1.0,H,FPL public fixtures endpoint
+2026-27,14,2026-12-05 17:30:00,Nottingham Forest,Brighton,0.0,0.0,D,FPL public fixtures endpoint
+2026-27,14,2026-12-05 20:00:00,Brentford,Manchester City,1.0,1.0,D,FPL public fixtures endpoint
