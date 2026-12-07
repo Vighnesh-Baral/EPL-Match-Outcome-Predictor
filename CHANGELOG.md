@@ -1,5 +1,13 @@
 # Changelog
 
+
+## Vercel deployment readiness (unreleased)
+- Read-only deployment mode (`VERCEL=1` or `PITCHIQ_READ_ONLY=1`): scheduler off, manual refresh disabled, 8-hour freshness window. See `DEPLOY_VERCEL.md`.
+- Rating-cache and model-save writes no longer fail a request on a read-only disk.
+- `refresh-data.yml` retrains and commits the V2.5 model when new results arrive, so deployed data and model stay in sync.
+- `requirements.txt`: exact scikit-learn/XGBoost pins; CPU-only XGBoost on Linux (bundle 584 MB -> 318 MB). Added `.python-version`, `.vercelignore`.
+- Data connection panel hides "Refresh now" when manual refresh is unavailable. No prediction or rating changes.
+
 ## 2.7.0 — release stabilisation (production model unchanged: V2.5, 2.5.0)
 - Retired the obsolete V3 refresh: `src/refresh.py` (could not import; nothing in the app used it) and the nightly
   `.github/workflows/pitchiq-data-refresh.yml` that ran it. The six tests that targeted removed V3 APIs were replaced by

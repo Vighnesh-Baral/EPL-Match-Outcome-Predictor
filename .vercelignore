@@ -1,0 +1,14 @@
+# Not needed at runtime; keeps the Vercel upload and function bundle small.
+.git
+.github
+.pytest_cache
+__pycache__
+venv
+.venv
+tests
+frontend
+Claude outputs
+Data/Snapshots
+Data/Raw/fpl_history
+start_windows.bat
+run.py

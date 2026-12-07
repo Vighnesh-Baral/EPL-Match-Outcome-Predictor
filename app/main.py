@@ -21,6 +21,12 @@ from src.season_simulator import get_matchday_predictions, simulate_final_table,
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 import json, os, time
 from datetime import datetime, timezone
+
+# Read-only hosting (Vercel Functions): no writable disk, no background threads, no in-app ingestion.
+# Fresh data arrives through a new deployment instead (see DEPLOY_VERCEL.md).
+READ_ONLY_DEPLOYMENT = bool(os.environ.get("VERCEL")) or os.environ.get("PITCHIQ_READ_ONLY", "").strip().lower() in {"1", "true", "yes", "on"}
+if READ_ONLY_DEPLOYMENT:
+    os.environ.setdefault("PITCHIQ_AUTO_REFRESH_ENABLED", "0")
 from pathlib import Path
 from fastapi import Header
 import sys
@@ -64,7 +70,7 @@ def get_data() -> dict[str, Any]:
             "snapshot": snapshot, "historical_match_count": int(len(matches)), "model_bundle": model_bundle}
 
 # ---------------------------------------------------------------- data status / manual refresh
-STALE_HOURS = float(os.environ.get("PITCHIQ_STALE_HOURS", "3"))
+STALE_HOURS = float(os.environ.get("PITCHIQ_STALE_HOURS", "8" if READ_ONLY_DEPLOYMENT else "3"))   # deployed data only changes when a new deployment goes out
 REFRESH_COOLDOWN_SECONDS = 60
 _last_refresh_started = 0.0
 
@@ -110,6 +116,8 @@ def build_data_status() -> dict[str, Any]:
     except Exception as exc:
         scheduler = {"enabled": False, "state": "unavailable", "last_error": str(exc)[:300]}
         freshness_hours = STALE_HOURS
+    if READ_ONLY_DEPLOYMENT:
+        freshness_hours = STALE_HOURS      # no in-app scheduler: data is as fresh as the latest deployment
     root = Path(__file__).resolve().parents[1]
     live_dir = root / "Data/Raw/2026_27"
     definitions = {
@@ -204,7 +212,7 @@ def build_data_status() -> dict[str, Any]:
         "completed_matches": finished, "latest_data_through": latest_through,
         "auto_refresh": scheduler,
         "schedule_fallback": ledger.get("schedule_fallback"),
-        "refresh": {"manual_available": True, "cooldown_seconds": REFRESH_COOLDOWN_SECONDS,
+        "refresh": {"manual_available": not READ_ONLY_DEPLOYMENT, "cooldown_seconds": REFRESH_COOLDOWN_SECONDS,
                     "token_required": bool(os.environ.get("PITCHIQ_REFRESH_TOKEN"))},
     }
 
@@ -393,6 +401,8 @@ def data_status():
 def manual_refresh(x_refresh_token: str | None = Header(default=None)):
     """Run the automated ingestion now.  Cooldown-limited; optional token via PITCHIQ_REFRESH_TOKEN."""
     global _last_refresh_started
+    if READ_ONLY_DEPLOYMENT:
+        raise HTTPException(status_code=405, detail="Manual refresh is disabled on this deployment. Data updates with each scheduled deployment.")
     token = os.environ.get("PITCHIQ_REFRESH_TOKEN")
     if token and x_refresh_token != token:
         raise HTTPException(status_code=403, detail="A valid X-Refresh-Token header is required.")

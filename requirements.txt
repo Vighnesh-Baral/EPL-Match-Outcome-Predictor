@@ -1,8 +1,11 @@
 pandas>=2.2,<3.0
 numpy>=1.26,<3.0
 scipy>=1.11
-scikit-learn>=1.5,<2.0
-xgboost>=2.1,<4.0
+scikit-learn==1.9.1
+xgboost==3.4.1; sys_platform != "linux"
+# Linux wheels of xgboost 3.x pull in a 205 MB GPU library (nvidia-nccl); the CPU build keeps the
+# deployment bundle under Vercel's 500 MB Python limit. Same version, same `import xgboost`.
+xgboost-cpu==3.4.1; sys_platform == "linux"
 joblib>=1.4
 fastapi>=0.115
 uvicorn[standard]>=0.30

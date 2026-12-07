@@ -89,8 +89,8 @@ function DataStatusPanel({ status, onRefreshed, onNavigate }) {
   const overall = status.overall === 'ok' ? 'Connected' : status.overall === 'failed' ? 'Refresh failed' : status.overall === 'degraded' ? 'Partially connected' : 'Awaiting first refresh';
   const freshness = status.latest_data_through || 'Not available';
   return <section className="surface-panel data-connection-panel">
-    <div className="panel-heading"><div><span className="panel-kicker">DATA PIPELINE</span><h2>Data connection</h2><p>PitchIQ checks for new FPL data automatically while the backend is running.</p></div>
-      <button className="button-dark refresh-btn" onClick={refresh} disabled={busy}><Activity size={15}/> {busy ? 'Refreshing…' : 'Refresh now'}</button></div>
+    <div className="panel-heading"><div><span className="panel-kicker">DATA PIPELINE</span><h2>Data connection</h2><p>{status.refresh?.manual_available === false ? 'PitchIQ publishes new FPL data with each scheduled update.' : 'PitchIQ checks for new FPL data automatically while the backend is running.'}</p></div>
+      {status.refresh?.manual_available !== false && <button className="button-dark refresh-btn" onClick={refresh} disabled={busy}><Activity size={15}/> {busy ? 'Refreshing…' : 'Refresh now'}</button>}</div>
     <div className="connection-summary-grid">
       <div><span>CONNECTION</span><b>{overall}</b></div>
       <div><span>LAST SUCCESSFUL UPDATE</span><b>{relTime(status.last_success_at) || 'Not yet refreshed'}</b><small>{status.last_success_at ? new Date(status.last_success_at).toLocaleString() : 'No successful refresh recorded'}</small></div>

@@ -137,10 +137,15 @@ def compute_team_strength() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     ]
     team_strength = df[out_cols].sort_values("Overall_Team_Strength", ascending=False).reset_index(drop=True)
 
-    PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    players.to_csv(PROCESSED_DATA_DIR / "player_ratings_2026_27.csv", index=False)
-    team_strength.to_csv(PROCESSED_DATA_DIR / "team_strength_2026_27.csv", index=False)
-    form.to_csv(PROCESSED_DATA_DIR / "team_recent_form_2026_27.csv", index=False)
+    # The CSVs are a convenience cache for inspection; the returned frames are what the app uses.
+    # Hosts with a read-only filesystem (e.g. Vercel Functions) must not fail the request over it.
+    try:
+        PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        players.to_csv(PROCESSED_DATA_DIR / "player_ratings_2026_27.csv", index=False)
+        team_strength.to_csv(PROCESSED_DATA_DIR / "team_strength_2026_27.csv", index=False)
+        form.to_csv(PROCESSED_DATA_DIR / "team_recent_form_2026_27.csv", index=False)
+    except OSError:
+        pass
     return team_strength, form, players
 
 

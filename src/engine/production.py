@@ -134,10 +134,13 @@ def train_production_engine(historical: pd.DataFrame, current_results: pd.DataFr
     }
     bundle = {"metadata": metadata, "engine": ProductionEngine(models, dc, engine, as_of, metadata)}
     if save:
-        MODELS_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = MODEL_FILE.with_suffix(".joblib.tmp")
-        joblib.dump(bundle, tmp)
-        tmp.replace(MODEL_FILE)          # atomic: a crash can never leave a half-written artifact
+        try:
+            MODELS_DIR.mkdir(parents=True, exist_ok=True)
+            tmp = MODEL_FILE.with_suffix(".joblib.tmp")
+            joblib.dump(bundle, tmp)
+            tmp.replace(MODEL_FILE)          # atomic: a crash can never leave a half-written artifact
+        except OSError:
+            pass                             # read-only host (e.g. Vercel): serve the in-memory model instead of failing
     return bundle
 
 

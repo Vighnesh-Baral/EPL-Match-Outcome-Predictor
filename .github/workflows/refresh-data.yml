@@ -48,6 +48,10 @@ jobs:
           if [ "${{ inputs.skip_openfootball }}" = "true" ]; then ARGS="$ARGS --skip-openfootball"; fi
           python -m src.ingestion.refresh $ARGS | tee refresh.log
 
+      - name: Retrain the model if new results arrived
+        # The deployed app serves Models/pitchiq_v25.joblib as-is; it must match the data it ships with.
+        run: python -c "from src.engine.production import load_or_train_model; b = load_or_train_model(); print('model in sync, current-season matches:', b['metadata']['state_includes_current_season_matches'])"
+
       - name: Validate published data
         if: always()
         run: python -m pytest -q tests/test_ingestion.py tests/test_data_sources.py
@@ -56,7 +60,7 @@ jobs:
         run: |
           git config user.name  "pitchiq-bot"
           git config user.email "pitchiq-bot@users.noreply.github.com"
-          git add Data/Raw/2026_27 Data/Raw/openfootball
+          git add Data/Raw/2026_27 Data/Raw/openfootball Models/pitchiq_v25.joblib
           if git diff --cached --quiet; then
             echo "No data changes."
           else
