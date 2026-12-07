@@ -25,7 +25,8 @@ import pandas as pd
 from src.config import TEAMS_2026_27, standardize_team_name
 from src.ingestion import fpl as fplp
 from src.ingestion.http_client import FetchResult, fetch, utc_now_iso
-from src.ingestion.store import (LOCK, StorePaths, load_status, mark_source, save_status, write_transaction)
+from src.model_version import RELEASE_VERSION
+from src.ingestion.store import (StorePaths, load_status, mark_source, refresh_lock, save_status, write_transaction)
 from src.ingestion.validation import (build_standings, compare_results, guard_against_regression,
                                       validate_fixtures, validate_players, validate_standings)
 
@@ -105,6 +106,67 @@ def openfootball_to_fixtures(of: pd.DataFrame) -> pd.DataFrame:
         "FTHG": of["FTHG"], "FTAG": of["FTAG"]})
 
 
+PRIMARY_SOURCE = "fpl"
+FALLBACK_SOURCE = "openfootball_fallback"
+
+
+def apply_openfootball_fallback(current: pd.DataFrame, of_raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Merge OpenFootball dates into the live schedule while the primary FPL feed is unavailable.
+
+    Rules (the last-known-good primary data always wins):
+      * a row whose ``Source`` is the primary FPL feed is never modified -- not its date, kick-off or matchday,
+        including FPL-unscheduled rows (matchday 0 / no date), which may be postponed fixtures;
+      * a disagreement between such a row and OpenFootball is recorded as a source conflict, not applied;
+      * only open rows that do not come from the primary feed (e.g. an earlier fallback or a bootstrap schedule)
+        take OpenFootball's date, and are tagged ``openfootball_fallback`` so provenance stays accurate;
+      * completed rows are never changed.
+    Returns the merged schedule (same columns and row order) and a summary dict.
+    """
+    cur = current.copy()
+    if "Source" not in cur:
+        cur["Source"] = ""
+    of = of_raw[["HomeTeam", "AwayTeam", "Date", "KickOff"]].copy()
+    of["_d"] = pd.to_datetime(of["Date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    of["_k"] = of["KickOff"].where(of["KickOff"].notna(), None)
+    of = of.drop_duplicates(["HomeTeam", "AwayTeam"]).set_index(["HomeTeam", "AwayTeam"])
+    conflicts, filled = [], []
+    for idx, row in cur.iterrows():
+        key = (row["HomeTeam"], row["AwayTeam"])
+        if key not in of.index or str(row.get("Status")) == "Completed":
+            continue
+        of_date, of_kick = of.at[key, "_d"], of.at[key, "_k"]
+        if not isinstance(of_date, str):
+            continue
+        cur_date = row.get("Date") if isinstance(row.get("Date"), str) else None
+        cur_kick = row.get("KickOff") if isinstance(row.get("KickOff"), str) else None
+        differs = cur_date != of_date or (of_kick is not None and cur_kick != of_kick)
+        if str(row.get("Source")).strip().lower() == PRIMARY_SOURCE:
+            if differs:
+                conflicts.append({"home_team": key[0], "away_team": key[1], "matchday": int(row["Matchday"]),
+                                  "kept": {"source": PRIMARY_SOURCE, "date": cur_date, "kickoff": cur_kick},
+                                  "rejected": {"source": "openfootball", "date": of_date, "kickoff": of_kick}})
+            continue
+        if differs:
+            cur.at[idx, "Date"] = of_date
+            if of_kick is not None:
+                cur.at[idx, "KickOff"] = of_kick
+            cur.at[idx, "Source"] = FALLBACK_SOURCE
+            filled.append({"home_team": key[0], "away_team": key[1], "date": of_date, "kickoff": of_kick})
+    summary = {"state": "stale", "primary_source": PRIMARY_SOURCE, "fallback_source": "openfootball",
+               "filled": filled, "conflicts": conflicts,
+               "note": "Primary FPL feed unavailable; last-known-good FPL kick-offs retained, fallback dates applied only "
+                       "to rows that never came from FPL."}
+    return cur[current.columns.tolist() if "Source" in current else cur.columns.tolist()], summary
+
+
+def _is_live_store(paths: StorePaths) -> bool:
+    from src.config import RAW_CURRENT_DIR
+    try:
+        return paths.live_dir.resolve() == RAW_CURRENT_DIR.resolve()
+    except OSError:
+        return False
+
+
 def _existing_standings(paths: StorePaths) -> pd.DataFrame | None:
     path = paths.live_dir / "current_standings_2026_27.csv"
     if not path.exists():
@@ -117,7 +179,7 @@ def _existing_standings(paths: StorePaths) -> pd.DataFrame | None:
 def run_refresh(*, use_fpl: bool = True, use_openfootball: bool = True, fetcher: Callable[..., FetchResult] = fetch,
                 paths: StorePaths | None = None, verify: Callable[[], None] | None = None) -> dict:
     paths = paths or StorePaths()
-    with LOCK:
+    with refresh_lock(paths, blocking=False):
         status = load_status(paths)
         attempted = utc_now_iso()
         status["last_attempt_at"], status["messages"] = attempted, []
@@ -139,10 +201,11 @@ def run_refresh(*, use_fpl: bool = True, use_openfootball: bool = True, fetcher:
                 through = str(played["Date"].max().date()) if len(played) else None
                 if not rep.ok:
                     raise ValueError("; ".join(rep.errors))
-                OPENFOOTBALL_DIR.mkdir(parents=True, exist_ok=True)
-                tmp = OPENFOOTBALL_DIR / f"{SEASON}.txt.tmp"
+                of_dir = OPENFOOTBALL_DIR if _is_live_store(paths) else paths.live_dir.parent / "openfootball"
+                of_dir.mkdir(parents=True, exist_ok=True)
+                tmp = of_dir / f"{SEASON}.txt.tmp"
                 tmp.write_text(res.payload, encoding="utf-8")
-                tmp.replace(OPENFOOTBALL_DIR / f"{SEASON}.txt")        # cached only after validation
+                tmp.replace(of_dir / f"{SEASON}.txt")        # cached only after validation; never outside this store
                 mark_source(status, "openfootball", True, fetched_at=res.fetched_at, url=res.url, records=int(len(of_raw)),
                             source_data_through=through, source_updated_at=res.http_last_modified,
                             note=f"{len(played)} results published; schedule complete")
@@ -204,12 +267,13 @@ def run_refresh(*, use_fpl: bool = True, use_openfootball: bool = True, fetcher:
             rep = validate_standings(table)
             guard = guard_against_regression(table, previous)
             if rep.ok and guard.ok:
+                status.pop("schedule_fallback", None)
                 files["schedule_2026_27.csv"] = schedule_frame(fpl_fx, "fpl")
                 files["match_results_2026_27.csv"] = results_frame(fpl_fx)
                 files["current_standings_2026_27.csv"] = standings_with_legacy_columns(table, players)
                 md = int(table["MP"].min())
                 files["snapshot_metadata.json"] = json.dumps({
-                    "version": "2.5.1", "standings_through_matchday": md, "fixture_schedule_source": "FPL API fixtures",
+                    "version": RELEASE_VERSION, "standings_through_matchday": md, "fixture_schedule_source": "FPL API fixtures",
                     "completed_matches": int(table["MP"].sum() // 2), "refreshed_at": attempted}, indent=2)
                 mark_source(status, "standings", True, fetched_at=attempted, source_data_through=status["sources"]["fpl_fixtures"].get("source_data_through"),
                             records=20, note=f"Derived from {int(table['MP'].sum() // 2)} finished fixtures; matchday {md} complete")
@@ -221,16 +285,19 @@ def run_refresh(*, use_fpl: bool = True, use_openfootball: bool = True, fetcher:
                 mark_source(status, "standings", False, error=err[:300], attempted_at=attempted)
                 status["messages"].append("Standings not replaced: " + err)
         elif of_fx is not None and previous is not None:
-            # OpenFootball alone cannot replace complete standings; only forward unfinished fixture dates.
+            # OpenFootball alone cannot replace complete standings or primary FPL kick-offs.
             sched_path = paths.live_dir / "schedule_2026_27.csv"
             if sched_path.exists():
-                cur = pd.read_csv(sched_path)
-                upd = of_raw[["Matchday", "HomeTeam", "AwayTeam", "Date", "KickOff"]].rename(columns={"Date": "_d", "KickOff": "_k"})
-                m = cur.merge(upd, on=["Matchday", "HomeTeam", "AwayTeam"], how="left")
-                open_mask = (m["Status"] != "Completed") & m["_d"].notna()
-                m.loc[open_mask, "Date"] = m.loc[open_mask, "_d"].dt.strftime("%Y-%m-%d")
-                m.loc[open_mask & m["_k"].notna(), "KickOff"] = m.loc[open_mask, "_k"]
-                files["schedule_2026_27.csv"] = m[cur.columns]
+                merged, fallback = apply_openfootball_fallback(pd.read_csv(sched_path), of_raw)
+                if fallback["filled"]:
+                    files["schedule_2026_27.csv"] = merged
+                status["schedule_fallback"] = {**fallback, "checked_at": attempted,
+                                               "primary_last_success_at": status["sources"]["fpl_fixtures"].get("last_success_at")}
+                if fallback["conflicts"]:
+                    status["messages"].append(
+                        f"FPL unavailable: kept the last-known-good FPL kick-off for {len(fallback['conflicts'])} fixture(s) "
+                        "where OpenFootball disagrees (see schedule_fallback.conflicts).")
+                status["messages"].append("Fixture schedule is stale: the primary FPL source was not refreshed this run.")
             status["sources"]["standings"].update(
                 status="retained", error=None,
                 note="No complete primary source this run; the last valid snapshot was retained unchanged.")
@@ -258,6 +325,14 @@ def run_refresh(*, use_fpl: bool = True, use_openfootball: bool = True, fetcher:
                 status["last_success_at"] = attempted
         status["committed_files"] = committed
         save_status(status, paths)
+        if committed:                       # V2.7: append-only availability log + strength snapshots; never allowed to break a refresh
+            try:
+                from pathlib import Path as _P
+                from src.v27.history import LIVE_DIR, record_after_refresh
+                if _P(paths.live_dir).resolve() == _P(LIVE_DIR).resolve():
+                    record_after_refresh(attempted)
+            except Exception:  # noqa: BLE001
+                pass
         return status
 
 

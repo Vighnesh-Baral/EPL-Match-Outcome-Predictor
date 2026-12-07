@@ -1,0 +1,1000 @@
+{
+  "v25_ensemble": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9653319710025872,
+      "brier": 0.5714518764229148,
+      "rps": 0.19942569020748338,
+      "accuracy": 0.5467105263157894,
+      "ece_home": 0.02263702888684228,
+      "ece_draw": 0.00877393489717236,
+      "ece_away": 0.02587399263474071,
+      "ece_mean": 0.01909498547291845,
+      "mean_p_draw": 0.23235862146524486,
+      "per_season_log_loss": {
+        "2017-18": 0.966665833213878,
+        "2018-19": 0.8952412202714614,
+        "2019-20": 0.9723362547128905,
+        "2020-21": 1.0270845758121194
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5851248843663275,
+      "draw_binary_log_loss": 0.5266976079866044,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17260049600794805,
+      "mean_p_draw": 0.23235862146524486,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24581509454188027,
+      "mean_p_draw_when_not": 0.22840757192359443,
+      "max_p_draw": 0.35829076043836483,
+      "ece_draw": 0.00877393489717236,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.12964209122054657,
+          "observed_frequency": 0.12631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.17506013144666713,
+          "observed_frequency": 0.16842105263157894
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.20668546996078585,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.23076186531360995,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.254037512457352,
+          "observed_frequency": 0.3
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27048028122106355,
+          "observed_frequency": 0.3
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2842951653825372,
+          "observed_frequency": 0.24210526315789474
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.30790645471939654,
+          "observed_frequency": 0.2789473684210526
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_C0.01": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9666589416680231,
+      "brier": 0.5720962772692814,
+      "rps": 0.19970201704291632,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.027314237265485115,
+      "ece_draw": 0.0143676389820557,
+      "ece_away": 0.024468423193412123,
+      "ece_mean": 0.02205009981365098,
+      "mean_p_draw": 0.22722071499931898,
+      "per_season_log_loss": {
+        "2017-18": 0.9714534688129032,
+        "2018-19": 0.8927709535084262,
+        "2019-20": 0.9774395323834375,
+        "2020-21": 1.0249718119673255
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0013269706654357612,
+        "log_loss_ci95": [
+          -0.0038804614468057894,
+          0.00698877071864529
+        ],
+        "p_a_better_log_loss": 0.3265,
+        "brier_diff": 0.0006444008463664588,
+        "seasons_a_better": 2
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5840468701819304,
+      "draw_binary_log_loss": 0.5268643058424207,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17269224318344864,
+      "mean_p_draw": 0.22722071499931898,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.23983801357750664,
+      "mean_p_draw_when_not": 0.2235160613742341,
+      "max_p_draw": 0.34809847128401944,
+      "ece_draw": 0.0143676389820557,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.13018954423102955,
+          "observed_frequency": 0.13157894736842105
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.17364845938405538,
+          "observed_frequency": 0.14210526315789473
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.20100803060318795,
+          "observed_frequency": 0.22105263157894736
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22531378303081362,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2445155761522261,
+          "observed_frequency": 0.2789473684210526
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2618707361163816,
+          "observed_frequency": 0.34210526315789475
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27831793345147876,
+          "observed_frequency": 0.24210526315789474
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3029016570253789,
+          "observed_frequency": 0.2578947368421053
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_C0.1": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9669920398337575,
+      "brier": 0.5723128484388563,
+      "rps": 0.19974109061440887,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.022192186572956393,
+      "ece_draw": 0.01800397405937148,
+      "ece_away": 0.02911604044646502,
+      "ece_mean": 0.0231040670262643,
+      "mean_p_draw": 0.22709360020491623,
+      "per_season_log_loss": {
+        "2017-18": 0.9722874945335216,
+        "2018-19": 0.8903096546162719,
+        "2019-20": 0.9773887178313218,
+        "2020-21": 1.027982292353915
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0016600688311701876,
+        "log_loss_ci95": [
+          -0.0039215147544923905,
+          0.007576336255249633
+        ],
+        "p_a_better_log_loss": 0.2915,
+        "brier_diff": 0.0008609720159414872,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5860647548566142,
+      "draw_binary_log_loss": 0.5271974040081552,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.1728306672100386,
+      "mean_p_draw": 0.22709360020491623,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24344033207770474,
+      "mean_p_draw_when_not": 0.22229392148482088,
+      "max_p_draw": 0.39546389149848726,
+      "ece_draw": 0.01800397405937148,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.10750852031802423,
+          "observed_frequency": 0.12105263157894737
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15702559206818328,
+          "observed_frequency": 0.15789473684210525
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.19046196417586736,
+          "observed_frequency": 0.20526315789473684
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22210747305851478,
+          "observed_frequency": 0.20526315789473684
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24874374286590045,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2727810718596942,
+          "observed_frequency": 0.34210526315789475
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2924707791023409,
+          "observed_frequency": 0.26842105263157895
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3256496581908046,
+          "observed_frequency": 0.2578947368421053
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_C1.0": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9672634388375166,
+      "brier": 0.5724539447304466,
+      "rps": 0.19976749433416083,
+      "accuracy": 0.5368421052631579,
+      "ece_home": 0.020659918521512083,
+      "ece_draw": 0.017786019046064912,
+      "ece_away": 0.02832306094025357,
+      "ece_mean": 0.022256332835943523,
+      "mean_p_draw": 0.22728331074932914,
+      "per_season_log_loss": {
+        "2017-18": 0.9729479434450427,
+        "2018-19": 0.8900516195654748,
+        "2019-20": 0.9775382444754761,
+        "2020-21": 1.0285159478640726
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0019314678349292003,
+        "log_loss_ci95": [
+          -0.003671660435846986,
+          0.0078244846587872
+        ],
+        "p_a_better_log_loss": 0.26425,
+        "brier_diff": 0.0010020683075318089,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5860154178230034,
+      "draw_binary_log_loss": 0.5274688030119142,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17291895606212498,
+      "mean_p_draw": 0.22728331074932914,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24416881321952386,
+      "mean_p_draw_when_not": 0.22232543981127198,
+      "max_p_draw": 0.4038747261775858,
+      "ece_draw": 0.017786019046064912,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.10439689186788852,
+          "observed_frequency": 0.12105263157894737
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.1547865940009875,
+          "observed_frequency": 0.1631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.1888044675536083,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2213919526029479,
+          "observed_frequency": 0.22105263157894736
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24940015686642933,
+          "observed_frequency": 0.25263157894736843
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2744707052897457,
+          "observed_frequency": 0.33157894736842103
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.29510068814026513,
+          "observed_frequency": 0.2789473684210526
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.32991502967276076,
+          "observed_frequency": 0.24736842105263157
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_min_C0.01": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9666863747758854,
+      "brier": 0.572145584729967,
+      "rps": 0.19971968240697913,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.026953770804938236,
+      "ece_draw": 0.015494640110589968,
+      "ece_away": 0.024591674244960234,
+      "ece_mean": 0.02234669505349614,
+      "mean_p_draw": 0.22656345823150958,
+      "per_season_log_loss": {
+        "2017-18": 0.9718025754566084,
+        "2018-19": 0.8927000865602052,
+        "2019-20": 0.9776600055466693,
+        "2020-21": 1.0245828315400582
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0013544037732980162,
+        "log_loss_ci95": [
+          -0.0038121130747568763,
+          0.007033812308031893
+        ],
+        "p_a_better_log_loss": 0.3215,
+        "brier_diff": 0.0006937083070521731,
+        "seasons_a_better": 2
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5831144002466851,
+      "draw_binary_log_loss": 0.5268917389502831,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17270621991600874,
+      "mean_p_draw": 0.22656345823150958,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.23921496702268633,
+      "mean_p_draw_when_not": 0.22284875990558958,
+      "max_p_draw": 0.3429181326509517,
+      "ece_draw": 0.015494640110589968,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.12870891257222095,
+          "observed_frequency": 0.12631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.1723629258126981,
+          "observed_frequency": 0.15263157894736842
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.20047216867316658,
+          "observed_frequency": 0.21578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22473929133239884,
+          "observed_frequency": 0.20526315789473684
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24453213832945386,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2619705214930365,
+          "observed_frequency": 0.3631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2782733860740847,
+          "observed_frequency": 0.23684210526315788
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.30144832156501705,
+          "observed_frequency": 0.2578947368421053
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_min_C0.1": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9670373273308995,
+      "brier": 0.5723439297758531,
+      "rps": 0.19974825296351778,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.023395872391232638,
+      "ece_draw": 0.017608818471035032,
+      "ece_away": 0.029106584420156085,
+      "ece_mean": 0.02337042509414125,
+      "mean_p_draw": 0.22706911417013736,
+      "per_season_log_loss": {
+        "2017-18": 0.9724335960549102,
+        "2018-19": 0.8903380613358207,
+        "2019-20": 0.9774249371773993,
+        "2020-21": 1.0279527147554675
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0017053563283121055,
+        "log_loss_ci95": [
+          -0.0038289165916237915,
+          0.007616498155170934
+        ],
+        "p_a_better_log_loss": 0.28575,
+        "brier_diff": 0.0008920533529382824,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5857193956213382,
+      "draw_binary_log_loss": 0.5272426915052971,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17284742384881752,
+      "mean_p_draw": 0.22706911417013736,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.2433874009023641,
+      "mean_p_draw_when_not": 0.2222777874274836,
+      "max_p_draw": 0.3949358617052559,
+      "ece_draw": 0.017608818471035032,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.10739405118258505,
+          "observed_frequency": 0.12105263157894737
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15698919871188632,
+          "observed_frequency": 0.1631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.1904204664527655,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22204627002941754,
+          "observed_frequency": 0.21052631578947367
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24878460374423653,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27283654920414036,
+          "observed_frequency": 0.3368421052631579
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2925043722449795,
+          "observed_frequency": 0.26842105263157895
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.32557740179108846,
+          "observed_frequency": 0.2578947368421053
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_min_C1.0": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9672803156096994,
+      "brier": 0.5724647946689158,
+      "rps": 0.19976941688207014,
+      "accuracy": 0.5368421052631579,
+      "ece_home": 0.020649041650127632,
+      "ece_draw": 0.017773413483690895,
+      "ece_away": 0.028327311040634146,
+      "ece_mean": 0.022249922058150892,
+      "mean_p_draw": 0.22731114268880342,
+      "per_season_log_loss": {
+        "2017-18": 0.9729730855210648,
+        "2018-19": 0.890080595189246,
+        "2019-20": 0.9775445505032115,
+        "2020-21": 1.0285230312252753
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0019483446071120944,
+        "log_loss_ci95": [
+          -0.003656818662071387,
+          0.007845463991640975
+        ],
+        "p_a_better_log_loss": 0.2625,
+        "brier_diff": 0.001012918246001024,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5859340117175454,
+      "draw_binary_log_loss": 0.527485679784097,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17292596090477558,
+      "mean_p_draw": 0.22731114268880342,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24418440755595155,
+      "mean_p_draw_when_not": 0.22235686491930035,
+      "max_p_draw": 0.4037021769507945,
+      "ece_draw": 0.017773413483690895,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.104402951592763,
+          "observed_frequency": 0.12631578947368421
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.1548184427198026,
+          "observed_frequency": 0.15789473684210525
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.18882626435661612,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22140667777541193,
+          "observed_frequency": 0.22105263157894736
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24943002790543767,
+          "observed_frequency": 0.25263157894736843
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2744999810363308,
+          "observed_frequency": 0.33157894736842103
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.29513905633242943,
+          "observed_frequency": 0.2789473684210526
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3299657397916358,
+          "observed_frequency": 0.24736842105263157
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_tendency_C0.01": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9671425715781218,
+      "brier": 0.5723547300735325,
+      "rps": 0.19975255413582824,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.028688763973583272,
+      "ece_draw": 0.02466025762450371,
+      "ece_away": 0.02295184495853879,
+      "ece_mean": 0.02543362218554192,
+      "mean_p_draw": 0.228172193697784,
+      "per_season_log_loss": {
+        "2017-18": 0.9717670861993113,
+        "2018-19": 0.893335388143868,
+        "2019-20": 0.9775602238324935,
+        "2020-21": 1.025907588136814
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.001810600575534401,
+        "log_loss_ci95": [
+          -0.003385789270249662,
+          0.00748565963370017
+        ],
+        "p_a_better_log_loss": 0.263,
+        "brier_diff": 0.0009028536506177418,
+        "seasons_a_better": 2
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5816860931236509,
+      "draw_binary_log_loss": 0.5273479357525195,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17284962180187607,
+      "mean_p_draw": 0.228172193697784,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.2404892749057747,
+      "mean_p_draw_when_not": 0.22455568900267184,
+      "max_p_draw": 0.3533280482917601,
+      "ece_draw": 0.02466025762450371,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.1311650581062961,
+          "observed_frequency": 0.13157894736842105
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.17397197726664637,
+          "observed_frequency": 0.14736842105263157
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.20203285037910682,
+          "observed_frequency": 0.2
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22607264991542395,
+          "observed_frequency": 0.22105263157894736
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24526174190171082,
+          "observed_frequency": 0.2894736842105263
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.26260881544652326,
+          "observed_frequency": 0.29473684210526313
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27974524380728377,
+          "observed_frequency": 0.2894736842105263
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.30451921275928084,
+          "observed_frequency": 0.24210526315789474
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_tendency_C0.1": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.96790684340634,
+      "brier": 0.5727477794248192,
+      "rps": 0.1998095618706263,
+      "accuracy": 0.5388157894736842,
+      "ece_home": 0.0261993150997596,
+      "ece_draw": 0.01460510577746084,
+      "ece_away": 0.02427369259595842,
+      "ece_mean": 0.02169270449105962,
+      "mean_p_draw": 0.22933354863995087,
+      "per_season_log_loss": {
+        "2017-18": 0.9730352823476949,
+        "2018-19": 0.8912941657355867,
+        "2019-20": 0.9777037116764569,
+        "2020-21": 1.029594213865622
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.002574872403752771,
+        "log_loss_ci95": [
+          -0.003300878628264656,
+          0.008698088583947062
+        ],
+        "p_a_better_log_loss": 0.19825,
+        "brier_diff": 0.0012959030019044611,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5830329941412272,
+      "draw_binary_log_loss": 0.5281122075807377,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.1731286556835667,
+      "mean_p_draw": 0.22933354863995087,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24554742614957623,
+      "mean_p_draw_when_not": 0.22457287822223107,
+      "max_p_draw": 0.40913243989785686,
+      "ece_draw": 0.01460510577746084,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.1078196169066293,
+          "observed_frequency": 0.1368421052631579
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15700111532743308,
+          "observed_frequency": 0.14736842105263157
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.19306858881096592,
+          "observed_frequency": 0.18947368421052632
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22371345158626368,
+          "observed_frequency": 0.24736842105263157
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2502508436507444,
+          "observed_frequency": 0.28421052631578947
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2743502154495942,
+          "observed_frequency": 0.2736842105263158
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.296690851065226,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3317737063227502,
+          "observed_frequency": 0.2789473684210526
+        }
+      ]
+    }
+  },
+  "draw_gp_closeness_tendency_C1.0": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.96840506915116,
+      "brier": 0.5729746971808616,
+      "rps": 0.19984171781892834,
+      "accuracy": 0.5381578947368421,
+      "ece_home": 0.025714294338325366,
+      "ece_draw": 0.020294298772002884,
+      "ece_away": 0.024876016462900004,
+      "ece_mean": 0.023628203191076086,
+      "mean_p_draw": 0.23003003495990423,
+      "per_season_log_loss": {
+        "2017-18": 0.9740949561542541,
+        "2018-19": 0.8913170452940365,
+        "2019-20": 0.9779290689267409,
+        "2020-21": 1.030279206229608
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0030730981485725716,
+        "log_loss_ci95": [
+          -0.003064376357438423,
+          0.009511951044629829
+        ],
+        "p_a_better_log_loss": 0.16525,
+        "brier_diff": 0.001522820757946736,
+        "seasons_a_better": 1
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5828627813752698,
+      "draw_binary_log_loss": 0.5286104333255576,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17329126154300484,
+      "mean_p_draw": 0.23003003495990423,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24689613301353938,
+      "mean_p_draw_when_not": 0.22507786148883696,
+      "max_p_draw": 0.4237542619313675,
+      "ece_draw": 0.020294298772002884,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.10442794229607694,
+          "observed_frequency": 0.13157894736842105
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15461177251666636,
+          "observed_frequency": 0.15263157894736842
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.19175253480606985,
+          "observed_frequency": 0.19473684210526315
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22307087419398858,
+          "observed_frequency": 0.25263157894736843
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2511882005055814,
+          "observed_frequency": 0.26842105263157895
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27657789869508415,
+          "observed_frequency": 0.26842105263157895
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3000657017418198,
+          "observed_frequency": 0.2789473684210526
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3385453549239471,
+          "observed_frequency": 0.26842105263157895
+        }
+      ]
+    }
+  },
+  "draw_on_v25_closeness_C0.1": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9658317670241382,
+      "brier": 0.5717777754244454,
+      "rps": 0.1994735541072034,
+      "accuracy": 0.5440789473684211,
+      "ece_home": 0.023985411065224414,
+      "ece_draw": 0.01800397405937148,
+      "ece_away": 0.028567012005087194,
+      "ece_mean": 0.023518799043227696,
+      "mean_p_draw": 0.22709360020491626,
+      "per_season_log_loss": {
+        "2017-18": 0.9652562318090924,
+        "2018-19": 0.8911385306158754,
+        "2019-20": 0.9754559240337322,
+        "2020-21": 1.0314763816378527
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.0004997960215508649,
+        "log_loss_ci95": [
+          -0.001991345160590574,
+          0.0030103223976268283
+        ],
+        "p_a_better_log_loss": 0.356,
+        "brier_diff": 0.00032589900153063536,
+        "seasons_a_better": 2
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5860647548566142,
+      "draw_binary_log_loss": 0.5271974040081552,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.1728306672100386,
+      "mean_p_draw": 0.22709360020491626,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24344033207770474,
+      "mean_p_draw_when_not": 0.22229392148482088,
+      "max_p_draw": 0.39546389149848726,
+      "ece_draw": 0.01800397405937148,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.10750852031802423,
+          "observed_frequency": 0.12105263157894737
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15702559206818328,
+          "observed_frequency": 0.15789473684210525
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.19046196417586736,
+          "observed_frequency": 0.20526315789473684
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22210747305851478,
+          "observed_frequency": 0.20526315789473684
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.24874374286590045,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.27278107185969425,
+          "observed_frequency": 0.34210526315789475
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2924707791023409,
+          "observed_frequency": 0.26842105263157895
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.3256496581908046,
+          "observed_frequency": 0.2578947368421053
+        }
+      ]
+    }
+  },
+  "draw_on_v25_closeness_tendency_C0.1": {
+    "summary": {
+      "n": 1520,
+      "log_loss": 0.9667465705967208,
+      "brier": 0.5722060683601756,
+      "rps": 0.19953870633830453,
+      "accuracy": 0.5427631578947368,
+      "ece_home": 0.02427691537099696,
+      "ece_draw": 0.01460510577746084,
+      "ece_away": 0.028746325249348434,
+      "ece_mean": 0.02254278213260208,
+      "mean_p_draw": 0.22933354863995087,
+      "per_season_log_loss": {
+        "2017-18": 0.9660040196232657,
+        "2018-19": 0.8921230417351901,
+        "2019-20": 0.9757709178788676,
+        "2020-21": 1.0330883031495597
+      },
+      "vs_v25_wf": {
+        "log_loss_diff": 0.001414599594133449,
+        "log_loss_ci95": [
+          -0.001527123853974263,
+          0.004476385529667906
+        ],
+        "p_a_better_log_loss": 0.1815,
+        "brier_diff": 0.0007541919372608438,
+        "seasons_a_better": 2
+      }
+    },
+    "draw": {
+      "draw_auc": 0.5830329941412272,
+      "draw_binary_log_loss": 0.5281122075807377,
+      "draw_binary_log_loss_constant_rate": 0.5355936729815892,
+      "draw_brier": 0.17312865568356664,
+      "mean_p_draw": 0.22933354863995087,
+      "observed_draw_rate": 0.22697368421052633,
+      "mean_p_draw_when_draw": 0.24554742614957623,
+      "mean_p_draw_when_not": 0.22457287822223107,
+      "max_p_draw": 0.40913243989785697,
+      "ece_draw": 0.01460510577746084,
+      "reliability_draw": [
+        {
+          "n": 190,
+          "mean_predicted": 0.1078196169066293,
+          "observed_frequency": 0.1368421052631579
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.15700111532743308,
+          "observed_frequency": 0.14736842105263157
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.19306858881096592,
+          "observed_frequency": 0.18947368421052632
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.22371345158626368,
+          "observed_frequency": 0.24736842105263157
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.25025084365074435,
+          "observed_frequency": 0.28421052631578947
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.2743502154495942,
+          "observed_frequency": 0.2736842105263158
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.296690851065226,
+          "observed_frequency": 0.2578947368421053
+        },
+        {
+          "n": 190,
+          "mean_predicted": 0.33177370632275033,
+          "observed_frequency": 0.2789473684210526
+        }
+      ]
+    }
+  }
+}

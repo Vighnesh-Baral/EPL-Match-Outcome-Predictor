@@ -26,3 +26,6 @@ Thumbs.db
 # Retained-snapshot backups and raw archive cache (local only)
 Data/Snapshots/
 Data/Raw/fpl_history/
+
+# Local Claude outputs and backups
+Claude outputs/

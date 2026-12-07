@@ -1,1 +1,2 @@
-PitchIQ 2.5.1
+PitchIQ 2.7.0
+Production prediction model: 2.5.0

@@ -1,0 +1,41 @@
+{
+  "written_utc": "2026-12-06T05:19:45Z",
+  "candidate": "equal_gpnorho_dc365norho",
+  "candidate_definition": {
+    "members": {
+      "goal_poisson_independent": {
+        "features": "V2.5 FEATURE_COLUMNS (54)",
+        "alpha": 1.0,
+        "half_life": null,
+        "rho": 0.0
+      },
+      "dixon_coles_rates_independent": {
+        "half_life_days": 365.0,
+        "ridge": 2.0,
+        "refit_days": 14,
+        "rho": 0.0
+      }
+    },
+    "weights": "equal (0.5 / 0.5)",
+    "calibration": "none"
+  },
+  "baseline": "V2.5 seven-model equal-weight ensemble, frozen hyper-parameters, same walk-forward protocol",
+  "validation_seasons": [
+    "2021-22",
+    "2022-23",
+    "2023-24"
+  ],
+  "refit_days": 28,
+  "acceptance": {
+    "min_ll_gain": 0.002,
+    "brier_not_worse": true,
+    "max_ece_mean_worsening": 0.005,
+    "max_ece_draw_worsening": 0.01,
+    "min_seasons_better": 2,
+    "min_bootstrap_prob": 0.9,
+    "leakage_assertions": true,
+    "holdout_rule": "switch production only if holdout log loss <= V2.5 holdout log loss"
+  },
+  "dev_gain_note": "the development gain is optimistic: it is the best of n_candidates_considered configurations",
+  "n_candidates_considered": 130
+}

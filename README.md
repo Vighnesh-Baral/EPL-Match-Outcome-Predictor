@@ -1,8 +1,18 @@
-# PitchIQ — Premier League Match Predictor (Version 2.5.1)
+# PitchIQ — Premier League Match Predictor
+
+Release: **2.7.0** (internal). Production prediction model: **V2.5 (`2.5.0`)**, unchanged since V2.5.
+The public website is branded simply as PitchIQ; version numbers appear only in this repository, `VERSION.txt`,
+the FastAPI metadata (`/docs`) and `GET /api/model-version`.
 
 PitchIQ estimates Home / Draw / Away probabilities for Premier League fixtures and powers a Match Predictor,
 Matchday Predictor, season Table Predictor, Team and Player Intelligence, Head-to-Head and Model Performance views.
 It is an independent project, not betting advice.
+
+## Release 2.7.0 (data intelligence, pre-deployment fixes)
+
+See `CHANGELOG.md` and `reports/v27/V27_REPORT.md`. Adds PL Stats, PL Facts (every fact cites a source), data-quality audit with a
+quarantine log used by V2.7 experiments, dynamic team-strength history (attack/defence only; see its stated limits), player availability,
+and a Matchday Predictor that forecasts only fixtures that have not kicked off. The V2.5 prediction engine and artifact are unchanged.
 
 ## Version 2.5 in one paragraph
 

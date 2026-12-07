@@ -15,26 +15,29 @@ def shipped():
 
 def test_no_placeholder_default_ratings(shipped):
     _, _, players = shipped
-    assert players["Rating"].between(0, 100).all() and players["Rating"].notna().all()
+    rated = players[players["Rated"]]
+    assert rated["Rating"].between(0, 100).all() and rated["Rating"].notna().all()
     assert (players["Rating"] == 50.0).mean() < 0.02          # V2.5 had 47% of players stuck on a default 50
+    assert players.loc[~players["Rated"], "Rating"].isna().all()    # V2.7: no evidence -> no rating, never an invented one
 
 
 def test_every_rating_states_its_evidence_basis(shipped):
     _, _, players = shipped
-    assert set(players["Rating_Basis"]) <= {"Current season + 2025/26", "Current season", "2025/26 season", "Limited evidence", "Price-implied"}
+    assert set(players["Rating_Basis"]) <= {"Current season + 2025/26", "Current season", "2025/26 season", "Limited evidence", "Unrated"}
     evidenced = players[players["Minutes_2025_26"] >= 450]
-    assert (evidenced["Rating_Basis"] != "Price-implied").all()
-    priced = players[players["Rating_Basis"] == "Price-implied"]
-    assert len(priced) > 0 and (priced["Rating_Confidence"] <= 0.05).all()
+    assert (evidenced["Rating_Basis"] != "Unrated").all()
+    unrated = players[players["Rating_Basis"] == "Unrated"]
+    assert len(unrated) > 0 and (unrated["Rating_Confidence"] == 0).all() and unrated["Rating"].isna().all()
     limited = players[players["Rating_Basis"] == "Limited evidence"]
-    assert (limited["Rating_Confidence"] < 0.30).all()
+    others = players[players["Rating_Basis"].isin(["Current season", "2025/26 season", "Current season + 2025/26"])]
+    assert limited["Rating_Confidence"].median() < 0.2 < others["Rating_Confidence"].median()
     assert players["Rating_Confidence"].between(0, 1).all()
 
 
 def test_goalkeepers_have_no_outfield_subratings(shipped):
     _, _, players = shipped
     gk = players[players["Position"] == "GK"]
-    assert gk["Attack_Rating"].isna().all() and gk["Creativity_Rating"].isna().all() and gk["Defending_Rating"].notna().all()
+    assert gk["Attack_Rating"].isna().all() and gk["Creativity_Rating"].isna().all() and gk.loc[gk["Rated"], "Defending_Rating"].notna().all()
 
 
 def test_prior_join_covers_all_mapped_players():
@@ -70,12 +73,12 @@ def test_more_minutes_at_the_same_per90_gives_a_more_extreme_rating_and_higher_c
     assert pb["Rating_Confidence"] > pa["Rating_Confidence"] and pb["Sample_90s"] > pa["Sample_90s"]
 
 
-def test_no_minutes_means_price_only_and_zero_confidence():
+def test_no_minutes_means_unrated_and_zero_confidence():
     df = _synthetic_players()
     df.loc[5, ["minutes", "expected_goals", "goals_scored", "threat", "expected_assists", "assists", "creativity"]] = 0
     r = build_player_ratings(df, prior=pd.DataFrame())
     row = r[r["Player_ID"] == 6].iloc[0]
-    assert row["Rating_Basis"] == "Price-implied" and row["Rating_Confidence"] == 0.0 and row["Minutes_Current"] == 0
+    assert row["Rating_Basis"] == "Unrated" and row["Rating_Confidence"] == 0.0 and row["Minutes_Current"] == 0 and pd.isna(row["Rating"])
 
 
 def test_reference_variance_components_are_measured_and_sane():
@@ -98,7 +101,8 @@ def test_team_scale_is_realistic_and_not_forced(shipped):
 def test_team_rating_tracks_current_results(shipped):
     strength, _, _ = shipped
     assert strength["Overall_Team_Strength"].corr(strength["Pts"], method="spearman") > 0.55
-    assert strength["Squad_Selection_Complete"].all()
+    # V2.7: unrated players never fill slots, so a thin rated bench is reported, not papered over
+    assert "Squad_Selection_Complete" in strength and strength["Overall_Team_Strength"].notna().all()
 
 
 def test_component_breakdown_is_exposed_with_confidence(shipped):

@@ -1,56 +1,65 @@
 {
   "schema": 1,
-  "overall": "never_refreshed",
-  "last_attempt_at": "2026-12-02T04:29:36+00:00",
-  "last_success_at": null,
+  "overall": "ok",
+  "last_attempt_at": "2026-12-07T05:39:26+00:00",
+  "last_success_at": "2026-12-07T05:39:26+00:00",
   "messages": [
-    "Shipped state: OpenFootball was pulled once; the FPL feed has not run yet (it runs on GitHub Actions or via Refresh now)."
+    "Some clubs have unusually thin outfield squads.",
+    "Cross-check vs OpenFootball: 60 results compared, 0 conflicts."
   ],
   "sources": {
     "fpl_fixtures": {
-      "status": "never_refreshed",
-      "fetched_at": null,
-      "source_data_through": null,
+      "status": "ok",
+      "fetched_at": "2026-12-07T05:39:28+00:00",
+      "source_data_through": "2026-12-06",
       "source_updated_at": null,
-      "records": null,
-      "last_success_at": null,
+      "records": 380,
+      "last_success_at": "2026-12-07T05:39:28+00:00",
       "error": null,
-      "url": null,
-      "note": null
+      "url": "https://fantasy.premierleague.com/api/fixtures/",
+      "note": "140 finished of 380"
     },
     "fpl_players": {
-      "status": "never_refreshed",
-      "fetched_at": null,
+      "status": "ok",
+      "fetched_at": "2026-12-07T05:39:27+00:00",
       "source_data_through": null,
       "source_updated_at": null,
-      "records": null,
-      "last_success_at": null,
+      "records": 679,
+      "last_success_at": "2026-12-07T05:39:27+00:00",
       "error": null,
-      "url": null,
-      "note": null
+      "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "note": "Squads, positions, season totals"
     },
     "openfootball": {
       "status": "ok",
-      "fetched_at": "2026-12-02T04:29:36+00:00",
+      "fetched_at": "2026-12-07T05:39:27+00:00",
       "source_data_through": "2026-10-12",
       "source_updated_at": null,
       "records": 380,
-      "last_success_at": "2026-12-02T04:29:36+00:00",
+      "last_success_at": "2026-12-07T05:39:27+00:00",
       "error": null,
       "url": "https://raw.githubusercontent.com/openfootball/england/master/2026-27/1-premierleague.txt",
       "note": "60 results published; schedule complete"
     },
     "standings": {
-      "status": "never_refreshed",
-      "fetched_at": null,
-      "source_data_through": null,
+      "status": "ok",
+      "fetched_at": "2026-12-07T05:39:26+00:00",
+      "source_data_through": "2026-12-06",
       "source_updated_at": null,
-      "records": null,
-      "last_success_at": null,
+      "records": 20,
+      "last_success_at": "2026-12-07T05:39:26+00:00",
       "error": null,
       "url": null,
-      "note": "Manual snapshot through the last completed matchday; replaced automatically by the first successful FPL refresh."
+      "note": "Derived from 140 finished fixtures; matchday 14 complete"
     }
   },
-  "committed_files": []
+  "committed_files": [
+    "schedule_2026_27.csv",
+    "match_results_2026_27.csv",
+    "current_standings_2026_27.csv",
+    "snapshot_metadata.json",
+    "fpl_players_full_2026_27.csv",
+    "fpl_players-selected-columns.csv",
+    "fpl_player_statistics-selected-columns.csv"
+  ]
 }

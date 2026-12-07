@@ -38,7 +38,8 @@ def _role_z(df: pd.DataFrame, role: str) -> pd.Series:
 
 
 def select_squad(players: pd.DataFrame) -> dict:
-    p = players.copy()
+    # V2.7: only players with minutes-backed ratings can fill XI/bench slots; unrated players are never imputed.
+    p = (players[players["Rated"]] if "Rated" in players else players).copy()
     p["z_att"], p["z_mid"], p["z_def"] = _role_z(p, "att"), _role_z(p, "mid"), _role_z(p, "def")
     gks = p[p["Position"] == "GK"].sort_values("Z_Goalkeeping", ascending=False)
     defs = p[p["Position"] == "DEF"].sort_values("z_def", ascending=False)
@@ -55,7 +56,7 @@ def select_squad(players: pd.DataFrame) -> dict:
     rest["z_own"] = np.select([rest["Position"] == "DEF", rest["Position"] == "MID"], [rest["z_def"], rest["z_mid"]], rest["z_att"])
     bench_out = rest.sort_values("z_own", ascending=False).head(6)
     bench_z = pd.concat([bench_gk["Z_Goalkeeping"], bench_out["z_own"]])
-    counts = p["Position"].value_counts()
+    counts = players["Position"].value_counts()        # roster size, not rated size: unrated backups are missing evidence, not weak depth
     coverage = np.mean([min(counts.get("GK", 0) / 2, 1), min(counts.get("DEF", 0) / 6, 1),
                         min((counts.get("MID", 0) + counts.get("FWD", 0)) / 10, 1)])
     xi_ids = list(gk_xi["Player_ID"]) + list(def_xi["Player_ID"]) + list(mid_xi["Player_ID"]) + list(att_xi["Player_ID"])
@@ -159,3 +160,28 @@ def compute_team_ratings(teams: pd.DataFrame, rated_players: pd.DataFrame, histo
     df["FPL_Attack_Rating"], df["FPL_Midfield_Rating"] = df["Squad_Attack"], df["Squad_Midfield"]
     df["FPL_Defence_Rating"], df["FPL_GK_Rating"] = df["Squad_Defence"], df["Squad_Goalkeeper"]
     return df
+
+
+def component_freshness() -> dict:
+    """What each team-rating component is built from and whether it is current (shown alongside the ratings).
+
+    Attack, defence and midfield performance move with every completed 2026/27 result.  The goalkeeping
+    performance input is a supplied FBref snapshot that the automatic refresh does not update, so it must never
+    be presented as current."""
+    import json
+
+    from src.config import RAW_CURRENT_DIR
+    gk_asof = None
+    try:
+        meta = json.loads((RAW_CURRENT_DIR / "snapshot_metadata_v24.json").read_text(encoding="utf-8"))
+        gk_asof = meta.get("team_statistics_snapshot")
+    except (OSError, ValueError):
+        pass
+    return {
+        "attack": {"current": True, "basis": "goals for per match, every completed 2026/27 result"},
+        "defence": {"current": True, "basis": "goals against per match, every completed 2026/27 result"},
+        "midfield": {"current": True, "basis": "goal difference per match (control proxy), every completed 2026/27 result"},
+        "goalkeeping": {"current": False, "basis": "FBref squad goalkeeping snapshot (save% / clean-sheet%), not refreshed automatically",
+                        "as_of": gk_asof},
+        "squad": {"current": True, "basis": "evidence-weighted player ratings from the refreshed FPL player data"},
+    }

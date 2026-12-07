@@ -1,0 +1,1200 @@
+{
+  "rule": {
+    "min_ll_gain": 0.002,
+    "max_ece_mean_worsening": 0.005,
+    "min_seasons_better": 3,
+    "simplicity_margin": 0.0005
+  },
+  "candidates": [
+    {
+      "name": "equal_gpnorho_dc365norho",
+      "log_loss": 0.9600868660306286,
+      "gain": 0.005245104971958732,
+      "brier": 0.5683679490178777,
+      "ece_mean": 0.021113690779128783,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpcore_gpnorho_dc365norho",
+      "log_loss": 0.9602128926522262,
+      "gain": 0.00511907835036109,
+      "brier": 0.5685016472497072,
+      "ece_mean": 0.018266393363950074,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpcore_gpnorho_dc365",
+      "log_loss": 0.9607255732064534,
+      "gain": 0.004606397796133847,
+      "brier": 0.5687581754875902,
+      "ece_mean": 0.018441064454406724,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpnorho_dc365",
+      "log_loss": 0.9607520701163543,
+      "gain": 0.00457990088623303,
+      "brier": 0.5686936085465915,
+      "ece_mean": 0.01994489087414757,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl365_r2.0_norho",
+      "log_loss": 0.9608771780120647,
+      "gain": 0.004454792990522517,
+      "brier": 0.5691950375649677,
+      "ece_mean": 0.017469243780128808,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_dc365_norho_only",
+      "log_loss": 0.9608771780120647,
+      "gain": 0.004454792990522521,
+      "brier": 0.5691950375649677,
+      "ece_mean": 0.0174692437801288,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpnorho_dc365norho_lrcore",
+      "log_loss": 0.960933423340432,
+      "gain": 0.004398547662155311,
+      "brier": 0.5689000862273628,
+      "ece_mean": 0.022013155472275125,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpcore_dc365",
+      "log_loss": 0.961047859465823,
+      "gain": 0.0042841115367642235,
+      "brier": 0.5691208739681818,
+      "ece_mean": 0.021509545597056326,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl365_r1.0_norho",
+      "log_loss": 0.9612483147114821,
+      "gain": 0.004083656291105278,
+      "brier": 0.5693919400652381,
+      "ece_mean": 0.018331956211539255,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpnorho_dc365_lrcore",
+      "log_loss": 0.9613625487516398,
+      "gain": 0.003969422250947472,
+      "brier": 0.5690914441516405,
+      "ece_mean": 0.0201880457954371,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "gpnorho_dc365norho+temperature",
+      "log_loss": 0.9614372771274241,
+      "gain": 0.003894693875163083,
+      "brier": 0.5690568996611161,
+      "ece_mean": 0.02263550361660305,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "equal_gp_dc",
+      "log_loss": 0.9615931409777503,
+      "gain": 0.0037388300248368807,
+      "brier": 0.5691022386672449,
+      "ece_mean": 0.023274668689377498,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl550_r2.0_norho",
+      "log_loss": 0.9615994160953063,
+      "gain": 0.0037325549072809885,
+      "brier": 0.5697102117625478,
+      "ece_mean": 0.020531122535532007,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "dc365_norho_only+temperature",
+      "log_loss": 0.9617961045925237,
+      "gain": 0.003535866410063526,
+      "brier": 0.5696469165562962,
+      "ece_mean": 0.014950927653021686,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl550_r1.0_norho",
+      "log_loss": 0.9620254681120469,
+      "gain": 0.003306502890540376,
+      "brier": 0.5699799162959461,
+      "ece_mean": 0.017975757169244926,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl365_r5.0_norho",
+      "log_loss": 0.9622178748412928,
+      "gain": 0.0031140961612944394,
+      "brier": 0.5701426722843406,
+      "ece_mean": 0.021258329141344328,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl550_r5.0_norho",
+      "log_loss": 0.9624831998014924,
+      "gain": 0.002848771201094813,
+      "brier": 0.5703077487853555,
+      "ece_mean": 0.01850216263381999,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "gp_dc+temperature",
+      "log_loss": 0.9627033881688574,
+      "gain": 0.002628582833729933,
+      "brier": 0.5695584205212415,
+      "ece_mean": 0.021912532911186212,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl365_r2.0",
+      "log_loss": 0.9627257878854946,
+      "gain": 0.0026061831170926973,
+      "brier": 0.57020711916753,
+      "ece_mean": 0.02448980165177522,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "equal_gp_dc_elo",
+      "log_loss": 0.9627815355391613,
+      "gain": 0.002550435463425896,
+      "brier": 0.5698572883971814,
+      "ece_mean": 0.020179124070886068,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "nested_stack_pool10_shrink0.05",
+      "log_loss": 0.9628221029833783,
+      "gain": 0.0025098680192089354,
+      "brier": 0.5700180242951911,
+      "ece_mean": 0.01829672144709748,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gpnorho_dc365_lrcore_elo",
+      "log_loss": 0.962847209925312,
+      "gain": 0.002484761077275314,
+      "brier": 0.5700138203431622,
+      "ece_mean": 0.01980973132561786,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl900_r2.0_norho",
+      "log_loss": 0.963046110228097,
+      "gain": 0.002285860774490324,
+      "brier": 0.5707198617449156,
+      "ece_mean": 0.022949051096672137,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "nested_stack_pool10_shrink0.2",
+      "log_loss": 0.96314552160806,
+      "gain": 0.002186449394527444,
+      "brier": 0.5701871824525002,
+      "ece_mean": 0.018733045016929805,
+      "seasons_better": 4,
+      "eligible": true
+    },
+    {
+      "name": "equal_gp_dc_lrfull",
+      "log_loss": 0.9631554450448787,
+      "gain": 0.0021765259577086124,
+      "brier": 0.5699932858301178,
+      "ece_mean": 0.018584931715293858,
+      "seasons_better": 3,
+      "eligible": true
+    },
+    {
+      "name": "dc_hl365_r1.0",
+      "log_loss": 0.9631942893125764,
+      "gain": 0.002137681690010776,
+      "brier": 0.570389008994342,
+      "ece_mean": 0.02583876320081698,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl550_r2.0",
+      "log_loss": 0.9633427629869579,
+      "gain": 0.001989208015629428,
+      "brier": 0.5706406207868199,
+      "ece_mean": 0.02322138918254774,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "nested_stack_gp_dc_elo_lrfull_shrink0.05",
+      "log_loss": 0.9634838722431808,
+      "gain": 0.001848098759406533,
+      "brier": 0.5702376729304955,
+      "ece_mean": 0.01980028537288089,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl900_r1.0_norho",
+      "log_loss": 0.9635354877897176,
+      "gain": 0.0017964832128697051,
+      "brier": 0.5710538743238492,
+      "ece_mean": 0.02094401494671024,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl900_r5.0_norho",
+      "log_loss": 0.9635547467960268,
+      "gain": 0.0017772242065605647,
+      "brier": 0.5710374237567386,
+      "ece_mean": 0.019734393261882723,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "nested_stack_all7_shrink0.0",
+      "log_loss": 0.9636419572217994,
+      "gain": 0.0016900137807880052,
+      "brier": 0.5706611374258543,
+      "ece_mean": 0.01773694202899238,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "equal_gp_dc_elo_lrfull",
+      "log_loss": 0.9637587147969052,
+      "gain": 0.0015732562056821235,
+      "brier": 0.5703727707769042,
+      "ece_mean": 0.02159889258993525,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_core_goal_ratings_context",
+      "log_loss": 0.9638008721580748,
+      "gain": 0.0015310988445126025,
+      "brier": 0.5709374516831631,
+      "ece_mean": 0.02138251895661106,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl550_r1.0",
+      "log_loss": 0.9638575638573662,
+      "gain": 0.0014744071452212472,
+      "brier": 0.5709005082300781,
+      "ece_mean": 0.023005408376645487,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "equal_linear_and_goal_5",
+      "log_loss": 0.9639038408824052,
+      "gain": 0.0014281301201821209,
+      "brier": 0.5704798992049511,
+      "ece_mean": 0.02165256596275046,
+      "seasons_better": 4,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl365_r5.0",
+      "log_loss": 0.9639270421475513,
+      "gain": 0.0014049288550361436,
+      "brier": 0.5712077780962105,
+      "ece_mean": 0.025221963688873517,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl550_r5.0",
+      "log_loss": 0.9640970076758064,
+      "gain": 0.001234963326780883,
+      "brier": 0.5712798685657745,
+      "ece_mean": 0.025388739825046577,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "nested_stack_all7_shrink0.05",
+      "log_loss": 0.9645567728057284,
+      "gain": 0.0007751981968589796,
+      "brier": 0.5710127809884812,
+      "ece_mean": 0.0202026812533684,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl900_r2.0",
+      "log_loss": 0.9647555075214778,
+      "gain": 0.0005764634811096872,
+      "brier": 0.5716069032091663,
+      "ece_mean": 0.025527627455734267,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "nested_stack_all7_shrink0.2",
+      "log_loss": 0.9650748340308387,
+      "gain": 0.0002571369717486625,
+      "brier": 0.5713048335243037,
+      "ece_mean": 0.020156524530737515,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "equal_v25_dc_replaced_by_dc365norho",
+      "log_loss": 0.9651174122853834,
+      "gain": 0.000214558717204023,
+      "brier": 0.571364395255872,
+      "ece_mean": 0.019082743124755577,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl900_r5.0",
+      "log_loss": 0.9651428278667774,
+      "gain": 0.00018914313580998762,
+      "brier": 0.5719577951083753,
+      "ece_mean": 0.02718304139007068,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "equal_v25_with_gp_norho",
+      "log_loss": 0.9651509703829081,
+      "gain": 0.00018100061967931574,
+      "brier": 0.5713887124452353,
+      "ece_mean": 0.019087988548847867,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_raw_form",
+      "log_loss": 0.96525842911159,
+      "gain": 7.354189099740341e-05,
+      "brier": 0.5711939890208317,
+      "ece_mean": 0.021698042332827863,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hl3.0_rho0",
+      "log_loss": 0.965291362287266,
+      "gain": 4.0608715321299435e-05,
+      "brier": 0.5719309278330156,
+      "ece_mean": 0.020128515858735967,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "dc_hl900_r1.0",
+      "log_loss": 0.9653275083654667,
+      "gain": 4.462637120663497e-06,
+      "brier": 0.5719349123587224,
+      "ece_mean": 0.023858127156209885,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hl8.0_rho0",
+      "log_loss": 0.9653291530822135,
+      "gain": 2.8179203738858637e-06,
+      "brier": 0.5715683033637284,
+      "ece_mean": 0.01618920193754388,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hlNone_rho0",
+      "log_loss": 0.9653363264487892,
+      "gain": -4.355446201895646e-06,
+      "brier": 0.5715771260178931,
+      "ece_mean": 0.017450624774749245,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "equal_v25_with_dc365",
+      "log_loss": 0.9653375507993746,
+      "gain": -5.579796787210581e-06,
+      "brier": 0.5714562609726067,
+      "ece_mean": 0.020014309380404882,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hl8.0_rho0",
+      "log_loss": 0.9653724387987854,
+      "gain": -4.046779619811696e-05,
+      "brier": 0.571986730392515,
+      "ece_mean": 0.021218871479060167,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hl3.0_rho0",
+      "log_loss": 0.9653740031208838,
+      "gain": -4.2032118296420064e-05,
+      "brier": 0.5715935329950469,
+      "ece_mean": 0.01679650062233475,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hlNone_rho0",
+      "log_loss": 0.9654402525597825,
+      "gain": -0.00010828155719517317,
+      "brier": 0.5720335748921334,
+      "ece_mean": 0.021237787566363974,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_core_plus_elo",
+      "log_loss": 0.9655871894333364,
+      "gain": -0.0002552184307491308,
+      "brier": 0.5716726346429435,
+      "ece_mean": 0.022200635056652606,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "gp_core_elo_a1.0",
+      "log_loss": 0.9655871894333364,
+      "gain": -0.0002552184307491308,
+      "brier": 0.5716726346429435,
+      "ece_mean": 0.022200635056652606,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "draw_on_v25_closeness_C0.1",
+      "log_loss": 0.9658317670241382,
+      "gain": -0.0004997960215508649,
+      "brier": 0.5717777754244454,
+      "ece_mean": 0.023518799043227696,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_schedule",
+      "log_loss": 0.9658867107523224,
+      "gain": -0.0005547397497349478,
+      "brier": 0.5715204783564014,
+      "ece_mean": 0.019039182614183647,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_dc+dirichlet_diag",
+      "log_loss": 0.9661891956721882,
+      "gain": -0.0008572246696009726,
+      "brier": 0.5716321510767368,
+      "ece_mean": 0.023059556827454104,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "dc365_norho_only+dirichlet_diag",
+      "log_loss": 0.966214248805175,
+      "gain": -0.0008822778025877025,
+      "brier": 0.5716536990174746,
+      "ece_mean": 0.02390140943455819,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_core_elo_a3.0",
+      "log_loss": 0.9664145771324116,
+      "gain": -0.001082606129824363,
+      "brier": 0.5728656930961421,
+      "ece_mean": 0.02611190291123167,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "equal_no_trees_no_dc",
+      "log_loss": 0.9665335937106263,
+      "gain": -0.0012016227080389576,
+      "brier": 0.5719675489706655,
+      "ece_mean": 0.022431100883915197,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gpnorho_dc365norho+dirichlet_diag",
+      "log_loss": 0.9665431592291835,
+      "gain": -0.0012111882265960603,
+      "brier": 0.5718352330020401,
+      "ece_mean": 0.025050787081392762,
+      "seasons_better": 3,
+      "eligible": false
+    },
+    {
+      "name": "v25_equal_7+temperature",
+      "log_loss": 0.96661525856484,
+      "gain": -0.0012832875622528685,
+      "brier": 0.572275901639245,
+      "ece_mean": 0.01832491629759574,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_opp_adjusted",
+      "log_loss": 0.9666414176764127,
+      "gain": -0.0013094466738251859,
+      "brier": 0.5720137823170196,
+      "ece_mean": 0.020998222945236428,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_C0.01",
+      "log_loss": 0.9666589416680231,
+      "gain": -0.0013269706654357612,
+      "brier": 0.5720962772692814,
+      "ece_mean": 0.02205009981365098,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_min_C0.01",
+      "log_loss": 0.9666863747758854,
+      "gain": -0.0013544037732980162,
+      "brier": 0.572145584729967,
+      "ece_mean": 0.02234669505349614,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_venue",
+      "log_loss": 0.9667251440429494,
+      "gain": -0.0013931730403619561,
+      "brier": 0.5720445678674572,
+      "ece_mean": 0.022972891647068765,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hl3.0_rho1",
+      "log_loss": 0.9667312145059553,
+      "gain": -0.0013992435033680338,
+      "brier": 0.5726236183624123,
+      "ece_mean": 0.022104573013928947,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "draw_on_v25_closeness_tendency_C0.1",
+      "log_loss": 0.9667465705967208,
+      "gain": -0.001414599594133449,
+      "brier": 0.5722060683601756,
+      "ece_mean": 0.02254278213260208,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hl8.0_rho1",
+      "log_loss": 0.9667719025655285,
+      "gain": -0.001439931562941166,
+      "brier": 0.5726386318451764,
+      "ece_mean": 0.022937100608616003,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a3.0_hlNone_rho1",
+      "log_loss": 0.9668218932774727,
+      "gain": -0.0014899222748854257,
+      "brier": 0.5726631271576585,
+      "ece_mean": 0.023118767565465357,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_features",
+      "log_loss": 0.9668646692254927,
+      "gain": -0.0015326982229055123,
+      "brier": 0.5721313797426479,
+      "ece_mean": 0.022250059127425875,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hlNone_rho1",
+      "log_loss": 0.9668646692254927,
+      "gain": -0.0015326982229055123,
+      "brier": 0.5721313797426479,
+      "ece_mean": 0.022250059127425875,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "equal_goal_poisson_only",
+      "log_loss": 0.9668646692254927,
+      "gain": -0.0015326982229055123,
+      "brier": 0.5721313797426479,
+      "ece_mean": 0.022250059127425864,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hl8.0_rho1",
+      "log_loss": 0.9668723287137719,
+      "gain": -0.0015403577111846422,
+      "brier": 0.572146169240753,
+      "ece_mean": 0.020976792250865278,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a1.0_hl3.0_rho1",
+      "log_loss": 0.9669528192903626,
+      "gain": -0.001620848287775283,
+      "brier": 0.5722135896896183,
+      "ece_mean": 0.01940365028810099,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_C0.1",
+      "log_loss": 0.9669920398337575,
+      "gain": -0.0016600688311701876,
+      "brier": 0.5723128484388563,
+      "ece_mean": 0.0231040670262643,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_venue_goals",
+      "log_loss": 0.9670290860476272,
+      "gain": -0.0016971150450399096,
+      "brier": 0.5721614537787462,
+      "ece_mean": 0.022650598453210668,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_min_C0.1",
+      "log_loss": 0.9670373273308995,
+      "gain": -0.0017053563283121055,
+      "brier": 0.5723439297758531,
+      "ece_mean": 0.02337042509414125,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_elo",
+      "log_loss": 0.9671181361751248,
+      "gain": -0.0017861651725372923,
+      "brier": 0.5725391893714034,
+      "ece_mean": 0.020744511213220757,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_context",
+      "log_loss": 0.967129840138832,
+      "gain": -0.0017978691362445932,
+      "brier": 0.5723983032069652,
+      "ece_mean": 0.02035276939330499,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_tendency_C0.01",
+      "log_loss": 0.9671425715781218,
+      "gain": -0.001810600575534401,
+      "brier": 0.5723547300735325,
+      "ece_mean": 0.02543362218554192,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_tempo",
+      "log_loss": 0.9671690069335406,
+      "gain": -0.0018370359309532558,
+      "brier": 0.5723227943232773,
+      "ece_mean": 0.02236879669189128,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_h2h",
+      "log_loss": 0.9672146141564935,
+      "gain": -0.0018826431539060557,
+      "brier": 0.5724148876892694,
+      "ece_mean": 0.025637225274888764,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_core_goal_ratings_context",
+      "log_loss": 0.9672568601892912,
+      "gain": -0.0019248891867038617,
+      "brier": 0.5730959931841909,
+      "ece_mean": 0.029467960396760588,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_C1.0",
+      "log_loss": 0.9672634388375166,
+      "gain": -0.0019314678349292003,
+      "brier": 0.5724539447304466,
+      "ece_mean": 0.022256332835943523,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_min_C1.0",
+      "log_loss": 0.9672803156096994,
+      "gain": -0.0019483446071120944,
+      "brier": 0.5724647946689158,
+      "ece_mean": 0.022249922058150892,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_conversion",
+      "log_loss": 0.9674424743294175,
+      "gain": -0.0021105033268301924,
+      "brier": 0.5725344162851363,
+      "ece_mean": 0.022501419521403665,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_draw_tendency",
+      "log_loss": 0.9674685601070728,
+      "gain": -0.00213658910448561,
+      "brier": 0.5724789038167603,
+      "ece_mean": 0.020736221368211707,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_shot_volume",
+      "log_loss": 0.9676251179240098,
+      "gain": -0.0022931469214225227,
+      "brier": 0.572666181727134,
+      "ece_mean": 0.021974158043755753,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_finishing_residual",
+      "log_loss": 0.9676989271168847,
+      "gain": -0.0023669561142972474,
+      "brier": 0.5726948136731764,
+      "ece_mean": 0.021619873782548944,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_tendency_C0.1",
+      "log_loss": 0.96790684340634,
+      "gain": -0.002574872403752771,
+      "brier": 0.5727477794248192,
+      "ece_mean": 0.02169270449105962,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_core_plus_elo",
+      "log_loss": 0.9681981349316479,
+      "gain": -0.0028661639290604836,
+      "brier": 0.573469143448733,
+      "ece_mean": 0.030156624072616323,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "draw_gp_closeness_tendency_C1.0",
+      "log_loss": 0.96840506915116,
+      "gain": -0.0030730981485725716,
+      "brier": 0.5729746971808616,
+      "ece_mean": 0.023628203191076086,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_shots",
+      "log_loss": 0.9685003414686058,
+      "gain": -0.003168370466018415,
+      "brier": 0.5731573344773772,
+      "ece_mean": 0.020382894239236445,
+      "seasons_better": 2,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hlNone_rho0",
+      "log_loss": 0.9687096795189635,
+      "gain": -0.0033777085163762153,
+      "brier": 0.5733353841847193,
+      "ece_mean": 0.020910408180821783,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hl8.0_rho0",
+      "log_loss": 0.9687700626173428,
+      "gain": -0.003438091614755412,
+      "brier": 0.5733709751636524,
+      "ece_mean": 0.020351380399097035,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hl3.0_rho0",
+      "log_loss": 0.9689621511594939,
+      "gain": -0.0036301801569066793,
+      "brier": 0.573494387305173,
+      "ece_mean": 0.020869139911812436,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_schedule",
+      "log_loss": 0.969376924479027,
+      "gain": -0.004044953476439723,
+      "brier": 0.5735676469724907,
+      "ece_mean": 0.019668238978873404,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "v25_equal_7+dirichlet_diag",
+      "log_loss": 0.9694073367943618,
+      "gain": -0.004075365791774527,
+      "brier": 0.5738729058100507,
+      "ece_mean": 0.020783646524581322,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_plus_all_extra",
+      "log_loss": 0.9695174950803628,
+      "gain": -0.004185524077775611,
+      "brier": 0.5737828971429013,
+      "ece_mean": 0.02455414322705848,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_raw_form",
+      "log_loss": 0.969548408357284,
+      "gain": -0.004216437354696558,
+      "brier": 0.5738086799534294,
+      "ece_mean": 0.01983776724495529,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_goal_poisson_v25_minus_goal_ratings",
+      "log_loss": 0.970420235687271,
+      "gain": -0.005088264684683845,
+      "brier": 0.5747358605660586,
+      "ece_mean": 0.021101984094913803,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hlNone_rho1",
+      "log_loss": 0.9704674525717127,
+      "gain": -0.005135481569125424,
+      "brier": 0.5739392657066641,
+      "ece_mean": 0.02557685885388342,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hl8.0_rho1",
+      "log_loss": 0.9705403201631685,
+      "gain": -0.005208349160581072,
+      "brier": 0.5739967961084418,
+      "ece_mean": 0.02419637832200897,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_opp_adjusted",
+      "log_loss": 0.9705939211279088,
+      "gain": -0.005261950125321495,
+      "brier": 0.5744657075446108,
+      "ece_mean": 0.024099649773287685,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "gp_a0.3_hl3.0_rho1",
+      "log_loss": 0.970764176475008,
+      "gain": -0.005432205472420613,
+      "brier": 0.574159351620836,
+      "ece_mean": 0.022535166810303552,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_venue",
+      "log_loss": 0.9708132138433307,
+      "gain": -0.005481242840743333,
+      "brier": 0.574555964090102,
+      "ece_mean": 0.022235023098404305,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_features",
+      "log_loss": 0.9714399574425885,
+      "gain": -0.006107986440001121,
+      "brier": 0.5748168985194281,
+      "ece_mean": 0.022386448693966093,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_venue_goals",
+      "log_loss": 0.9715995375253335,
+      "gain": -0.006267566522746087,
+      "brier": 0.5747646777685388,
+      "ece_mean": 0.02263750675412188,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_tempo",
+      "log_loss": 0.9716518408043935,
+      "gain": -0.006319869801806102,
+      "brier": 0.5749000712539809,
+      "ece_mean": 0.021838196340443556,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_context",
+      "log_loss": 0.9717212351360411,
+      "gain": -0.006389264133453887,
+      "brier": 0.5750825494487315,
+      "ece_mean": 0.022230507700158497,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_elo",
+      "log_loss": 0.9718285535399172,
+      "gain": -0.006496582537329873,
+      "brier": 0.5752585578664096,
+      "ece_mean": 0.022729716618694957,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_shot_volume",
+      "log_loss": 0.9722587751396328,
+      "gain": -0.006926804137045414,
+      "brier": 0.5752660394075262,
+      "ece_mean": 0.02355952771548887,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_shots",
+      "log_loss": 0.972345759010344,
+      "gain": -0.007013788007756724,
+      "brier": 0.575252519240777,
+      "ece_mean": 0.021449119920736014,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_draw_tendency",
+      "log_loss": 0.9724342236101357,
+      "gain": -0.007102252607548289,
+      "brier": 0.5753459369828271,
+      "ece_mean": 0.02456200405508367,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_h2h",
+      "log_loss": 0.9724852266355332,
+      "gain": -0.007153255632945934,
+      "brier": 0.5753963158982174,
+      "ece_mean": 0.02531040009682149,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_conversion",
+      "log_loss": 0.9725055009111483,
+      "gain": -0.007173529908561074,
+      "brier": 0.5755050629706753,
+      "ece_mean": 0.02491957099404532,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_finishing_residual",
+      "log_loss": 0.9725549185821263,
+      "gain": -0.0072229475795389025,
+      "brier": 0.5754578836942618,
+      "ece_mean": 0.024167138504417835,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hl3.0_rho0",
+      "log_loss": 0.9735023546764443,
+      "gain": -0.008170383673856878,
+      "brier": 0.5777179638399458,
+      "ece_mean": 0.030823385969719008,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hl8.0_rho0",
+      "log_loss": 0.973767058965616,
+      "gain": -0.008435087963028711,
+      "brier": 0.5779040072582458,
+      "ece_mean": 0.030665670824208086,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hlNone_rho0",
+      "log_loss": 0.9739429144801993,
+      "gain": -0.008610943477612059,
+      "brier": 0.5780273928477596,
+      "ece_mean": 0.030610942960931847,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hl3.0_rho1",
+      "log_loss": 0.9749320495006925,
+      "gain": -0.009600078498105166,
+      "brier": 0.578693784089833,
+      "ece_mean": 0.03644098882506503,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hl8.0_rho1",
+      "log_loss": 0.975155631654416,
+      "gain": -0.009823660651828733,
+      "brier": 0.5788479646478119,
+      "ece_mean": 0.03773724118242758,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gp_a10.0_hlNone_rho1",
+      "log_loss": 0.9753126378684014,
+      "gain": -0.00998066686581403,
+      "brier": 0.5789547789354035,
+      "ece_mean": 0.03842826995079408,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_plus_all_extra",
+      "log_loss": 0.9754332410184805,
+      "gain": -0.010101270015893171,
+      "brier": 0.5769943818504717,
+      "ece_mean": 0.025027721663499935,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "abl_logistic_v25_minus_goal_ratings",
+      "log_loss": 0.9762033917300381,
+      "gain": -0.010871420727450738,
+      "brier": 0.5784227943534365,
+      "ece_mean": 0.022769890779764646,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "gp_dc+isotonic_ovr",
+      "log_loss": 0.9803830488652342,
+      "gain": -0.015051077862646907,
+      "brier": 0.5747325425315638,
+      "ece_mean": 0.027417396344161394,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "gpnorho_dc365norho+isotonic_ovr",
+      "log_loss": 0.9820254653333873,
+      "gain": -0.016693494330799977,
+      "brier": 0.5756518121648582,
+      "ece_mean": 0.02531963995962806,
+      "seasons_better": 1,
+      "eligible": false
+    },
+    {
+      "name": "v25_equal_7+isotonic_ovr",
+      "log_loss": 0.9829357438228816,
+      "gain": -0.01760377282029433,
+      "brier": 0.5769763544100819,
+      "ece_mean": 0.028060698101580146,
+      "seasons_better": 0,
+      "eligible": false
+    },
+    {
+      "name": "dc365_norho_only+isotonic_ovr",
+      "log_loss": 0.9857765920226271,
+      "gain": -0.020444621020039973,
+      "brier": 0.575028821268227,
+      "ece_mean": 0.025382878270919413,
+      "seasons_better": 1,
+      "eligible": false
+    }
+  ],
+  "chosen": "equal_gpnorho_dc365norho",
+  "n_candidates_considered": 130,
+  "v25_dev": {
+    "n": 1520,
+    "log_loss": 0.9653319710025872,
+    "brier": 0.5714518764229148,
+    "rps": 0.19942569020748338,
+    "accuracy": 0.5467105263157894,
+    "ece_home": 0.02263702888684228,
+    "ece_draw": 0.00877393489717236,
+    "ece_away": 0.02587399263474071,
+    "ece_mean": 0.01909498547291845,
+    "mean_p_draw": 0.23235862146524486,
+    "per_season_log_loss": {
+      "2017-18": 0.966665833213878,
+      "2018-19": 0.8952412202714614,
+      "2019-20": 0.9723362547128905,
+      "2020-21": 1.0270845758121194
+    }
+  }
+}

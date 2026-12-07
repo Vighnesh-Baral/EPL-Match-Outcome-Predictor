@@ -73,10 +73,11 @@ def test_manual_refresh_is_token_guarded_and_rate_limited(client, monkeypatch):
 def test_players_endpoint_filters_and_has_no_blank_ratings(client):
     body = client.get("/api/players?club=Arsenal&limit=100").json()
     assert body["count"] > 20 and all(p["Club"] == "Arsenal" for p in body["players"])
-    assert all(p["Rating"] is not None and p["Rating_Basis"] and p["Confidence_Label"] for p in body["players"])
+    assert all((p["Rating"] is not None or p["Rating_Basis"] == "Unrated") and p["Rating_Basis"] and p["Confidence_Label"] for p in body["players"])
     gk = client.get("/api/players?position=GK&limit=50").json()["players"]
     assert gk and all(p["Position"] == "GK" for p in gk)
-    assert [p["Rating"] for p in gk] == sorted((p["Rating"] for p in gk), reverse=True)
+    vals = [p["Rating"] for p in gk if p["Rating"] is not None]
+    assert vals == sorted(vals, reverse=True)
     assert client.get("/api/players?q=haaland").json()["count"] >= 1
 
 
@@ -88,8 +89,10 @@ def test_team_detail_exposes_component_breakdown_and_roster_ratings(client):
 
 
 def test_matchday_fixtures_carry_dates_when_known(client):
-    md = client.get("/api/matchday/11").json()
-    assert md["matchday"] == 11 and len(md["fixtures"]) == 10
+    states = client.get("/api/matchday-status").json()["matchdays"]
+    n = next(m["matchday"] for m in states if m["state"] == "upcoming" and m["fixtures"] == 10)
+    md = client.get(f"/api/matchday/{n}").json()
+    assert md["matchday"] == n and len(md["fixtures"]) == 10
     assert all(f.get("date") for f in md["fixtures"])
     assert client.get("/api/matchday/0").status_code == 400
 
@@ -106,3 +109,24 @@ def test_simulator_follows_the_schedule_not_a_hard_coded_matchday(tmp_path, monk
     monkeypatch.setattr(sim, "STANDINGS_PATH", paths.live_dir / "current_standings_2026_27.csv")
     remaining = sim.load_remaining_fixtures()
     assert len(remaining) == 380 - 140 and remaining["Matchday"].min() == 15
+
+
+def test_data_status_exposes_source_provenance_and_refresh_cadence(client):
+    body = client.get("/api/data-status").json()
+    assert body["auto_refresh"]["enabled"] is True
+    assert body["auto_refresh"]["normal_interval_seconds"] == 3 * 60 * 60
+    assert body["auto_refresh"]["matchday_interval_seconds"] == 30 * 60
+    dynamic = {source["key"]: source for source in body["sources"]}
+    assert dynamic["fpl_fixtures"]["source_type"] == "live"
+    assert dynamic["standings"]["source_type"] == "derived"
+    assert dynamic["openfootball"]["source_type"] == "cross_check"
+    assert all(source.get("purpose") for source in body["sources"] + body["static_sources"])
+    assert {source["key"] for source in body["static_sources"]} == {
+        "fbref_squad_statistics", "prior_season_player_statistics", "model_evaluation_report"
+    }
+    all_sources = dynamic | {source["key"]: source for source in body["static_sources"]}
+    assert len(all_sources) == 7
+    assert all(source.get("source_type") and source.get("purpose") for source in all_sources.values())
+    assert all("last_pulled_label" in source for source in all_sources.values())
+    assert all_sources["fbref_squad_statistics"]["last_pulled_at"] is None
+    assert all_sources["model_evaluation_report"]["last_pulled_label"] == "Report generated"

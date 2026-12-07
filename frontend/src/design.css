@@ -1,0 +1,436 @@
+/* PitchIQ 2.7 editorial redesign — scoped to the workspace so the landing page is untouched.
+   Palette is unchanged (paper, ink, sage, terracotta, gold).  Structure comes from rules and type, not boxes. */
+.workspace-shell{
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --ink:#242922; --ink-soft:#4b5046; --ink-mute:#7a7d72; --rule:#d9d5c7; --rule-strong:#242922;
+  --sage:#78896d; --sage-dark:#52644d; --sage-pale:#e3e7da; --terra:#b8704f; --gold:#b08d3e; --paper:#f4f1e8; --paper-deep:#ece8dc;
+  font-family:var(--font); color:var(--ink); background:var(--paper); font-size:15px; line-height:1.55;
+  font-feature-settings:"tnum" 1,"cv11" 1; -webkit-font-smoothing:antialiased;
+}
+.workspace-shell *{font-family:inherit}
+.workspace-shell h1,.workspace-shell h2,.workspace-shell h3{font-weight:700;letter-spacing:-.022em;color:var(--ink);font-style:normal}
+.workspace-shell em{font-style:normal}
+.workspace-shell button{letter-spacing:0}
+
+/* ---------- shell ---------- */
+.workspace-shell .sidebar{width:236px;background:var(--paper);border-right:1px solid var(--rule);padding:28px 22px 22px;box-shadow:none}
+.workspace-shell .workspace-main{margin-left:236px}
+.workspace-shell .sidebar-top{margin-bottom:26px}
+.workspace-shell .competition-switch{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0 12px;margin-bottom:26px}
+.workspace-shell .competition-switch b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.workspace-shell .competition-switch small{font-size:12.5px;color:var(--ink-mute)}
+.workspace-shell .side-nav{display:flex;flex-direction:column;gap:26px;flex:1;overflow:auto}
+.workspace-shell .nav-group-label{font-size:12px;font-weight:600;color:var(--ink-mute);letter-spacing:.01em;margin:0 0 8px;text-transform:none;font-family:var(--font)}
+.workspace-shell .nav-link{display:flex;align-items:center;gap:11px;width:100%;padding:7px 0 7px 12px;margin:0;border:0;border-left:2px solid transparent;background:none;border-radius:0;color:var(--ink-soft);font-size:14.5px;font-weight:400;text-align:left;transition:color .15s,border-color .15s}
+.workspace-shell .nav-link svg{color:var(--ink-mute);flex:none}
+.workspace-shell .nav-link:hover{color:var(--ink);background:none}
+.workspace-shell .nav-link.active{color:var(--ink);font-weight:650;border-left-color:var(--sage-dark);background:none}
+.workspace-shell .nav-link.active svg{color:var(--sage-dark)}
+.workspace-shell .nav-link i{display:none}
+.workspace-shell .sidebar-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:12px;font-size:12px;color:var(--ink-mute);font-family:var(--font);letter-spacing:0;text-transform:none}
+.workspace-shell .sidebar-foot span{font-family:var(--font);letter-spacing:0;text-transform:none}
+
+.workspace-shell .app-topbar{height:56px;background:var(--paper);backdrop-filter:none;border-bottom:1px solid var(--rule);padding:0 44px}
+.workspace-shell .app-crumbs{font-size:13.5px;color:var(--ink-mute)}
+.workspace-shell .app-crumbs b{color:var(--ink);font-weight:600}
+.workspace-shell .app-crumbs button{color:var(--ink-mute)}
+.workspace-shell .topbar-right{gap:14px}
+.workspace-shell .season-chip{background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:2px 0;font-size:13.5px;font-weight:600;color:var(--ink);font-family:var(--font);letter-spacing:0}
+.workspace-shell .season-chip i{display:none}
+.workspace-shell .user-avatar{width:30px;height:30px;font-size:11px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:50%;font-family:var(--font)}
+
+.workspace-shell .workspace-page{max-width:1240px;padding:52px 44px 28px}
+.workspace-shell .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:28px;margin-bottom:34px;border-bottom:2px solid var(--ink)}
+.workspace-shell .page-head h1{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.02;letter-spacing:-.04em;font-weight:700;max-width:18ch}
+.workspace-shell .page-head p{margin-top:16px;max-width:60ch;font-size:16.5px;line-height:1.5;color:var(--ink-soft);font-weight:400}
+.workspace-shell .page-head-aside{flex:none}
+
+/* ---------- common primitives ---------- */
+.workspace-shell .surface-panel{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:26px 0 8px}
+.workspace-shell .panel-heading,.workspace-shell .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:18px}
+.workspace-shell .panel-heading h2,.workspace-shell .section-head h2,.workspace-shell .stat-section h2,.workspace-shell .method-note h2,.workspace-shell .dashboard-side h2{font-size:22px;line-height:1.15;letter-spacing:-.025em}
+.workspace-shell .panel-heading p,.workspace-shell .section-head p{margin-top:6px;color:var(--ink-mute);font-size:14px;max-width:56ch;font-weight:400}
+.workspace-shell .panel-kicker,.workspace-shell .performance-section-kicker{display:block;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:0;text-transform:lowercase;color:var(--sage-dark);margin-bottom:6px}
+.workspace-shell .panel-kicker::first-letter,.workspace-shell .performance-section-kicker::first-letter{text-transform:uppercase}
+.workspace-shell .performance-section-kicker{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.025em;margin:44px 0 10px;border-top:2px solid var(--ink);padding-top:16px}
+.workspace-shell .method-chip{display:inline-flex;gap:6px;align-items:center;border:0;background:none;padding:0;font-size:13px;color:var(--ink-mute);font-family:var(--font);letter-spacing:0;text-transform:none}
+.workspace-shell .text-link,.workspace-shell .inline-nav-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 1px;font-size:14px;font-weight:600;color:var(--ink);border-radius:0}
+.workspace-shell .text-link:hover{color:var(--sage-dark);border-color:var(--sage-dark)}
+.workspace-shell .button-dark{background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:11px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:none}
+.workspace-shell .button-dark:hover{background:var(--sage-dark)}
+.workspace-shell .button-dark:disabled{opacity:.55;cursor:not-allowed}
+.workspace-shell input,.workspace-shell select{font-family:var(--font);color:var(--ink)}
+.workspace-shell .table-empty,.workspace-shell .table-footnote,.workspace-shell .model-caveat,.workspace-shell .result-footnote{color:var(--ink-mute);font-size:13.5px;line-height:1.5}
+.workspace-shell .model-caveat{max-width:72ch;margin:18px 0}
+.workspace-shell .inline-error-panel,.workspace-shell .data-quality-warning,.workspace-shell .predictor-error,.workspace-shell .notice{border:0;border-left:3px solid var(--terra);background:rgba(184,112,79,.08);border-radius:0;padding:14px 18px;margin:0 0 24px;color:var(--ink)}
+.workspace-shell .notice p{margin:4px 0 12px;color:var(--ink-soft)}
+.workspace-shell .predictor-loading,.workspace-shell .loading-panel{display:flex;gap:10px;align-items:center;color:var(--ink-soft)}
+.workspace-shell .workspace-footer{margin-top:72px;border-top:1px solid var(--rule);padding:16px 0 0;font-size:12.5px;color:var(--ink-mute);font-family:var(--font);text-transform:none;letter-spacing:0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.workspace-shell .workspace-footer span{font-family:var(--font);text-transform:none;letter-spacing:0}
+
+/* figures: the numbers are the typography */
+.workspace-shell .figures,.workspace-shell .performance-stat-grid,.workspace-shell .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 44px;border:0;gap:0}
+.workspace-shell .figure{padding:0 24px 0 0;margin-right:24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:4px}
+.workspace-shell .figure:last-child{border-right:0;margin-right:0}
+.workspace-shell .figure strong{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1;font-weight:700;letter-spacing:-.04em}
+.workspace-shell .figure strong small{font-size:.45em;font-weight:500;color:var(--ink-mute);letter-spacing:0}
+.workspace-shell .figure span{font-size:13.5px;color:var(--ink-soft)}
+.workspace-shell .figure em{font-size:12.5px;color:var(--ink-mute)}
+
+/* bars and tracks */
+.workspace-shell .rating-track{display:block;height:4px;background:var(--rule);border-radius:0;overflow:hidden;min-width:60px}
+.workspace-shell .rating-track i{display:block;height:100%;background:var(--sage-dark);border-radius:0}
+.workspace-shell .club-mark{display:none}
+
+/* ---------- overview ---------- */
+.workspace-shell .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:64px;align-items:start}
+.workspace-shell .table-search{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:6px 0;margin-bottom:6px;color:var(--ink-mute)}
+.workspace-shell .table-search input{flex:1;border:0;background:none;outline:0;font-size:14px}
+.workspace-shell .rank-row{display:grid;grid-template-columns:28px minmax(120px,1.1fr) 1.4fr 52px;gap:16px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:13px 0;text-align:left;border-radius:0}
+.workspace-shell .rank-row:hover{background:rgba(120,137,109,.08)}
+.workspace-shell .rank-row i{font-style:normal;color:var(--ink-mute);font-size:13.5px}
+.workspace-shell .rank-row b{font-weight:600;font-size:15px}
+.workspace-shell .rank-row strong{text-align:right;font-size:16px;font-weight:700}
+.workspace-shell .dashboard-side{display:flex;flex-direction:column;gap:44px}
+.workspace-shell .plain-table{list-style:none;margin:0;padding:0}
+.workspace-shell .plain-table li{display:grid;grid-template-columns:24px 1fr auto 34px;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+.workspace-shell .plain-table i{font-style:normal;color:var(--ink-mute)}
+.workspace-shell .plain-table b{font-weight:600}
+.workspace-shell .plain-table span{font-size:13px;color:var(--ink-mute)}
+.workspace-shell .plain-table strong{text-align:right;font-size:17px}
+.workspace-shell .evidence-note h2{font-size:30px;letter-spacing:-.035em;line-height:1.05;margin-bottom:10px}
+.workspace-shell .evidence-note p{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px;max-width:44ch}
+
+/* ---------- matchday ---------- */
+.workspace-shell .md-picker{margin-bottom:28px}
+.workspace-shell .md-strip{display:grid;grid-template-columns:repeat(19,1fr);gap:4px}
+.workspace-shell .md-chip{height:38px;border:1px solid var(--rule);background:none;border-radius:2px;font-size:13.5px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums;padding:0}
+.workspace-shell .md-chip.completed{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.workspace-shell .md-chip.partial{background:linear-gradient(135deg,var(--ink) 0 50%,transparent 50%);color:var(--ink);border-color:var(--ink)}
+.workspace-shell .md-chip.partial{background:repeating-linear-gradient(135deg,var(--sage) 0 3px,transparent 3px 7px);color:var(--ink)}
+.workspace-shell .md-chip.upcoming:hover{border-color:var(--ink);color:var(--ink)}
+.workspace-shell .md-chip.on{outline:2px solid var(--sage-dark);outline-offset:2px;color:var(--ink);background:var(--sage-pale)}
+.workspace-shell .md-chip.completed.on{background:var(--ink);color:var(--paper)}
+.workspace-shell .md-legend,.workspace-shell .md-key{display:flex;gap:20px;margin-top:12px;font-size:12.5px;color:var(--ink-mute)}
+.workspace-shell .md-legend span,.workspace-shell .md-key span{display:inline-flex;align-items:center;gap:7px}
+.workspace-shell .md-legend i{width:12px;height:12px;border:1px solid var(--ink);display:inline-block}
+.workspace-shell .md-legend i.completed{background:var(--ink)}
+.workspace-shell .md-legend i.partial{background:repeating-linear-gradient(135deg,var(--sage) 0 2px,transparent 2px 5px)}
+.workspace-shell .md-key i{width:12px;height:12px;display:inline-block}
+.workspace-shell .md-key{margin:6px 0 0}
+.workspace-shell .md-key .home,.workspace-shell .md-bar .home{background:var(--sage-dark)}
+.workspace-shell .md-key .draw,.workspace-shell .md-bar .draw{background:#c9c4b3}
+.workspace-shell .md-key .away,.workspace-shell .md-bar .away{background:var(--terra)}
+.workspace-shell .md-concluded{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:34px 0}
+.workspace-shell .md-concluded p{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:650;letter-spacing:-.025em;line-height:1.25;max-width:34ch}
+.workspace-shell .md-note{display:flex;gap:8px;align-items:center;color:var(--ink-soft);margin:0 0 18px}
+.workspace-shell .md-summary{max-width:72ch;color:var(--ink-soft);font-size:15.5px;margin-bottom:6px}
+.workspace-shell .md-summary b{color:var(--ink)}
+.workspace-shell .md-list{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.workspace-shell .md-fixture{display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(160px,1fr) 150px;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.workspace-shell .md-when{font-size:13px;color:var(--ink-mute)}
+.workspace-shell .md-flag{display:block;color:var(--terra);font-weight:600}
+.workspace-shell .md-teams{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:18px;letter-spacing:-.02em}
+.workspace-shell .md-teams b{font-weight:700}
+.workspace-shell .md-teams span{color:var(--ink-mute);font-size:14px}
+.workspace-shell .md-bar{display:flex;height:8px;gap:2px}
+.workspace-shell .md-bar i{display:block;height:100%}
+.workspace-shell .md-nums{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;grid-column:3;grid-row:2;margin-top:-4px}
+.workspace-shell .md-bar{grid-column:3;grid-row:1}
+.workspace-shell .md-read{grid-column:4;grid-row:1 / span 2;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.workspace-shell .md-read b{color:var(--ink)}
+
+/* ---------- PL stats ---------- */
+.workspace-shell .stat-section{margin-top:50px}
+.workspace-shell .stat-section h2{padding-top:14px;border-top:2px solid var(--ink);margin-bottom:6px}
+.workspace-shell .board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+.workspace-shell .board{padding:22px 0 8px}
+.workspace-shell .board header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.workspace-shell .board h3{font-size:16px;letter-spacing:-.015em}
+.workspace-shell .board header span{font-size:12.5px;color:var(--ink-mute)}
+.workspace-shell .board ol{list-style:none;margin:0;padding:0}
+.workspace-shell .board li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:start}
+.workspace-shell .board li i{font-style:normal;color:var(--ink-mute);font-size:14px;padding-top:2px}
+.workspace-shell .board li div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.workspace-shell .board li b{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workspace-shell .board li small{font-size:12.5px;color:var(--ink-mute);line-height:1.4}
+.workspace-shell .board li strong{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.workspace-shell .board .bar{display:block;height:3px;background:var(--rule);margin-top:7px}
+.workspace-shell .board .bar u{display:block;height:100%;background:var(--sage-dark);text-decoration:none}
+.workspace-shell .board .text-link{margin-top:12px}
+.workspace-shell .method-note{margin-top:56px;border-top:1px solid var(--rule);padding-top:22px;max-width:80ch}
+.workspace-shell .method-note ul{margin:10px 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+.workspace-shell .method-note p{color:var(--ink-mute);font-size:13.5px}
+
+/* ---------- PL facts ---------- */
+.workspace-shell .fact-tabs{display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.workspace-shell .fact-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;font-size:14.5px;color:var(--ink-mute);font-weight:500;border-radius:0}
+.workspace-shell .fact-tabs button:hover{color:var(--ink)}
+.workspace-shell .fact-tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:650}
+.workspace-shell .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.workspace-shell .fact{padding:30px 0 26px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
+.workspace-shell .fact-lead{grid-column:1 / -1;padding:38px 0 34px}
+.workspace-shell .fact-cat{font-size:13px;font-weight:600;color:var(--sage-dark)}
+.workspace-shell .fact h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.15;font-weight:700;letter-spacing:-.03em;max-width:24ch}
+.workspace-shell .fact-lead h3{font-size:clamp(2rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.04em;max-width:20ch}
+.workspace-shell .fact p{font-weight:400;color:var(--ink-soft);font-size:15.5px;line-height:1.6;max-width:62ch}
+.workspace-shell .fact footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px}
+.workspace-shell .fact-cited{font-weight:650;color:var(--ink)}
+.workspace-shell .fact footer a{display:inline-flex;align-items:center;gap:5px;color:var(--sage-dark);border-bottom:1px solid currentColor;line-height:1.3}
+.workspace-shell .fact footer a:hover{color:var(--ink)}
+.workspace-shell .fact footer small{flex-basis:100%;color:var(--ink-mute);font-size:12.5px}
+
+/* ---------- match predictor ---------- */
+.workspace-shell .predictor-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:64px;align-items:start}
+.workspace-shell .fixture-builder,.workspace-shell .prediction-results{padding-top:0;border-top:0}
+.workspace-shell .club-select-grid{display:flex;flex-direction:column;gap:14px;margin:22px 0}
+.workspace-shell .club-select span{display:block;font-size:13px;font-weight:600;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font);margin-bottom:6px}
+.workspace-shell .club-select>div{display:flex;align-items:center;border:0;border-bottom:1px solid var(--ink);padding:4px 0;background:none;position:relative}
+.workspace-shell .club-select select{appearance:none;flex:1;border:0;background:none;font-size:18px;font-weight:600;padding:6px 24px 6px 0;outline:0;letter-spacing:-.015em}
+.workspace-shell .club-select svg{position:absolute;right:0;pointer-events:none;color:var(--ink-mute)}
+.workspace-shell .versus-mark{font-size:13px;color:var(--ink-mute);font-weight:600;text-align:left;margin:-2px 0}
+.workspace-shell .predict-button{width:100%;padding:14px 18px}
+.workspace-shell .builder-disclaimer{display:flex;gap:8px;margin-top:16px;font-size:13px;color:var(--ink-mute)}
+.workspace-shell .form-error{color:var(--terra);margin-top:10px;font-size:14px}
+.workspace-shell .prediction-empty{padding:6px 0;max-width:46ch}
+.workspace-shell .prediction-empty h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.1;margin-bottom:10px}
+.workspace-shell .prediction-empty p{color:var(--ink-soft)}
+.workspace-shell .result-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.workspace-shell .result-header h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1;letter-spacing:-.04em}
+.workspace-shell .result-header p{color:var(--ink-soft);margin-top:8px;font-size:15.5px}
+.workspace-shell .result-status{font-size:13px;font-weight:600;color:var(--sage-dark);text-transform:none;letter-spacing:0}
+.workspace-shell .result-status i{display:none}
+.workspace-shell .probability-total{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--rule);padding:16px 0 4px;margin-top:18px}
+.workspace-shell .probability-primary span{display:block;font-size:13px;color:var(--ink-mute)}
+.workspace-shell .probability-primary strong{font-size:18px}
+.workspace-shell .probability-total-value{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:700;letter-spacing:-.05em;line-height:1}
+.workspace-shell .probability-total-value small{font-size:.4em;color:var(--ink-mute)}
+.workspace-shell .probability-list{margin:10px 0 18px;display:flex;flex-direction:column;gap:12px}
+.workspace-shell .probability-row{display:grid;grid-template-columns:84px 1fr 56px;gap:14px;align-items:center;font-size:14.5px}
+.workspace-shell .probability-row b,.workspace-shell .probability-row strong{font-weight:700;text-align:right}
+.workspace-shell .probability-track{height:8px;background:var(--rule);border-radius:0;overflow:hidden;display:block}
+.workspace-shell .probability-track i{display:block;height:100%;border-radius:0;background:var(--sage-dark)}
+.workspace-shell .probability-track.tone-draw i,.workspace-shell .tone-draw .probability-track i{background:#aaa597}
+.workspace-shell .tone-away i{background:var(--terra)}
+.workspace-shell .expected-goals{display:flex;gap:28px;align-items:flex-end;border-top:1px solid var(--rule);padding:16px 0}
+.workspace-shell .expected-goals span{display:block;font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .expected-goals strong{font-size:30px;letter-spacing:-.04em;line-height:1.1}
+.workspace-shell .expected-goals small{display:block;color:var(--ink-soft)}
+.workspace-shell .xg-divider{display:none}
+.workspace-shell .comparison-head{display:grid;grid-template-columns:1fr 150px 1fr;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:8px;font-size:15px}
+.workspace-shell .comparison-head span{font-size:12.5px;color:var(--ink-mute);text-align:center;text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .comparison-head>div:last-child{text-align:right}
+.workspace-shell .comparison-row{display:grid;grid-template-columns:48px 1fr 48px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.workspace-shell .comparison-value{font-weight:700;font-size:17px}
+.workspace-shell .comparison-row>div:last-child{text-align:right}
+.workspace-shell .comparison-center{text-align:center;font-size:13.5px;color:var(--ink-soft)}
+.workspace-shell .comparison-tracks{display:grid;gap:4px;margin-top:6px}
+.workspace-shell .blend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.workspace-shell .blend-grid span{display:block;font-size:13px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .blend-grid strong{font-size:26px;letter-spacing:-.03em}
+
+/* ---------- table predictor ---------- */
+.workspace-shell .table-sim-controls{display:flex;gap:16px;align-items:flex-end}
+.workspace-shell .table-sim-controls label span{display:block;font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font);margin-bottom:4px}
+.workspace-shell .table-sim-controls select{border:0;border-bottom:1px solid var(--ink);background:none;padding:8px 20px 8px 0;font-size:15px;font-weight:600;border-radius:0}
+.workspace-shell .table-method-banner{display:block;padding:22px 0 10px}
+.workspace-shell .table-method-icon,.workspace-shell .empty-orbit{display:none}
+.workspace-shell .table-method-banner b{font-size:17px}
+.workspace-shell .table-method-banner p{color:var(--ink-soft);max-width:70ch;margin-top:4px}
+.workspace-shell .table-empty-state{text-align:left;padding:34px 0}
+.workspace-shell .table-empty-state h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:10px}
+.workspace-shell .table-empty-state p{color:var(--ink-soft);max-width:56ch;margin-bottom:18px}
+.workspace-shell .table-sim-summary{display:flex;justify-content:space-between;gap:24px;border-top:2px solid var(--ink);padding:18px 0;margin-bottom:8px}
+.workspace-shell .table-sim-summary-main strong{display:block;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.workspace-shell .table-sim-summary span,.workspace-shell .table-sim-summary-side span{font-size:13px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .table-sim-summary-side{text-align:right}
+.workspace-shell .table-outcome-cards{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 36px}
+.workspace-shell .projected-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.workspace-shell .projected-table th{font-size:12px;font-weight:600;color:var(--ink-mute);text-align:right;padding:8px 8px;border-bottom:1px solid var(--ink);letter-spacing:0;text-transform:none;font-family:var(--font)}
+.workspace-shell .projected-table th:nth-child(2){text-align:left}
+.workspace-shell .projected-table td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right;font-size:14px}
+.workspace-shell .projected-table td:nth-child(2){text-align:left}
+.workspace-shell .projected-table .position-cell{font-weight:700;text-align:left;width:34px}
+.workspace-shell .projected-table .expected-points{font-weight:700}
+.workspace-shell .projected-table tr.projected-top-four td:first-child{box-shadow:inset 3px 0 0 var(--sage-dark)}
+.workspace-shell .projected-table tr.projected-relegation td:first-child{box-shadow:inset 3px 0 0 var(--terra)}
+.workspace-shell .projected-club{display:inline-flex}
+.workspace-shell .projected-club b{font-size:14.5px}
+.workspace-shell .position-range{display:block;font-size:12px;color:var(--ink-mute)}
+.workspace-shell .projected-table-legend{display:flex;gap:20px;font-size:12.5px;color:var(--ink-mute);margin-top:12px}
+.workspace-shell .projected-table-legend i{display:inline-block;width:3px;height:12px;margin-right:6px;vertical-align:-2px}
+.workspace-shell .legend-top-four{background:var(--sage-dark)}
+.workspace-shell .legend-relegation{background:var(--terra)}
+.workspace-shell .position-probability-row{display:grid;grid-template-columns:200px 1fr 60px;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.workspace-shell .position-probability-row span{color:var(--ink-mute);margin-left:8px;font-size:12.5px}
+.workspace-shell .position-range-track{position:relative;height:4px;background:var(--rule)}
+.workspace-shell .position-range-track i{position:absolute;top:-2px;height:8px;background:var(--sage-dark)}
+.workspace-shell .table-limitations ul{color:var(--ink-soft);font-size:14px;padding-left:18px}
+
+/* ---------- team / player ---------- */
+.workspace-shell .team-intel-layout{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:64px;align-items:start}
+.workspace-shell .wide-search{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:6px 0;margin-bottom:6px;color:var(--ink-mute)}
+.workspace-shell .wide-search input{flex:1;border:0;background:none;outline:0;font-size:14.5px}
+.workspace-shell .wide-search span{font-size:12.5px;white-space:nowrap}
+.workspace-shell .club-list-row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:11px 0;text-align:left;border-radius:0}
+.workspace-shell .club-list-row .club-list-chevron,.workspace-shell .club-list-row>svg{display:none}
+.workspace-shell .club-list-row:hover{background:rgba(120,137,109,.08)}
+.workspace-shell .club-list-row.selected{box-shadow:inset 3px 0 0 var(--sage-dark);padding-left:10px;background:rgba(120,137,109,.1)}
+.workspace-shell .club-list-rank{color:var(--ink-mute);font-size:13.5px}
+.workspace-shell .club-list-info b{display:block;font-size:15px;font-weight:650}
+.workspace-shell .club-list-info small{color:var(--ink-mute);font-size:12.5px}
+.workspace-shell .club-list-rating{font-weight:700;font-size:16px}
+.workspace-shell .team-detail-panel{padding-top:0;border-top:0}
+.workspace-shell .team-detail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.workspace-shell .team-detail-name{display:block}
+.workspace-shell .team-detail-name h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1;letter-spacing:-.04em}
+.workspace-shell .team-detail-head p{color:var(--ink-mute);margin-top:6px}
+.workspace-shell .overall-score{text-align:right}
+.workspace-shell .overall-score strong{display:block;font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:-.05em}
+.workspace-shell .overall-score span{font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .team-component{display:grid;grid-template-columns:110px 1fr 44px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.workspace-shell .team-component b{text-align:right}
+.workspace-shell .component-split,.workspace-shell .squad-overview,.workspace-shell .club-players{margin-top:34px}
+.workspace-shell .component-split>div,.workspace-shell .squad-overview>div,.workspace-shell .club-players>div:not(.panel-kicker){display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.workspace-shell .component-split small,.workspace-shell .club-players small{color:var(--ink-mute);font-size:12.5px;margin-left:8px}
+.workspace-shell .club-players>div>span{display:flex;flex-direction:column}
+.workspace-shell .conf-chip{font-style:normal;font-size:12.5px;color:var(--ink-mute);border:0;background:none;padding:0}
+.workspace-shell .team-detail-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid var(--rule);padding-top:16px;gap:16px}
+.workspace-shell .team-detail-stats span{display:block;font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .team-detail-stats strong{font-size:26px;letter-spacing:-.03em}
+.workspace-shell .player-feature{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding:20px 0;margin-bottom:6px}
+.workspace-shell .player-feature-symbol{display:none}
+.workspace-shell .player-feature h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.04em;line-height:1.05}
+.workspace-shell .player-feature p{color:var(--ink-soft)}
+.workspace-shell .player-feature-score strong{font-size:3rem;letter-spacing:-.05em;line-height:1}
+.workspace-shell .player-toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;border-top:1px solid var(--rule);padding:18px 0}
+.workspace-shell .player-toolbar select{border:0;border-bottom:1px solid var(--ink);background:none;padding:7px 18px 7px 0;font-size:14.5px;border-radius:0}
+.workspace-shell .player-toolbar .wide-search{flex:1;min-width:240px;margin:0}
+.workspace-shell .player-table-head,.workspace-shell .player-table-row{border-radius:0}
+.workspace-shell .player-table-head{font-size:12px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font);border-bottom:1px solid var(--ink);background:none}
+.workspace-shell .player-table-head span{font-family:var(--font);text-transform:none;letter-spacing:0}
+.workspace-shell .player-table-row{background:none;border:0;border-bottom:1px solid var(--rule)}
+.workspace-shell .player-initials{display:none}
+.workspace-shell .h2h-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 34px}
+.workspace-shell .h2h-controls,.workspace-shell .h2h-selects{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.workspace-shell .h2h-selects select,.workspace-shell .limit-select{border:0;border-bottom:1px solid var(--ink);background:none;padding:7px 18px 7px 0;font-size:15px;font-weight:600;border-radius:0}
+.workspace-shell .h2h-row{border-bottom:1px solid var(--rule);background:none}
+.workspace-shell .h2h-empty{padding:30px 0}
+.workspace-shell .h2h-empty h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+
+/* ---------- model performance ---------- */
+.workspace-shell .performance-callout{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;border:0;background:none;padding:6px 0 22px}
+.workspace-shell .performance-callout h2{font-size:26px}
+.workspace-shell .performance-callout p{color:var(--ink-soft);max-width:60ch;margin-top:6px}
+.workspace-shell .performance-callout-meta{text-align:right}
+.workspace-shell .performance-callout-meta strong{display:block;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.workspace-shell .performance-callout-meta span{font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .class-recall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.workspace-shell .class-recall-grid span{display:block;font-size:13px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .class-recall-grid b{font-size:30px;letter-spacing:-.04em}
+.workspace-shell .class-recall-grid small{display:block;color:var(--ink-mute);font-size:12.5px}
+.workspace-shell .model-result-head,.workspace-shell .model-result-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,1fr);gap:16px;padding:11px 0;align-items:baseline;border-radius:0;background:none}
+.workspace-shell .model-result-head{border-bottom:1px solid var(--ink);font-size:12px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .model-result-head span{font-family:var(--font);text-transform:none;letter-spacing:0}
+.workspace-shell .model-result-row{border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.workspace-shell .model-result-row small{display:block;color:var(--sage-dark);font-weight:600}
+.workspace-shell .model-result-highlight{box-shadow:inset 3px 0 0 var(--sage-dark);padding-left:12px;background:rgba(120,137,109,.08)}
+.workspace-shell .pipeline-steps{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:12px;align-items:start}
+.workspace-shell .pipeline-steps span{font-size:13px;color:var(--sage-dark);font-weight:700;display:block;font-family:var(--font)}
+.workspace-shell .pipeline-steps p{color:var(--ink-soft);font-size:14px}
+.workspace-shell .data-quality-grid,.workspace-shell .connection-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:10px 0 18px}
+.workspace-shell .data-quality-grid span,.workspace-shell .connection-summary-grid span{display:block;font-size:12.5px;color:var(--ink-mute);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .data-quality-grid b,.workspace-shell .connection-summary-grid b{font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.workspace-shell .data-quality-grid small,.workspace-shell .connection-summary-grid small{color:var(--ink-mute);font-size:12.5px}
+.workspace-shell .data-connection-panel{border-top:0;padding-top:0;margin-bottom:34px}
+.workspace-shell .data-connection-footer{display:flex;justify-content:space-between;color:var(--ink-mute);font-size:13px}
+.workspace-shell .connection-message{border-left:3px solid var(--gold);padding:8px 14px;background:rgba(176,141,62,.08);margin-bottom:12px;font-size:14px}
+.workspace-shell .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sage-dark)}
+.workspace-shell .pulse-dot.warn{background:var(--gold)}.workspace-shell .pulse-dot.bad{background:var(--terra)}.workspace-shell .pulse-dot.idle{background:var(--ink-mute)}
+.workspace-shell .source-provenance-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.workspace-shell .source-provenance-table th{font-size:12px;font-weight:600;color:var(--ink-mute);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);text-transform:none;letter-spacing:0;font-family:var(--font)}
+.workspace-shell .source-provenance-table td{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.workspace-shell .source-provenance-table small{display:block;color:var(--ink-mute);font-size:12px}
+.workspace-shell .source-type-chip,.workspace-shell .status-badge{border:0;background:none;padding:0;font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink-soft);text-transform:capitalize;font-family:var(--font);letter-spacing:0}
+.workspace-shell .status-badge.ok,.workspace-shell .status-badge.available{color:var(--sage-dark)}
+.workspace-shell .status-badge.failed,.workspace-shell .status-badge.missing{color:var(--terra)}
+.workspace-shell .status-badge.stale,.workspace-shell .status-badge.retained{color:var(--gold)}
+.workspace-shell .source-table-scroll,.workspace-shell .projected-table-scroll{overflow-x:auto}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  .workspace-shell .dashboard-grid,.workspace-shell .predictor-layout,.workspace-shell .team-intel-layout{grid-template-columns:1fr;gap:44px}
+  .workspace-shell .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace-shell .md-strip{grid-template-columns:repeat(13,1fr)}
+  .workspace-shell .md-fixture{grid-template-columns:130px minmax(0,1fr) minmax(140px,1fr)}
+  .workspace-shell .md-read{grid-column:2 / -1;grid-row:3}
+  .workspace-shell .md-nums,.workspace-shell .md-bar{grid-column:3}
+}
+@media(max-width:760px){
+  .workspace-shell .workspace-main{margin-left:0}
+  .workspace-shell .workspace-page{padding:30px 18px 20px}
+  .workspace-shell .app-topbar{padding:0 14px}
+  .workspace-shell .sidebar{box-shadow:12px 0 40px rgba(36,41,34,.18);background:var(--paper)}
+  .workspace-shell .page-head{flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:20px;margin-bottom:24px}
+  .workspace-shell .figures,.workspace-shell .performance-stat-grid,.workspace-shell .stat-grid,.workspace-shell .h2h-stat-grid,.workspace-shell .table-outcome-cards,.workspace-shell .team-detail-stats,.workspace-shell .data-quality-grid,.workspace-shell .connection-summary-grid{grid-template-columns:repeat(2,1fr);gap:22px 16px}
+  .workspace-shell .figure{border-right:0;margin:0;padding:0}
+  .workspace-shell .board-grid,.workspace-shell .fact-grid,.workspace-shell .blend-grid,.workspace-shell .class-recall-grid,.workspace-shell .pipeline-steps{grid-template-columns:1fr}
+  .workspace-shell .pipeline-steps i{display:none}
+  .workspace-shell .md-strip{grid-template-columns:repeat(8,1fr)}
+  .workspace-shell .md-fixture{grid-template-columns:1fr;gap:8px}
+  .workspace-shell .md-when,.workspace-shell .md-teams,.workspace-shell .md-bar,.workspace-shell .md-nums,.workspace-shell .md-read{grid-column:1;grid-row:auto}
+  .workspace-shell .rank-row{grid-template-columns:24px 1fr 52px;}
+  .workspace-shell .rank-row .rating-track{display:none}
+  .workspace-shell .position-probability-row{grid-template-columns:1fr 1fr 50px}
+  .workspace-shell .team-component{grid-template-columns:90px 1fr 38px}
+  .workspace-shell .model-result-head,.workspace-shell .model-result-row{grid-template-columns:1.6fr repeat(3,1fr);gap:8px;font-size:13px}
+  .workspace-shell .performance-callout,.workspace-shell .table-sim-summary,.workspace-shell .player-feature{flex-direction:column;align-items:flex-start}
+  .workspace-shell .performance-callout-meta,.workspace-shell .table-sim-summary-side{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.workspace-shell *{transition:none!important;animation:none!important}}
+
+/* ---- Legacy-rule overrides: readable floor, no mono/uppercase/serif italics ---- */
+.workspace-shell .workspace-page,
+.workspace-shell .workspace-page *{font-family:var(--font)!important;text-transform:none!important;letter-spacing:normal}
+.workspace-shell .workspace-page em{font-style:normal!important}
+.workspace-shell .basis-note,.workspace-shell .transfer-note,.workspace-shell .sub-ratings,
+.workspace-shell .piq-kicker,.workspace-shell .piq-chip,.workspace-shell .piq-badge,
+.workspace-shell .piq-purpose,.workspace-shell .piq-alert,.workspace-shell .data-quality-warning,
+.workspace-shell .source-purpose,.workspace-shell .bad,.workspace-shell .warn,
+.workspace-shell .team-component span,.workspace-shell .component-split small,
+.workspace-shell .squad-overview,.workspace-shell .club-players b,
+.workspace-shell .club-select>span,.workspace-shell .versus-mark,.workspace-shell .prediction-empty p{font-size:13px!important;line-height:1.5}
+.workspace-shell .club-mark,.workspace-shell .club-mark-small,.workspace-shell .player-initials{font-size:11px!important}
+.workspace-shell .club-select-grid{grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.workspace-shell .club-select>div{height:auto;border:0;border-bottom:1px solid var(--rule);background:transparent}
+.workspace-shell .club-select select{font-size:16px!important;padding:8px 0;width:100%}
+.workspace-shell .prediction-empty{min-height:220px;padding:0}
+.workspace-shell .prediction-empty h2{font-size:28px;font-weight:700}
+.workspace-shell .team-detail-stats{border:0;background:transparent;padding:0}
+.workspace-shell .sidebar-foot{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.workspace-shell .club-select-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:20px 28px}
+.workspace-shell .club-select-grid .versus-mark{display:none}
+.workspace-shell .club-select{display:block;min-width:0}
+.workspace-shell .club-select>div{display:flex;align-items:center;gap:10px}
+.workspace-shell .empty-result-note{font-size:13px!important;color:var(--muted)}
+.workspace-shell .empty-result-note *{font-size:13px!important}
+.workspace-shell .panel-heading p,.workspace-shell .surface-panel p{font-size:14px}
+.workspace-shell .panel-kicker{font-size:13px!important;font-weight:600;color:var(--sage-dark)}
+/* readable floor for data cells */
+.workspace-shell .team-component b,.workspace-shell .team-component strong,
+.workspace-shell .player-table-row>*,.workspace-shell .player-table-row strong,.workspace-shell .player-table-row span,
+.workspace-shell .player-table-head span,.workspace-shell .player-club-cell b,.workspace-shell .player-club-cell small,
+.workspace-shell .player-feature-score span,.workspace-shell .limit-select span,
+.workspace-shell .model-result-row strong,.workspace-shell .model-result-row b,.workspace-shell .model-result-head span,
+.workspace-shell .piq-source-panel p,.workspace-shell .piq-quality-panel p,.workspace-shell .piq-source-panel th,
+.workspace-shell .piq-source-panel td,.workspace-shell .piq-source-panel small,.workspace-shell .piq-quality-panel small,
+.workspace-shell .status-error,.workspace-shell .h2h-selects span,.workspace-shell .head-to-head span{font-size:13px!important}
+.workspace-shell .player-table-row strong{font-weight:700}
+.workspace-shell .performance-callout p,.workspace-shell .model-result-row small,
+.workspace-shell .pipeline-steps b,.workspace-shell .pipeline-steps small,.workspace-shell .pipeline-steps span,
+.workspace-shell .source-provenance-table th,.workspace-shell .source-provenance-table td,
+.workspace-shell .source-provenance-table b,.workspace-shell .source-provenance-table small,
+.workspace-shell .model-performance-page td,.workspace-shell .model-performance-page th{font-size:13px!important}
+.workspace-shell .source-provenance-table th{font-weight:600;color:var(--muted)}
+/* legacy injected panels duplicate the React "Data sources and provenance" section */
+.workspace-shell .piq-quality-panel,.workspace-shell #piq-data-sources{display:none!important}

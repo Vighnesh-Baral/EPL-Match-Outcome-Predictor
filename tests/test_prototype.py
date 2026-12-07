@@ -16,16 +16,36 @@ from src.predict import predict_match
 from src.team_strength import compute_team_strength
 
 
+def _completed_results():
+    from src.config import RAW_CURRENT_DIR, standardize_team_name
+    res = pd.read_csv(RAW_CURRENT_DIR / "match_results_2026_27.csv")
+    for c in ("HomeTeam", "AwayTeam"):
+        res[c] = res[c].map(standardize_team_name)
+    return res
+
+
 def test_current_data_integrity():
+    """Expectations come from the refreshed data itself, never from a hard-coded matchday."""
+    from src.config import RAW_CURRENT_DIR
     strength, form, players = compute_team_strength()
     assert len(strength) == 20
-    assert (strength["MP"] == 10).all()  # refreshed Matchday 10 standings, not the stale 9-MP extract
+    res = _completed_results()
+    played = res["HomeTeam"].value_counts().add(res["AwayTeam"].value_counts(), fill_value=0)
+    assert (strength.set_index("Squad")["MP"] == played.reindex(strength["Squad"]).to_numpy()).all()  # standings == completed results
     assert set(strength["Squad"]) == set(TEAMS_2026_27)
-    assert len(players) == 670
+    raw = pd.read_csv(RAW_CURRENT_DIR / "fpl_players_full_2026_27.csv")
+    assert len(players) == raw["player_id"].nunique()          # every fetched player, none invented or dropped
     assert players["Player_ID"].is_unique
     assert set(players["Club"]) == set(TEAMS_2026_27)
     assert strength["Overall_Team_Strength"].between(0, 100).all()
-    assert strength["Squad_Selection_Complete"].all()
+    # Unrated players never fill XI/bench slots, so a club can legitimately lack a complete rated squad.
+    # The flag must be exactly "enough minutes-backed players in each role" -- reported, never papered over.
+    rated = players[players["Rating_Basis"] != "Unrated"]
+    for club, row in strength.set_index("Squad").iterrows():
+        c = rated[rated["Club"] == club]["Position"].value_counts()
+        gk, d, m, fw = (int(c.get(k, 0)) for k in ("GK", "DEF", "MID", "FWD"))
+        expected = gk >= 2 and d >= 4 and m >= 3 and (fw + m - 3) >= 3 and (d + m + fw) >= 16
+        assert bool(row["Squad_Selection_Complete"]) == expected, club
     assert len(form) == 20
     assert {"W", "D", "L"}.issubset(strength.columns)
 
@@ -56,7 +76,9 @@ def test_historical_feature_set_is_complete_and_finite():
     from src.historical_model import load_training_matches
     features = build_historical_features(load_training_matches())
     assert len(features) == len(load_training_matches())
-    assert len(features) == 4191  # 4,180 historical fixtures + 11 current-season H2H rows
+    hist = load_historical_matches()
+    assert len(hist) == 4180                                                # 11 complete seasons 2015/16-2025/26
+    assert len(features) == len(hist) + len(_completed_results())           # + every completed 2026/27 result
     assert np.isfinite(features[FEATURE_COLUMNS].to_numpy()).all()
     assert len(load_historical_matches()) == 4180
     assert data["model_bundle"]["metadata"]["training_matches"] == 4180
@@ -122,16 +144,19 @@ def test_previous_season_prior_is_visible_and_bounded():
     from src.ratings.reference import team_reference
     assert strength["Prior_Season_Weight"].between(0, 1).all()
     assert strength["Prior_Season_Strength"].between(0, 100).all()
-    expected = np.mean([k / (10 + k) for k in (team_reference()["metrics"][m]["k_matches"] for m in ("gf", "ga", "gd"))])
+    ks = [team_reference()["metrics"][m]["k_matches"] for m in ("gf", "ga", "gd")]
+    expected = strength["MP"].map(lambda n: np.mean([k / (n + k) for k in ks]))
     assert np.allclose(strength["Prior_Season_Weight"], expected, atol=0.01)
 
 
 def test_matchday_predictor_returns_all_ten_fixtures():
     client = TestClient(app)
-    response = client.get("/api/matchday/11")
+    states = client.get("/api/matchday-status").json()["matchdays"]
+    md = next(m["matchday"] for m in states if m["state"] == "upcoming" and m["fixtures"] == 10)   # first fully upcoming round
+    response = client.get(f"/api/matchday/{md}")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["matchday"] == 11
+    assert payload["matchday"] == md
     assert payload["fixtures_count"] == 10
     assert sum(payload["summary"].values()) == 10
     for item in payload["fixtures"]:
@@ -144,7 +169,7 @@ def test_table_predictor_simulates_a_complete_38_match_season():
     response = client.get("/api/table-prediction?simulations=1000")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["fixtures_simulated"] == 280
+    assert payload["fixtures_simulated"] == 380 - len(_completed_results())   # every fixture without a final result
     assert payload["simulations"] == 1000
     assert len(payload["table"]) == 20
     assert [row["projected_position"] for row in payload["table"]] == list(range(1, 21))
@@ -166,10 +191,14 @@ def test_matchday_and_table_pages_are_served():
     assert dock_styles.status_code == 200 and "v24-dock" not in dock_styles.text
 
 
-def test_matchday_list_contains_every_round_11_to_38():
+def test_matchday_list_contains_every_round_with_unfinished_fixtures():
+    from src.season_simulator import load_schedule
     client = TestClient(app)
     response = client.get("/api/matchdays")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["matchdays"] == list(range(11, 39))
-    assert payload["fixture_count"] == 280
+    s = load_schedule()
+    open_ = s[s["Status"] != "Completed"]
+    assert payload["matchdays"] == sorted(int(m) for m in open_["Matchday"].unique() if int(m) > 0)
+    assert payload["matchdays"][-1] == 38
+    assert payload["fixture_count"] == 380 - len(_completed_results())

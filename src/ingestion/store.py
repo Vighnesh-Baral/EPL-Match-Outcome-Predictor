@@ -12,6 +12,8 @@ import json
 import os
 import shutil
 import threading
+import time
+from contextlib import contextmanager
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -23,7 +25,63 @@ from src.config import DATA_DIR, RAW_CURRENT_DIR
 
 STATUS_FILE = "refresh_status.json"
 SOURCES = ("fpl_fixtures", "fpl_players", "openfootball", "standings")
-LOCK = threading.Lock()
+LOCK = threading.Lock()  # Retained for compatibility with older callers.
+
+
+class RefreshInProgress(RuntimeError):
+    """Raised when another process already owns the refresh lock."""
+
+
+@contextmanager
+def refresh_lock(paths: "StorePaths | None" = None, *, blocking: bool = False, timeout: float = 0.0):
+    """Cross-process refresh mutex, implemented with OS file locking.
+
+    The lock lives beside the last-known-good backup, so independently launched Uvicorn
+    workers and local CLI processes coordinate through the same filesystem.
+    """
+    paths = paths or StorePaths()
+    paths.backup_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = paths.backup_dir / ".refresh.lock"
+    handle = lock_path.open("a+b")
+    handle.seek(0, os.SEEK_END)
+    if handle.tell() == 0:
+        handle.write(b"0")
+        handle.flush()
+    deadline = time.monotonic() + max(0.0, timeout)
+    acquired = False
+    try:
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    handle.seek(0)
+                    mode = msvcrt.LK_LOCK if blocking and timeout <= 0 else msvcrt.LK_NBLCK
+                    msvcrt.locking(handle.fileno(), mode, 1)
+                else:
+                    import fcntl
+                    flags = fcntl.LOCK_EX | (0 if blocking and timeout <= 0 else fcntl.LOCK_NB)
+                    fcntl.flock(handle.fileno(), flags)
+                acquired = True
+                break
+            except (BlockingIOError, OSError):
+                if not blocking or time.monotonic() >= deadline:
+                    raise RefreshInProgress("A data refresh is already running in another worker or process.")
+                time.sleep(0.1)
+        yield
+    finally:
+        if acquired:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            finally:
+                handle.close()
+        else:
+            handle.close()
 
 
 @dataclass
@@ -83,6 +141,7 @@ def write_transaction(files: dict[str, pd.DataFrame | str], paths: StorePaths | 
     stage = live / f".stage_{uuid.uuid4().hex[:8]}"
     stage.mkdir()
     replaced: list[str] = []
+    original_files = {name for name in files if (live / name).exists()}
     try:
         for name, content in files.items():
             target = stage / name
@@ -100,9 +159,16 @@ def write_transaction(files: dict[str, pd.DataFrame | str], paths: StorePaths | 
         if verify is not None:
             verify()
     except Exception:
-        for name in replaced:                       # roll back to the previous valid files
-            if (backup / name).exists():
-                shutil.copy2(backup / name, live / name)
+        for name in reversed(replaced):
+            target = live / name
+            if name in original_files:
+                previous = backup / name
+                if previous.exists():
+                    shutil.copy2(previous, target)
+            else:
+                # A file first introduced by this transaction has no valid predecessor.
+                # Remove it rather than leaving an unverified artifact in the live snapshot.
+                target.unlink(missing_ok=True)
         raise
     finally:
         shutil.rmtree(stage, ignore_errors=True)

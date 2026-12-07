@@ -1,17 +1,19 @@
-"""Position-specific player ratings with explicit sample-size handling.
+"""Position-specific player ratings with explicit sample-size handling (V2.7: no price-based estimates).
 
 Evidence per player
-  current : 2026/27 FPL season totals -> per-90 rates (needs minutes; only present in the live bootstrap feed)
+  current : 2026/27 FPL season totals -> per-90 rates (needs minutes)
   prior   : 2025/26 detailed per-90 stats (GW35), matched to FPL ids through the transfer-aware mapping
-  price   : FPL cost -> a position-specific, regression-estimated expectation used as the shrinkage target
 
 For each skill group g (attack, creativity, defending / goalkeeping) the metric z-scores are first
-averaged within source, then combined with empirical-Bayes shrinkage:
+averaged within source, then combined with shrinkage toward the position average (z = 0):
 
-    z_g = (n_cur*cur_g + lam*n_prior*prior_g + k_g*beta_g*z_cost) / (n_cur + lam*n_prior + k_g)
+    z_g = (n_cur*cur_g + lam*n_prior*prior_g) / (n_cur + lam*n_prior + k_g)
 
-where n are 90-minute units and k_g is a pseudo-sample (noise level of the skill).  A player with no
-minutes anywhere is therefore rated by price alone and labelled so; nothing is a silent default.
+where n are 90-minute units and k_g is a pseudo-sample (noise level of the skill).  Thin evidence is
+therefore pulled toward the average *and* reported as low confidence.  A player with no minutes in
+either source is NOT given a rating: Rating and sub-ratings are null and the basis is "Unrated".
+Price is never used as evidence of performance (V2.5.1 shrank thin samples toward a price-implied
+expectation; that was removed in V2.7).
 Role weights follow the documented methodology: forward 55/35/10, midfielder 25/50/25,
 defender 10/20/70 (attack/creativity/defending); goalkeepers are rated on goalkeeping only.
 """
@@ -168,27 +170,11 @@ def build_player_ratings(players: pd.DataFrame, club_matches_played: dict[str, i
         n_pr = aligned["n90"]
         pr_z = _group_z(aligned, pos, PRIOR_METRICS, MIN_N90_REF["prior"])
 
-    # price-implied expectation per position/group: beta from players that have prior-season evidence
-    z_cost = pd.Series(0.0, index=p.index)
-    betas: dict[str, float] = {}
-    for position in ("GK", "DEF", "MID", "FWD"):
-        idx = pos.index[pos == position]
-        c = cost.loc[idx]
-        z_cost.loc[idx] = ((c - c.mean()) / (c.std(ddof=0) or 1.0)).fillna(0.0).clip(-2.5, 2.5)   # limit extrapolation
-        for g in ("G",) if position == "GK" else ("A", "C", "D"):
-            both = pr_z[g].loc[idx].notna() & (n_pr.loc[idx] >= MIN_N90_REF["prior"])
-            if both.sum() >= 15 and z_cost.loc[idx][both].std() > 0:
-                x, y = z_cost.loc[idx][both], pr_z[g].loc[idx][both]
-                betas[f"{position}_{g}"] = float(np.cov(x, y, ddof=0)[0, 1] / np.var(x))
-            else:
-                betas[f"{position}_{g}"] = 0.0
-
     z = {}
     for g in "ACDG":
-        beta = pd.Series([betas.get(f"{pp}_{g}", 0.0) for pp in pos], index=p.index)
         weight_c = n_cur.where(cur_z[g].notna(), 0.0)
         weight_p = (n_pr * LAMBDA_PRIOR).where(pr_z[g].notna(), 0.0)
-        num = cur_z[g].fillna(0.0) * weight_c + pr_z[g].fillna(0.0) * weight_p + K_PSEUDO[g] * beta * z_cost
+        num = cur_z[g].fillna(0.0) * weight_c + pr_z[g].fillna(0.0) * weight_p
         z[g] = num / (weight_c + weight_p + K_PSEUDO[g])
         z[f"n_{g}"] = weight_c + weight_p
 
@@ -200,11 +186,18 @@ def build_player_ratings(players: pd.DataFrame, club_matches_played: dict[str, i
     n_eff = pd.Series(np.where(is_gk, z["n_G"], (z["n_A"] + z["n_C"] + z["n_D"]) / 3.0), index=p.index)
     k_pos = pd.Series(np.where(is_gk, K_PSEUDO["G"], np.mean([K_PSEUDO["A"], K_PSEUDO["C"], K_PSEUDO["D"]])), index=p.index)
     confidence = (n_eff / (n_eff + k_pos)).clip(0, 1)
+    rated = (n_eff > 0) & ((n_cur + n_pr) > 0.5)         # >45 evidenced minutes; otherwise no rating is invented
+    role = role.where(rated)
+    for g in "ACDG":
+        z[g] = z[g].where(rated)
+    confidence = confidence.where(rated, 0.0)
     basis = np.select(
         [(n_cur >= 3) & (n_pr >= 5), n_cur >= 3, n_pr >= 5, (n_cur + n_pr) > 0.5],
         ["Current season + 2025/26", "Current season", "2025/26 season", "Limited evidence"],
-        default="Price-implied")
+        default="Unrated")
+    basis = np.where(rated, basis, "Unrated")
     label = pd.cut(confidence, [-0.01, 0.30, 0.55, 0.75, 1.01], labels=["Very low", "Low", "Medium", "High"]).astype(str)
+    label = np.where(rated, label, "Unrated")
 
     mp = p["team_name"].map(club_matches_played or {}).astype(float)
     avail = np.where(n_cur > 0, (n_cur / mp.replace(0, np.nan)).clip(0, 1), (n_pr * 90.0 / (35 * 90.0)).clip(0, 1))
@@ -216,7 +209,7 @@ def build_player_ratings(players: pd.DataFrame, club_matches_played: dict[str, i
         "Attack_Rating": np.where(is_gk, np.nan, (100 * norm.cdf(z["A"])).round(1)),
         "Creativity_Rating": np.where(is_gk, np.nan, (100 * norm.cdf(z["C"])).round(1)),
         "Defending_Rating": np.where(is_gk, (100 * norm.cdf(z["G"])).round(1), (100 * norm.cdf(z["D"])).round(1)),
-        "Rating_Confidence": confidence.round(3), "Confidence_Label": label, "Rating_Basis": basis,
+        "Rating_Confidence": confidence.round(3), "Confidence_Label": label, "Rated": rated.values, "Rating_Basis": basis,
         "Sample_90s": n_eff.round(1), "Minutes_Current": (n_cur * 90).round(0), "Minutes_2025_26": (n_pr * 90).round(0),
         "Availability_Share": np.round(avail, 3),
         "Role_Z": role.round(4), "Z_Attack": z["A"].round(4), "Z_Creativity": z["C"].round(4),
@@ -226,5 +219,4 @@ def build_player_ratings(players: pd.DataFrame, club_matches_played: dict[str, i
     if MAPPING.exists():
         tr = pd.read_csv(MAPPING).set_index("fpl_id")["transfer_status"]
         out["Transfer_Status"] = out["Player_ID"].map(tr).fillna("New to dataset")
-    out.attrs["price_betas"] = betas
     return out.sort_values(["Club", "Position", "Rating"], ascending=[True, True, False]).reset_index(drop=True)

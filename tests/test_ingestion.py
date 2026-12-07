@@ -174,3 +174,19 @@ def test_readable_error_messages():
     from src.ingestion.http_client import describe_error
     msg = describe_error("https://fantasy.premierleague.com/api/x", RuntimeError("HTTPSConnectionPool Max retries exceeded NameResolutionError"))
     assert "unreachable" in msg and "Max retries" not in msg
+
+
+def test_rollback_removes_files_created_by_a_failed_transaction(paths):
+    from src.ingestion.store import write_transaction
+    existing = paths.live_dir / "existing.csv"
+    paths.live_dir.mkdir(parents=True, exist_ok=True)
+    existing.write_text("value\nold\n", encoding="utf-8")
+
+    def boom():
+        raise ValueError("verification failed")
+
+    with pytest.raises(ValueError, match="verification failed"):
+        write_transaction({"existing.csv": pd.DataFrame({"value": ["new"]}),
+                           "new_first_time_file.csv": pd.DataFrame({"value": [1]})}, paths, boom)
+    assert existing.read_text(encoding="utf-8") == "value\nold\n"
+    assert not (paths.live_dir / "new_first_time_file.csv").exists()

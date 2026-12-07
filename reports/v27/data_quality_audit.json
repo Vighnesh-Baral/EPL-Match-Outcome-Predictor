@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "error": 1,
+    "warning": 12,
+    "info": 5,
+    "ok": 11
+  },
+  "historical": {
+    "2015-16": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2015-08-08",
+      "date_max": "2016-05-17"
+    },
+    "2016-17": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2016-08-13",
+      "date_max": "2017-05-21"
+    },
+    "2017-18": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2017-08-11",
+      "date_max": "2018-05-13"
+    },
+    "2018-19": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2018-08-10",
+      "date_max": "2019-05-12"
+    },
+    "2019-20": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2019-08-09",
+      "date_max": "2020-07-26"
+    },
+    "2020-21": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2020-09-12",
+      "date_max": "2021-05-23"
+    },
+    "2021-22": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2021-08-13",
+      "date_max": "2022-05-22"
+    },
+    "2022-23": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2022-08-05",
+      "date_max": "2023-05-28"
+    },
+    "2023-24": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2023-08-11",
+      "date_max": "2024-05-19"
+    },
+    "2024-25": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2024-08-16",
+      "date_max": "2025-05-25"
+    },
+    "2025-26": {
+      "rows": 380,
+      "shot_rows_missing": 0,
+      "date_min": "2025-08-15",
+      "date_max": "2026-05-24"
+    }
+  },
+  "current": {
+    "schedule_rows": 380,
+    "completed_in_schedule": 137,
+    "match_results_2026_27_rows": 137,
+    "legacy_match_results_rows": 60,
+    "fixtures_csv_played": 60,
+    "players": 679,
+    "goals_not_attributed_to_players_by_club": {
+      "Arsenal": 0,
+      "Aston Villa": 0,
+      "Bournemouth": 2,
+      "Brentford": 1,
+      "Brighton": 3,
+      "Chelsea": 0,
+      "Coventry City": 1,
+      "Crystal Palace": 1,
+      "Everton": 1,
+      "Fulham": 2,
+      "Hull City": 0,
+      "Ipswich Town": 0,
+      "Leeds United": 1,
+      "Liverpool": 1,
+      "Manchester City": 0,
+      "Manchester United": 1,
+      "Newcastle United": 0,
+      "Nottingham Forest": 0,
+      "Sunderland": 0,
+      "Tottenham Hotspur": 1
+    }
+  },
+  "findings": [
+    {
+      "area": "historical 2015-16",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2016-17",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2017-18",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2018-19",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2019-20",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 2,
+      "items": null
+    },
+    {
+      "area": "historical 2019-20",
+      "check": "date_gap",
+      "severity": "info",
+      "detail": "1 gap(s) over 21 days (international/COVID breaks)",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "historical 2021-22",
+      "check": "shots_on_target_exceed_shots",
+      "severity": "error",
+      "detail": "impossible: more shots on target than shots",
+      "count": 1,
+      "items": [
+        "2021-08-15 Newcastle West Ham"
+      ]
+    },
+    {
+      "area": "historical 2021-22",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2022-23",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 2,
+      "items": null
+    },
+    {
+      "area": "historical 2022-23",
+      "check": "date_gap",
+      "severity": "info",
+      "detail": "1 gap(s) over 21 days (international/COVID breaks)",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "historical 2023-24",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 3,
+      "items": null
+    },
+    {
+      "area": "historical 2024-25",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 2,
+      "items": null
+    },
+    {
+      "area": "historical 2025-26",
+      "check": "goals_exceed_shots_on_target",
+      "severity": "warning",
+      "detail": "goals exceed shots on target (own goals or data error)",
+      "count": 2,
+      "items": null
+    },
+    {
+      "area": "historical",
+      "check": "total_rows",
+      "severity": "info",
+      "detail": "4180 matches across 11 seasons",
+      "count": 4180,
+      "items": null
+    },
+    {
+      "area": "cross-source",
+      "check": "football_data_vs_openfootball",
+      "severity": "ok",
+      "detail": "4180 historical results identical in two independent sources",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "fixture_ids",
+      "severity": "ok",
+      "detail": "380 unique fixture ids",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "team_mapping",
+      "severity": "ok",
+      "detail": "all 20 clubs map to the configured names",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "scores_vs_status",
+      "severity": "ok",
+      "detail": "no issue found",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "results_file_vs_schedule",
+      "severity": "ok",
+      "detail": "137 completed results identical in both files",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "legacy_match_results_csv",
+      "severity": "warning",
+      "detail": "match_results.csv holds 60 rows (stale snapshot) while the live file holds 137; the loader reads match_results_2026_27.csv only",
+      "count": 77,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "fixtures_csv_vs_results",
+      "severity": "warning",
+      "detail": "fixtures.csv marks 60 fixtures played, live results file has 137 (stale bootstrap file, not used by the live path)",
+      "count": 77,
+      "items": null
+    },
+    {
+      "area": "current 2026-27 schedule",
+      "check": "standings_vs_results",
+      "severity": "ok",
+      "detail": "standings points reproduce from the results file",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current FPL players",
+      "check": "duplicate_player_id",
+      "severity": "ok",
+      "detail": "no issue found",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current FPL players",
+      "check": "club_mapping",
+      "severity": "ok",
+      "detail": "no issue found",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current FPL players",
+      "check": "player_goals_vs_team_goals",
+      "severity": "ok",
+      "detail": "summed player goals + a few own goals reproduce every club's goals",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "current FPL players",
+      "check": "live_vs_full_snapshot",
+      "severity": "info",
+      "detail": "fpl_live_players.csv has 675 rows, full snapshot 679 (different extraction times)",
+      "count": 4,
+      "items": null
+    },
+    {
+      "area": "match xG (FPL/Opta)",
+      "check": "duplicates",
+      "severity": "ok",
+      "detail": "no issue found",
+      "count": null,
+      "items": null
+    },
+    {
+      "area": "match xG (FPL/Opta)",
+      "check": "coverage",
+      "severity": "info",
+      "detail": "1384 fixtures, seasons ['2022-23', '2023-24', '2024-25', '2025-26']; none before 2022-23 (source does not publish it)",
+      "count": 1384,
+      "items": null
+    },
+    {
+      "area": "leakage",
+      "check": "future_results_change_past_features",
+      "severity": "ok",
+      "detail": "rewriting every result from 2017-08-11 onward changed no feature on or before that date (54 features, 381 matches)",
+      "count": null,
+      "items": null
+    }
+  ]
+}

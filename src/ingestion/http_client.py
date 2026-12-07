@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-USER_AGENT = ("Mozilla/5.0 (compatible; PitchIQ-refresh/2.5.1; +https://github.com/) "
+USER_AGENT = ("Mozilla/5.0 (compatible; PitchIQ-refresh/2.7.0; +https://github.com/) "
               "AppleWebKit/537.36 (KHTML, like Gecko)")
 
 

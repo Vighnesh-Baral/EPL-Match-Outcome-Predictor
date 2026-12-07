@@ -163,11 +163,16 @@ def _scoreline_distribution(prediction: dict) -> np.ndarray:
 
 
 def get_matchday_predictions(matchday: int, strength: pd.DataFrame, form: pd.DataFrame,
-                             historical_matches: pd.DataFrame, model_bundle: dict) -> dict:
+                             historical_matches: pd.DataFrame, model_bundle: dict,
+                             eligible: set | None = None) -> dict:
+    """``eligible`` optionally restricts the forecast to (home, away) pairs that have not kicked off yet;
+    the probabilities themselves are unchanged."""
     if matchday < 1 or matchday > 38:
         raise ValueError("Matchday must be between 1 and 38.")
     fixtures = load_remaining_fixtures()
     selected = fixtures[fixtures["Matchday"] == matchday]
+    if eligible is not None:
+        selected = selected[[(h, a) in eligible for h, a in zip(selected["HomeTeam"], selected["AwayTeam"])]]
     if selected.empty:
         raise ValueError(f"No outstanding fixtures found for Matchday {matchday}.")
     items = []

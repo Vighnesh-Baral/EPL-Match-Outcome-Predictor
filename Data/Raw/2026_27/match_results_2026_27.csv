@@ -1,12 +1,141 @@
 Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR
+2026-08-21,Arsenal,Coventry City,3,0,H
+2026-08-22,Hull City,Manchester United,2,0,H
+2026-08-22,Everton,Crystal Palace,2,0,H
+2026-08-22,Ipswich Town,Sunderland,2,1,H
+2026-08-22,Nottingham Forest,Leeds United,0,1,A
+2026-08-22,Brentford,Tottenham Hotspur,3,0,H
+2026-08-23,Brighton,Aston Villa,4,0,H
+2026-08-23,Manchester City,Bournemouth,2,1,H
+2026-08-23,Newcastle United,Liverpool,2,2,D
+2026-08-24,Fulham,Chelsea,2,3,A
+2026-08-28,Crystal Palace,Manchester City,1,4,A
+2026-08-29,Liverpool,Nottingham Forest,2,2,D
+2026-08-29,Bournemouth,Everton,1,1,D
+2026-08-29,Coventry City,Hull City,0,1,A
+2026-08-29,Tottenham Hotspur,Newcastle United,0,2,A
+2026-08-30,Chelsea,Brighton,4,3,H
+2026-08-30,Leeds United,Brentford,1,1,D
+2026-08-30,Sunderland,Fulham,1,0,H
+2026-08-30,Manchester United,Ipswich Town,5,2,H
+2026-08-31,Aston Villa,Arsenal,0,1,A
+2026-09-04,Ipswich Town,Liverpool,0,2,A
+2026-09-05,Newcastle United,Bournemouth,2,2,D
+2026-09-05,Brentford,Sunderland,1,1,D
+2026-09-05,Brighton,Leeds United,1,1,D
+2026-09-05,Fulham,Crystal Palace,2,3,A
+2026-09-05,Manchester City,Coventry City,1,0,H
+2026-09-05,Nottingham Forest,Tottenham Hotspur,0,0,D
+2026-09-05,Hull City,Aston Villa,0,0,D
+2026-09-06,Everton,Manchester United,2,2,D
+2026-09-06,Arsenal,Chelsea,2,1,H
+2026-09-12,Aston Villa,Nottingham Forest,1,2,A
+2026-09-12,Bournemouth,Brentford,2,2,D
+2026-09-12,Chelsea,Hull City,2,2,D
+2026-09-12,Crystal Palace,Ipswich Town,2,3,A
+2026-09-12,Liverpool,Fulham,0,0,D
+2026-09-12,Tottenham Hotspur,Everton,0,0,D
+2026-09-12,Sunderland,Arsenal,0,2,A
+2026-09-13,Coventry City,Brighton,0,5,A
+2026-09-13,Manchester United,Manchester City,0,1,A
+2026-09-14,Leeds United,Newcastle United,4,1,H
+2026-09-18,Brentford,Chelsea,3,0,H
+2026-09-19,Tottenham Hotspur,Aston Villa,2,3,A
 2026-09-19,Brighton,Arsenal,3,0,H
-2026-11-07,Everton,Coventry City,3,1,H
+2026-09-19,Everton,Ipswich Town,1,0,H
+2026-09-19,Newcastle United,Hull City,2,1,H
+2026-09-19,Nottingham Forest,Coventry City,0,1,A
+2026-09-20,Bournemouth,Liverpool,0,1,A
+2026-09-20,Leeds United,Crystal Palace,0,0,D
+2026-09-20,Manchester City,Sunderland,5,3,H
+2026-09-20,Fulham,Manchester United,1,1,D
+2026-10-10,Arsenal,Leeds United,2,1,H
+2026-10-10,Aston Villa,Brentford,2,2,D
+2026-10-10,Chelsea,Bournemouth,5,1,H
+2026-10-10,Ipswich Town,Fulham,2,1,H
+2026-10-10,Sunderland,Brighton,0,2,A
+2026-10-10,Manchester United,Tottenham Hotspur,1,1,D
+2026-10-11,Crystal Palace,Nottingham Forest,3,1,H
+2026-10-11,Hull City,Everton,2,2,D
+2026-10-11,Liverpool,Manchester City,0,3,A
+2026-10-12,Coventry City,Newcastle United,4,1,H
+2026-10-17,Everton,Chelsea,0,2,A
+2026-10-17,Brentford,Liverpool,1,2,A
+2026-10-17,Fulham,Hull City,1,0,H
+2026-10-17,Manchester City,Ipswich Town,3,2,H
+2026-10-17,Newcastle United,Aston Villa,0,1,A
+2026-10-18,Bournemouth,Sunderland,2,0,H
+2026-10-18,Brighton,Crystal Palace,5,0,H
+2026-10-18,Leeds United,Manchester United,1,1,D
+2026-10-18,Nottingham Forest,Arsenal,0,1,A
+2026-10-19,Tottenham Hotspur,Coventry City,3,1,H
+2026-10-23,Ipswich Town,Nottingham Forest,1,1,D
+2026-10-24,Aston Villa,Manchester City,2,1,H
+2026-10-24,Arsenal,Everton,2,0,H
+2026-10-24,Coventry City,Fulham,0,1,A
+2026-10-24,Chelsea,Tottenham Hotspur,0,2,A
+2026-10-25,Crystal Palace,Newcastle United,0,2,A
+2026-10-25,Hull City,Brentford,1,1,D
+2026-10-25,Liverpool,Brighton,2,0,H
+2026-10-25,Manchester United,Bournemouth,0,3,A
+2026-10-25,Sunderland,Leeds United,0,0,D
+2026-10-31,Chelsea,Manchester United,2,0,H
+2026-10-31,Bournemouth,Leeds United,2,0,H
+2026-10-31,Brentford,Nottingham Forest,2,0,H
+2026-10-31,Coventry City,Sunderland,3,1,H
+2026-10-31,Hull City,Ipswich Town,2,2,D
+2026-10-31,Manchester City,Brighton,0,1,A
+2026-10-31,Tottenham Hotspur,Crystal Palace,2,0,H
+2026-10-31,Aston Villa,Fulham,1,1,D
+2026-11-01,Liverpool,Arsenal,0,1,A
+2026-11-02,Newcastle United,Everton,0,1,A
+2026-11-06,Everton,Coventry City,3,1,H
 2026-11-07,Leeds United,Tottenham Hotspur,1,0,H
-2026-11-07,Fulham,Newcastle United,1,1,D
 2026-11-07,Arsenal,Hull City,1,0,H
+2026-11-07,Fulham,Newcastle United,1,1,D
 2026-11-07,Nottingham Forest,Manchester City,3,1,H
-2026-11-08,Ipswich Town,Bournemouth,1,2,A
-2026-11-08,Sunderland,Chelsea,1,0,H
 2026-11-08,Brighton,Brentford,2,0,H
 2026-11-08,Crystal Palace,Liverpool,1,3,A
+2026-11-08,Ipswich Town,Bournemouth,1,2,A
+2026-11-08,Sunderland,Chelsea,1,0,H
 2026-11-08,Manchester United,Aston Villa,4,4,D
+2026-11-21,Manchester City,Fulham,1,1,D
+2026-11-21,Aston Villa,Sunderland,0,0,D
+2026-11-21,Bournemouth,Nottingham Forest,2,0,H
+2026-11-21,Chelsea,Leeds United,1,4,A
+2026-11-21,Coventry City,Crystal Palace,3,2,H
+2026-11-21,Tottenham Hotspur,Ipswich Town,2,0,H
+2026-11-21,Newcastle United,Arsenal,2,2,D
+2026-11-22,Hull City,Brighton,2,0,H
+2026-11-22,Liverpool,Manchester United,4,0,H
+2026-11-23,Brentford,Everton,4,0,H
+2026-11-27,Nottingham Forest,Chelsea,3,2,H
+2026-11-28,Leeds United,Coventry City,3,0,H
+2026-11-28,Manchester United,Brentford,0,4,A
+2026-11-28,Ipswich Town,Aston Villa,2,2,D
+2026-11-29,Everton,Liverpool,1,1,D
+2026-11-29,Brighton,Newcastle United,0,1,A
+2026-11-29,Crystal Palace,Hull City,2,3,A
+2026-11-29,Fulham,Bournemouth,1,2,A
+2026-11-29,Sunderland,Tottenham Hotspur,0,2,A
+2026-11-29,Arsenal,Manchester City,2,2,D
+2026-12-01,Coventry City,Ipswich Town,2,0,H
+2026-12-02,Chelsea,Crystal Palace,2,1,H
+2026-12-02,Hull City,Nottingham Forest,1,1,D
+2026-12-02,Liverpool,Sunderland,2,1,H
+2026-12-02,Manchester City,Leeds United,2,0,H
+2026-12-02,Aston Villa,Everton,2,1,H
+2026-12-02,Bournemouth,Brighton,0,0,D
+2026-12-02,Brentford,Arsenal,1,1,D
+2026-12-02,Newcastle United,Manchester United,2,1,H
+2026-12-03,Tottenham Hotspur,Fulham,1,1,D
+2026-12-05,Chelsea,Liverpool,3,0,H
+2026-12-05,Aston Villa,Crystal Palace,3,3,D
+2026-12-05,Bournemouth,Hull City,0,2,A
+2026-12-05,Leeds United,Ipswich Town,2,1,H
+2026-12-05,Manchester United,Coventry City,3,1,H
+2026-12-05,Nottingham Forest,Brighton,0,0,D
+2026-12-05,Brentford,Manchester City,1,1,D
+2026-12-06,Everton,Fulham,2,2,D
+2026-12-06,Newcastle United,Sunderland,0,1,A
+2026-12-06,Tottenham Hotspur,Arsenal,1,1,D

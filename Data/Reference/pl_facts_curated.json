@@ -1,0 +1,382 @@
+{
+  "_meta": {
+    "description": "Curated Premier League records with source references. Each entry was read from the cited page; entries marked check_* are also machine-verified against the project's own match results by src/facts/pl_facts.py (tests fail if a check stops passing). Records change: each entry carries an as_of note.",
+    "retrieved": "2026-12-06",
+    "sources": {
+      "pl_records": {
+        "name": "Premier League - Records",
+        "url": "https://premierleague.com/stats/records"
+      },
+      "pl_2324": {
+        "name": "Premier League - Which Premier League records were set in 2023/24?",
+        "url": "https://premierleague.com/news/4029394"
+      },
+      "analyst_fastest": {
+        "name": "Opta Analyst - The fastest Premier League goals",
+        "url": "https://theanalyst.com/articles/the-fastest-premier-league-goals/"
+      }
+    }
+  },
+  "facts": [
+    {
+      "id": "fastest-goal",
+      "category": "Fastest and latest",
+      "headline": "7.69 seconds: the fastest goal in Premier League history",
+      "detail": "Shane Long scored for Southampton after 7.69 seconds of their away match at Watford on 23 April 2019. Phillip Billing (9.11s, 2023) and Ledley King (9.82s, 2000) are next.",
+      "as_of": "Opta Analyst list modified 29 May 2025",
+      "sources": [
+        "pl_records",
+        "analyst_fastest"
+      ]
+    },
+    {
+      "id": "fastest-hat-trick",
+      "category": "Fastest and latest",
+      "headline": "A Premier League hat-trick in 2 minutes 56 seconds",
+      "detail": "Sadio Mane's three goals for Southampton against Aston Villa in 2015 are the fastest hat-trick on record.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "latest-goal",
+      "category": "Fastest and latest",
+      "headline": "A goal in the 103rd minute",
+      "detail": "Oli McBurnie's equaliser for Sheffield United against West Ham came at 102:08, the latest goal recorded since 2006/07. In the same season Cole Palmer's winner for Chelsea against Manchester United came at 100:41, the latest winning goal on record.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ]
+    },
+    {
+      "id": "late-lead-lost",
+      "category": "Fastest and latest",
+      "headline": "Leading at 99:18 and still losing",
+      "detail": "Manchester United led Chelsea 3-2 at 99:18 in April 2024 but lost 4-3, the latest point at which a team has been winning before losing.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "score",
+        "date": "2024-04-04",
+        "home": "Chelsea",
+        "away": "Manchester United",
+        "hg": 4,
+        "ag": 3,
+        "partial": "only the scoreline is machine-checked; the minute, scorer, assist or xG detail comes from the cited page"
+      }
+    },
+    {
+      "id": "nine-nil-away",
+      "category": "Remarkable scorelines",
+      "headline": "Leicester won 9-0 away from home",
+      "detail": "Leicester City beat Southampton 9-0 at St Mary's on 25 October 2019, the biggest away win in Premier League history. Three 9-0 home wins also exist (Manchester United v Ipswich 1995, Manchester United v Southampton 2021, Liverpool v Bournemouth 2022).",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ],
+      "check": {
+        "type": "scores",
+        "rows": [
+          [
+            "2019-10-25",
+            "Southampton",
+            "Leicester",
+            0,
+            9
+          ],
+          [
+            "2021-02-02",
+            "Manchester United",
+            "Southampton",
+            9,
+            0
+          ],
+          [
+            "2022-08-27",
+            "Liverpool",
+            "Bournemouth",
+            9,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "seven-four",
+      "category": "Remarkable scorelines",
+      "headline": "Portsmouth 7-4 Reading",
+      "detail": "The highest-scoring Premier League match: eleven goals in 2007.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "eight-scorers",
+      "category": "Remarkable scorelines",
+      "headline": "Eight different scorers in one match",
+      "detail": "Newcastle's 8-0 win at Sheffield United on 24 September 2023 made them the first side with eight different goalscorers in a Premier League match (own goals excluded). Their 13 goals against Sheffield United over the two meetings is the most one team has scored against another in a season.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "score",
+        "date": "2023-09-24",
+        "home": "Sheffield United",
+        "away": "Newcastle United",
+        "hg": 0,
+        "ag": 8,
+        "partial": "only the scoreline is machine-checked; the minute, scorer, assist or xG detail comes from the cited page"
+      }
+    },
+    {
+      "id": "palmer-perfect",
+      "category": "Individual feats",
+      "headline": "A perfect hat-trick inside 29 minutes",
+      "detail": "Cole Palmer scored with his left foot, right foot and head in Chelsea's 6-0 win over Everton on 15 April 2024, the earliest 'perfect hat-trick', breaking a record from 1995.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "score",
+        "date": "2024-04-15",
+        "home": "Chelsea",
+        "away": "Everton",
+        "hg": 6,
+        "ag": 0,
+        "partial": "only the scoreline is machine-checked; the minute, scorer, assist or xG detail comes from the cited page"
+      }
+    },
+    {
+      "id": "haaland-36",
+      "category": "Individual feats",
+      "headline": "36 goals in a season",
+      "detail": "Erling Haaland's 36 goals for Manchester City in 2022/23 are the most in a 38-game Premier League season. He reached 50 Premier League goals in 48 appearances, the fewest ever.",
+      "as_of": "records page + 2023/24 review",
+      "sources": [
+        "pl_records",
+        "pl_2324"
+      ]
+    },
+    {
+      "id": "fernandes-21",
+      "category": "Individual feats",
+      "headline": "21 assists in a season",
+      "detail": "Bruno Fernandes provided 21 assists in 2025/26, the most in a single Premier League season according to the league's records page.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ],
+      "check": {
+        "type": "player_stat",
+        "file": "Data/Raw/additional_statistics/premier_league_complete_stats_whole2025-2026_season_UPDATED.csv",
+        "player": "Bruno Fernandes",
+        "column": "assists",
+        "value": 21
+      }
+    },
+    {
+      "id": "aguero-12",
+      "category": "Individual feats",
+      "headline": "Twelve hat-tricks",
+      "detail": "Sergio Aguero scored more Premier League hat-tricks than anyone else: 12.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "shearer-260",
+      "category": "Individual feats",
+      "headline": "260 goals and still the benchmark",
+      "detail": "Alan Shearer's 260 is the Premier League's all-time top tally. Harry Kane's 213 for Tottenham is the most for a single club.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "friedel-310",
+      "category": "Individual feats",
+      "headline": "310 consecutive appearances",
+      "detail": "Brad Friedel holds the record for consecutive Premier League appearances.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "keeper-own-goals",
+      "category": "Unusual",
+      "headline": "A goalkeeper with three own goals",
+      "detail": "Emiliano Martinez's third Premier League own goal, in 2023/24, is the most ever by a goalkeeper.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ]
+    },
+    {
+      "id": "city-bournemouth",
+      "category": "Unusual",
+      "headline": "14 meetings, 14 wins",
+      "detail": "Manchester City won all 14 of their Premier League meetings with Bournemouth up to the end of 2023/24, the longest winning run by one side against a specific opponent.",
+      "as_of": "2023/24 season review (the run has since ended)",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "all_wins",
+        "team": "Manchester City",
+        "opponent": "Bournemouth",
+        "before": "2024-07-01",
+        "n": 14
+      }
+    },
+    {
+      "id": "doku-assists",
+      "category": "Individual feats",
+      "headline": "Four assists in one match",
+      "detail": "Jeremy Doku scored one and set up four in Manchester City's 6-1 win over Bournemouth, equalling the record for assists in a match.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "score",
+        "date": "2023-11-04",
+        "home": "Manchester City",
+        "away": "Bournemouth",
+        "hg": 6,
+        "ag": 1,
+        "partial": "only the scoreline is machine-checked; the minute, scorer, assist or xG detail comes from the cited page"
+      }
+    },
+    {
+      "id": "city-100",
+      "category": "Seasons",
+      "headline": "100 points, 106 goals, +79",
+      "detail": "Manchester City's 2017/18 season holds the records for points (100), goals (106) and goal difference (+79). Their margin of 19 points is also the biggest ever title-winning margin.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "derby-11",
+      "category": "Seasons",
+      "headline": "Eleven points",
+      "detail": "Derby County's 2007/08 season is the Premier League's worst: 11 points and 1 win.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "saints-30",
+      "category": "Seasons",
+      "headline": "Thirty defeats in 38",
+      "detail": "Southampton lost 30 matches in 2024/25, the most in a Premier League season; they won two.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ],
+      "check": {
+        "type": "season_record",
+        "team": "Southampton",
+        "season": "2024-25",
+        "losses": 30,
+        "wins": 2,
+        "goals_against": 86
+      }
+    },
+    {
+      "id": "blades-104",
+      "category": "Seasons",
+      "headline": "104 goals conceded",
+      "detail": "Sheffield United's 2023/24 defence conceded 104 goals, the most in a season, for a goal difference of -69, level with Derby County in 2007/08.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324",
+        "pl_records"
+      ],
+      "check": {
+        "type": "season_record",
+        "team": "Sheffield United",
+        "season": "2023-24",
+        "losses": 28,
+        "wins": 3,
+        "goals_against": 104,
+        "goals_for": 35
+      }
+    },
+    {
+      "id": "arsenal-49",
+      "category": "Streaks",
+      "headline": "49 matches unbeaten",
+      "detail": "Arsenal went 49 Premier League matches without defeat between 2003 and 2004.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "sunderland-20",
+      "category": "Streaks",
+      "headline": "Twenty defeats in a row",
+      "detail": "Sunderland lost 20 consecutive matches between 2003 and 2005.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "chelsea-86",
+      "category": "Streaks",
+      "headline": "86 home games unbeaten",
+      "detail": "Chelsea's home league run lasted from 2004 to 2008.",
+      "as_of": "records page, read 2026-12-06",
+      "sources": [
+        "pl_records"
+      ]
+    },
+    {
+      "id": "liverpool-xg",
+      "category": "Unusual",
+      "headline": "7.11 expected goals in one match",
+      "detail": "Liverpool's 4-2 win over Newcastle in 2023/24 produced an xG of 7.11, the highest recorded since 2010/11.",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "score",
+        "date": "2024-01-01",
+        "home": "Liverpool",
+        "away": "Newcastle United",
+        "hg": 4,
+        "ag": 2,
+        "partial": "only the scoreline is machine-checked; the minute, scorer, assist or xG detail comes from the cited page"
+      }
+    },
+    {
+      "id": "goals-1246",
+      "category": "Seasons",
+      "headline": "1,246 goals in one season",
+      "detail": "2023/24 produced the most goals in a Premier League season, beating the 1,222 of 1992/93; substitutes scored a record 159 of them. (Later seasons may have changed the record; check the league's page.)",
+      "as_of": "2023/24 season review",
+      "sources": [
+        "pl_2324"
+      ],
+      "check": {
+        "type": "season_goals",
+        "season": "2023-24",
+        "total": 1246
+      }
+    }
+  ]
+}

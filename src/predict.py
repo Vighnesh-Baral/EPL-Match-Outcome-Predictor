@@ -15,6 +15,7 @@ import pandas as pd
 
 from src.config import standardize_team_name
 from src.engine.production import ML_MODELS, GOAL_MODELS
+from src.model_version import PRODUCTION_STATUS, PRODUCTION_VERSION
 
 
 @lru_cache(maxsize=1)
@@ -86,6 +87,7 @@ def predict_match(home_team: str, away_team: str, team_strength: pd.DataFrame,
 
     return {
         "home_team": home, "away_team": away, "probabilities": pct, "predicted_outcome": outcome,
+        "model_version": PRODUCTION_VERSION, "model_status": PRODUCTION_STATUS,
         "expected_goals": {"home": round(result["lambda_home"], 2), "away": round(result["lambda_away"], 2)},
         "team_ratings": {
             "home": {"overall": float(h["Overall_Team_Strength"]), "attack": float(h["Attacking_Strength"]), "midfield": float(h["Midfield_Strength"]), "defence": float(h["Defensive_Strength"]), "goalkeeping": float(h["Goalkeeping_Strength"]), "depth": float(h["Squad_Depth_Score"])},
