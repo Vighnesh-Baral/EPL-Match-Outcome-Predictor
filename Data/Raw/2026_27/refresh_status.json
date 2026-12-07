@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "started_at": "2026-12-06T03:56:42.966132+00:00",
+  "started_at": "2026-12-07T04:16:03.224111+00:00",
   "sources": {
     "openfootball_crosscheck": {
       "status": "ok",
@@ -19,12 +19,12 @@
       "results_path": "/home/runner/work/EPL-Match-Outcome-Predictor/EPL-Match-Outcome-Predictor/Data/Raw/2026_27/match_results.csv",
       "standings_path": "/home/runner/work/EPL-Match-Outcome-Predictor/EPL-Match-Outcome-Predictor/Data/Raw/2026_27/current_standings_2026_27.csv",
       "fixtures": 380,
-      "played": 137,
+      "played": 140,
       "standings_verified_against_bootstrap": false,
       "openfootball_score_crosschecks": 70,
       "validation_basis": "380-fixture identity + 20 clubs + 19 home/away fixtures per club + completed score consistency"
     }
   },
-  "completed_at": "2026-12-06T03:56:43.627621+00:00",
+  "completed_at": "2026-12-07T04:16:04.034661+00:00",
   "canonical_data_updated": true
 }

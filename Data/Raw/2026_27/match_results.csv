@@ -136,3 +136,6 @@ Season,Matchday,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,Source
 2026-27,14,2026-12-05 16:35:00,Manchester United,Coventry City,3.0,1.0,H,FPL public fixtures endpoint
 2026-27,14,2026-12-05 17:30:00,Nottingham Forest,Brighton,0.0,0.0,D,FPL public fixtures endpoint
 2026-27,14,2026-12-05 20:00:00,Brentford,Manchester City,1.0,1.0,D,FPL public fixtures endpoint
+2026-27,14,2026-12-06 14:00:00,Everton,Fulham,2.0,2.0,D,FPL public fixtures endpoint
+2026-27,14,2026-12-06 14:00:00,Newcastle United,Sunderland,0.0,1.0,A,FPL public fixtures endpoint
+2026-27,14,2026-12-06 16:30:00,Tottenham Hotspur,Arsenal,1.0,1.0,D,FPL public fixtures endpoint
