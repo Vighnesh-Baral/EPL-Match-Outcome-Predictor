@@ -8,7 +8,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 7,Myles Lewis-Skelly,52,MID,Arsenal,,3.18
 8,Riccardo Calafiori,57,DEF,Arsenal,,9.72
 9,Piero Hincapié,52,DEF,Arsenal,,3.35
-10,Benjamin White,53,DEF,Arsenal,,4.03
+10,Benjamin White,52,DEF,Arsenal,,4.03
 11,Cristhian Mosquera,51,DEF,Arsenal,,0.53
 12,Bukayo Saka,94,MID,Arsenal,,5.1
 13,Declan Rice,74,MID,Arsenal,,10.3
@@ -41,7 +41,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 41,Emiliano Buendía Stati,57,MID,Aston Villa,,11.26
 44,Leon Bailey,54,MID,Aston Villa,,0.0
 45,John McGinn,54,MID,Aston Villa,,19.25
-46,Ross Barkley,49,MID,Aston Villa,,10.13
+46,Ross Barkley,48,MID,Aston Villa,,10.13
 47,Boubacar Kamara,50,MID,Aston Villa,,20.07
 48,Amadou Onana,49,MID,Aston Villa,,0.0
 49,Samuel Iling-Junior,50,MID,Aston Villa,,0.0
@@ -135,7 +135,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 120,Michael Svoboda,50,DEF,Brighton,,1.14
 121,Mitoma Kaoru,59,MID,Brighton,,0.0
 122,Yankuba Minteh,58,MID,Brighton,,1.92
-123,Jack Hinshelwood,59,MID,Brighton,,4.34
+123,Jack Hinshelwood,58,MID,Brighton,,4.34
 124,Pascal Groß,64,MID,Brighton,,19.37
 125,Georginio Rutter,52,FWD,Brighton,,5.41
 126,Matt O'Riley,54,MID,Brighton,,0.18
@@ -210,13 +210,13 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 179,Joel Latibeaudiere,39,DEF,Coventry City,,0.02
 180,Luke Woolfenden,39,DEF,Coventry City,,0.0
 181,Miguel Brau,40,DEF,Coventry City,,0.0
-182,Aurèle Amenda,39,DEF,Coventry City,,7.53
+182,Aurèle Amenda,38,DEF,Coventry City,,7.53
 183,Jack Rudoni,51,MID,Coventry City,,17.25
 184,Matt Grimes,47,MID,Coventry City,,17.27
 185,Tatsuhiro Sakamoto,48,MID,Coventry City,,12.01
 186,Ephron Mason-Clark,52,MID,Coventry City,,5.56
 187,Josh Eccles,47,MID,Coventry City,,0.0
-188,Victor Torp,53,MID,Coventry City,,9.57
+188,Victor Torp,52,MID,Coventry City,,9.57
 189,George Shepherd,43,MID,Coventry City,,0.0
 190,Loum Tchaouna,52,MID,Coventry City,,3.28
 191,Raphael Borges Rodrigues,45,MID,Coventry City,,0.0
@@ -299,7 +299,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 251,Benjamin Lecomte,40,GKP,Fulham,,0.0
 252,Alfie McNally,40,GKP,Fulham,,0.0
 253,Joachim Andersen,50,DEF,Fulham,,4.35
-254,Antonee Robinson,44,DEF,Fulham,,16.38
+254,Antonee Robinson,43,DEF,Fulham,,16.38
 255,Jorge Cuenca Barreno,44,DEF,Fulham,,2.24
 256,Kenny Tete,44,DEF,Fulham,,7.73
 257,Calvin Bassey,45,DEF,Fulham,,20.68
@@ -315,7 +315,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 270,Harrison Reed,43,MID,Fulham,,0.0
 271,Rodrigo Muniz Carvalho,53,FWD,Fulham,,8.71
 272,Jonah Kusi-Asare,42,FWD,Fulham,,0.0
-569,Gonzalo García,57,FWD,Fulham,,13.58
+569,Gonzalo García,56,FWD,Fulham,,13.58
 570,César Palacios,52,MID,Fulham,,8.15
 580,Shea Charles,49,MID,Fulham,,17.6
 610,Luc De Fougerolles,40,DEF,Fulham,,0.0
@@ -587,7 +587,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 477,Zach Abbott,40,DEF,Nottingham Forest,,0.0
 478,Luca Netz,44,DEF,Nottingham Forest,,0.69
 479,Tyler Bindon,40,DEF,Nottingham Forest,,0.0
-480,Morgan Gibbs-White,79,MID,Nottingham Forest,,17.46
+480,Morgan Gibbs-White,80,MID,Nottingham Forest,,17.46
 482,Callum Hudson-Odoi,57,MID,Nottingham Forest,,0.34
 483,Dan Ndoye,54,MID,Nottingham Forest,,10.89
 484,Omari Hutchinson,54,MID,Nottingham Forest,,0.0
