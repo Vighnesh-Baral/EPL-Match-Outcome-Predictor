@@ -31,7 +31,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 29,Marco Bizot,45,GKP,Aston Villa,,3.77
 30,Lucas Digne,45,DEF,Aston Villa,,0.0
 32,Matty Cash,43,DEF,Aston Villa,,14.49
-33,Tyrone Mings,45,DEF,Aston Villa,,6.48
+33,Tyrone Mings,44,DEF,Aston Villa,,6.48
 34,Pau Torres,44,DEF,Aston Villa,,16.33
 35,Lamare Bogarde,48,MID,Aston Villa,,0.22
 36,Ian Maatsen,44,DEF,Aston Villa,,17.65
@@ -98,7 +98,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 83,Hákon Rafn Valdimarsson,44,GKP,Brentford,,0.0
 84,Nathan Collins,54,DEF,Brentford,,2.81
 85,Sepp van den Berg,49,DEF,Brentford,,13.58
-86,Keane Lewis-Potter,55,MID,Brentford,,20.62
+86,Keane Lewis-Potter,56,MID,Brentford,,20.62
 87,Kristoffer Ajer,46,DEF,Brentford,,22.67
 88,Michael Kayode,45,DEF,Brentford,,19.59
 89,Rico Henry,43,DEF,Brentford,,0.0
