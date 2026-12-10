@@ -6,7 +6,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 5,Jurriën Timber,65,DEF,Arsenal,,8.54
 6,William Saliba,59,DEF,Arsenal,,1.41
 7,Myles Lewis-Skelly,52,MID,Arsenal,,3.18
-8,Riccardo Calafiori,57,DEF,Arsenal,,9.72
+8,Riccardo Calafiori,56,DEF,Arsenal,,9.72
 9,Piero Hincapié,52,DEF,Arsenal,,3.35
 10,Benjamin White,52,DEF,Arsenal,,4.03
 11,Cristhian Mosquera,51,DEF,Arsenal,,0.53
@@ -236,7 +236,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 42,Evann Guessand,53,MID,Crystal Palace,,2.39
 153,Axel Disasi,44,DEF,Crystal Palace,,16.1
 198,Dean Henderson,49,GKP,Crystal Palace,,19.73
-199,Walter Benítez,45,GKP,Crystal Palace,,9.28
+199,Walter Benítez,44,GKP,Crystal Palace,,9.28
 202,Chris Richards,49,DEF,Crystal Palace,,29.01
 203,Jaydee Canvot,47,DEF,Crystal Palace,,22.09
 204,Tyrick Mitchell,43,DEF,Crystal Palace,,24.57
@@ -276,7 +276,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 228,Tom King,44,GKP,Everton,,0.0
 229,James Tarkowski,61,DEF,Everton,,15.05
 230,Jarrad Branthwaite,55,DEF,Everton,,19.03
-231,Michael Keane,47,DEF,Everton,,7.29
+231,Michael Keane,46,DEF,Everton,,7.29
 232,Jake O'Brien,48,DEF,Everton,,9.76
 233,Vitalii Mykolenko,45,DEF,Everton,,20.27
 234,Nathan Patterson,45,DEF,Everton,,0.0
@@ -285,7 +285,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 238,Jack Grealish,65,MID,Everton,,10.35
 239,James Garner,60,MID,Everton,,17.41
 242,Tyrique George,55,MID,Everton,,10.6
-243,Carlos Alcaraz Durán,48,MID,Everton,,0.33
+243,Carlos Alcaraz Durán,47,MID,Everton,,0.33
 244,Harrison Armstrong,50,MID,Everton,,17.66
 245,Tyler Dibling,53,MID,Everton,,4.15
 246,Merlin Röhl,49,MID,Everton,,15.05
