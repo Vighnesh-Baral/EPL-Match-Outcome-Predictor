@@ -9,7 +9,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 8,Riccardo Calafiori,56,DEF,Arsenal,,9.72
 9,Piero Hincapié,52,DEF,Arsenal,,3.35
 10,Benjamin White,52,DEF,Arsenal,,4.03
-11,Cristhian Mosquera,51,DEF,Arsenal,,0.53
+11,Cristhian Mosquera,50,DEF,Arsenal,,0.53
 12,Bukayo Saka,94,MID,Arsenal,,5.1
 13,Declan Rice,74,MID,Arsenal,,10.3
 14,Eberechi Eze,62,MID,Arsenal,,6.61
@@ -25,7 +25,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 25,Viktor Gyökeres,69,FWD,Arsenal,,4.28
 26,Kai Havertz,74,FWD,Arsenal,,9.78
 27,Gabriel Fernando de Jesus,59,FWD,Arsenal,,0.0
-31,Ezri Konsa Ngoyo,48,DEF,Arsenal,,11.32
+31,Ezri Konsa Ngoyo,47,DEF,Arsenal,,11.32
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,8.93
 557,Christos Tzolis,60,MID,Arsenal,,5.07
 29,Marco Bizot,45,GKP,Aston Villa,,3.77
@@ -46,7 +46,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 48,Amadou Onana,49,MID,Aston Villa,,0.0
 49,Samuel Iling-Junior,50,MID,Aston Villa,,0.0
 50,Bradley Burrowes,43,MID,Aston Villa,,0.0
-51,George Hemmings,43,MID,Aston Villa,,7.57
+51,George Hemmings,42,MID,Aston Villa,,7.57
 52,Alysson Edward Franco da Rocha dos Santos,50,MID,Aston Villa,,10.37
 53,Johan Manzambi,63,MID,Aston Villa,,11.73
 54,Joao Gomes,55,MID,Aston Villa,,11.55
@@ -123,8 +123,8 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 657,Gustavo Nunes Fernandes Gomes,45,MID,Brentford,,0.0
 660,Benjamin Fredrick,40,DEF,Brentford,,0.0
 661,Ellery Balcombe,40,GKP,Brentford,,0.0
-109,Bart Verbruggen,48,GKP,Brighton,,19.54
-111,Jason Steele,39,GKP,Brighton,,0.0
+109,Bart Verbruggen,49,GKP,Brighton,,19.54
+111,Jason Steele,38,GKP,Brighton,,0.0
 113,Ferdi Kadıoğlu,43,DEF,Brighton,,14.09
 114,Olivier Boscagli,45,DEF,Brighton,,13.71
 115,Maxim De Cuyper,57,DEF,Brighton,,17.95
@@ -136,7 +136,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 121,Mitoma Kaoru,59,MID,Brighton,,0.0
 122,Yankuba Minteh,58,MID,Brighton,,1.92
 123,Jack Hinshelwood,58,MID,Brighton,,4.34
-124,Pascal Groß,64,MID,Brighton,,19.37
+124,Pascal Groß,63,MID,Brighton,,19.37
 125,Georginio Rutter,52,FWD,Brighton,,5.41
 126,Matt O'Riley,54,MID,Brighton,,0.18
 127,Diego Gómez Amarilla,51,MID,Brighton,,17.4
@@ -148,10 +148,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 134,Nehemiah Oriola,43,MID,Brighton,,0.0
 135,Zadok Yohanna,47,MID,Brighton,,0.0
 137,Stefanos Tzimas,54,FWD,Brighton,,0.0
-138,Charalampos Kostoulas,55,FWD,Brighton,,13.84
+138,Charalampos Kostoulas,54,FWD,Brighton,,13.84
 139,Evan Ferguson,49,FWD,Brighton,,0.0
 328,Pascal Struijk,49,DEF,Brighton,,5.39
-504,Luka Vušković,54,DEF,Brighton,,19.23
+504,Luka Vušković,55,DEF,Brighton,,19.23
 594,Promise David,59,FWD,Brighton,,0.14
 600,Ibrahim Osman,49,MID,Brighton,,1.2
 605,Malick Yalcouyé,43,MID,Brighton,,7.67
@@ -289,7 +289,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 244,Harrison Armstrong,50,MID,Everton,,17.66
 245,Tyler Dibling,53,MID,Everton,,4.15
 246,Merlin Röhl,49,MID,Everton,,15.05
-247,Hayden Hackney,53,MID,Everton,,8.63
+247,Hayden Hackney,52,MID,Everton,,8.63
 248,Norberto Bercique Gomes Betuncal,54,FWD,Everton,,1.92
 249,Thierno Barry,57,FWD,Everton,,18.16
 649,Ainsley Maitland-Niles,44,DEF,Everton,,4.64
@@ -353,7 +353,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 298,Enis Destan,45,FWD,Hull City,,0.0
 299,Mason Burstow,45,FWD,Hull City,,0.0
 340,Joe Gelhardt,50,MID,Hull City,,2.92
-556,Matt Targett,39,DEF,Hull City,,0.07
+556,Matt Targett,38,DEF,Hull City,,0.07
 563,Hidemasa Morita,49,MID,Hull City,,1.7
 572,Konstantinos Tzolakis,47,GKP,Hull City,,20.44
 574,Jens Hjertø-Dahl,47,MID,Hull City,,1.1
@@ -389,13 +389,13 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 317,George Hirst,50,FWD,Ipswich Town,,0.0
 318,Jaden Philogene,54,MID,Ipswich Town,,7.43
 319,Sam Szmodics,50,MID,Ipswich Town,,0.0
-320,Chuba Akpom,50,FWD,Ipswich Town,,6.87
+320,Chuba Akpom,49,FWD,Ipswich Town,,6.87
 321,Sindre Walle Egeli,43,FWD,Ipswich Town,,0.24
 322,Ali Al-Hamadi,50,FWD,Ipswich Town,,0.0
 323,Kasey McAteer,43,MID,Ipswich Town,,0.21
 324,Anis Mehmeti,47,MID,Ipswich Town,,0.0
 554,Kayne van Oevelen,45,GKP,Ipswich Town,,0.0
-562,Daizen Maeda,52,MID,Ipswich Town,,15.33
+562,Daizen Maeda,51,MID,Ipswich Town,,15.33
 564,Kjell Scherpen,44,GKP,Ipswich Town,,6.74
 571,Florentino Ibrain Morris Luís,48,MID,Ipswich Town,,11.21
 591,Julio Enciso,55,MID,Ipswich Town,,24.73
@@ -469,10 +469,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 382,Jayden Danns,45,FWD,Liverpool,,0.0
 383,Harvey Elliott,54,MID,Liverpool,,0.0
 579,Ronald Araujo,55,DEF,Liverpool,,11.81
-627,Bradley Barcola,81,MID,Liverpool,,8.13
+627,Bradley Barcola,80,MID,Liverpool,,8.13
 678,Luke Chambers,40,DEF,Liverpool,,0.0
 155,Enzo Fernández,68,MID,Manchester City,,12.73
-237,Iliman Ndiaye,57,MID,Manchester City,,18.0
+237,Iliman Ndiaye,56,MID,Manchester City,,18.0
 384,Gianluigi Donnarumma,54,GKP,Manchester City,,18.13
 386,Marcus Bettinelli,44,GKP,Manchester City,,0.0
 387,Nico O'Reilly,62,DEF,Manchester City,,6.76
@@ -488,7 +488,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 397,Antoine Semenyo,81,MID,Manchester City,,10.09
 398,Phil Foden,68,MID,Manchester City,,5.95
 399,Rayan Cherki,75,MID,Manchester City,,8.84
-400,Jérémy Doku,75,MID,Manchester City,,8.33
+400,Jérémy Doku,74,MID,Manchester City,,8.33
 402,Rodrigo 'Rodri' Hernandez Cascante,65,MID,Manchester City,,0.0
 404,Tijjani Reijnders,60,MID,Manchester City,,0.0
 406,Mateo Kovačić,53,MID,Manchester City,,1.48
@@ -523,8 +523,8 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 424,Harry Amass,39,DEF,Manchester United,,0.0
 425,Tyler Fredricson,40,DEF,Manchester United,,0.0
 426,Bruno Borges Fernandes,116,MID,Manchester United,,25.65
-427,Bryan Mbeumo,77,MID,Manchester United,,23.18
-428,Matheus Santos Carneiro da Cunha,77,MID,Manchester United,,18.5
+427,Bryan Mbeumo,76,MID,Manchester United,,23.18
+428,Matheus Santos Carneiro da Cunha,78,MID,Manchester United,,18.5
 429,Marcus Rashford,68,MID,Manchester United,,4.5
 430,Mason Mount,54,MID,Manchester United,,7.36
 431,Amad Diallo,57,MID,Manchester United,,11.72
