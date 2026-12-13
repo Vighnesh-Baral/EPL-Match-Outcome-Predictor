@@ -142,7 +142,7 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 15,1,Fulham,Brentford,Completed,2026-12-12,15:00,0.0,2.0,fpl,145
 15,2,Ipswich Town,Newcastle United,Completed,2026-12-12,15:00,0.0,3.0,fpl,147
 15,3,Liverpool,Leeds United,Completed,2026-12-12,15:00,0.0,0.0,fpl,148
-15,4,Manchester City,Chelsea,Live,2026-12-12,17:30,,,fpl,149
+15,4,Manchester City,Chelsea,Completed,2026-12-12,17:30,3.0,3.0,fpl,149
 15,5,Arsenal,Bournemouth,Scheduled,2026-12-13,14:00,,,fpl,141
 15,6,Brighton,Everton,Scheduled,2026-12-13,14:00,,,fpl,142
 15,7,Sunderland,Nottingham Forest,Scheduled,2026-12-13,14:00,,,fpl,150
