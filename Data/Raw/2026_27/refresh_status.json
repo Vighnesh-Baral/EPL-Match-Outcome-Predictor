@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "overall": "ok",
-  "last_attempt_at": "2026-12-14T19:16:49+00:00",
-  "last_success_at": "2026-12-14T19:16:49+00:00",
+  "last_attempt_at": "2026-12-15T15:25:58+00:00",
+  "last_success_at": "2026-12-15T15:25:58+00:00",
   "messages": [
     "Some clubs have unusually thin outfield squads.",
     "Cross-check vs OpenFootball: 60 results compared, 0 conflicts."
@@ -10,47 +10,47 @@
   "sources": {
     "fpl_fixtures": {
       "status": "ok",
-      "fetched_at": "2026-12-14T19:16:50+00:00",
-      "source_data_through": "2026-12-13",
+      "fetched_at": "2026-12-15T15:25:59+00:00",
+      "source_data_through": "2026-12-14",
       "source_updated_at": null,
       "records": 380,
-      "last_success_at": "2026-12-14T19:16:50+00:00",
+      "last_success_at": "2026-12-15T15:25:59+00:00",
       "error": null,
       "url": "https://fantasy.premierleague.com/api/fixtures/",
-      "note": "149 finished of 380"
+      "note": "150 finished of 380"
     },
     "fpl_players": {
       "status": "ok",
-      "fetched_at": "2026-12-14T19:16:50+00:00",
+      "fetched_at": "2026-12-15T15:25:59+00:00",
       "source_data_through": null,
       "source_updated_at": null,
       "records": 683,
-      "last_success_at": "2026-12-14T19:16:50+00:00",
+      "last_success_at": "2026-12-15T15:25:59+00:00",
       "error": null,
       "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "note": "Squads, positions, season totals"
     },
     "openfootball": {
       "status": "ok",
-      "fetched_at": "2026-12-14T19:16:49+00:00",
+      "fetched_at": "2026-12-15T15:25:59+00:00",
       "source_data_through": "2026-10-12",
       "source_updated_at": null,
       "records": 380,
-      "last_success_at": "2026-12-14T19:16:49+00:00",
+      "last_success_at": "2026-12-15T15:25:59+00:00",
       "error": null,
       "url": "https://raw.githubusercontent.com/openfootball/england/master/2026-27/1-premierleague.txt",
       "note": "60 results published; schedule complete"
     },
     "standings": {
       "status": "ok",
-      "fetched_at": "2026-12-14T19:16:49+00:00",
-      "source_data_through": "2026-12-13",
+      "fetched_at": "2026-12-15T15:25:58+00:00",
+      "source_data_through": "2026-12-14",
       "source_updated_at": null,
       "records": 20,
-      "last_success_at": "2026-12-14T19:16:49+00:00",
+      "last_success_at": "2026-12-15T15:25:58+00:00",
       "error": null,
       "url": null,
-      "note": "Derived from 149 finished fixtures; matchday 14 complete"
+      "note": "Derived from 150 finished fixtures; matchday 15 complete"
     }
   },
   "committed_files": [

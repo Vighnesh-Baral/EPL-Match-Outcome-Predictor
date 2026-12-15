@@ -148,7 +148,7 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 15,7,Sunderland,Nottingham Forest,Completed,2026-12-13,14:00,2.0,2.0,fpl,150
 15,8,Coventry City,Aston Villa,Completed,2026-12-13,16:30,0.0,6.0,fpl,143
 15,9,Crystal Palace,Manchester United,Completed,2026-12-13,19:00,2.0,1.0,fpl,144
-15,10,Hull City,Tottenham Hotspur,Scheduled,2026-12-14,20:00,,,fpl,146
+15,10,Hull City,Tottenham Hotspur,Completed,2026-12-14,20:00,2.0,0.0,fpl,146
 16,1,Brentford,Newcastle United,Scheduled,2026-12-19,12:30,,,fpl,153
 16,2,Bournemouth,Coventry City,Scheduled,2026-12-19,15:00,,,fpl,152
 16,3,Leeds United,Fulham,Scheduled,2026-12-19,15:00,,,fpl,156
