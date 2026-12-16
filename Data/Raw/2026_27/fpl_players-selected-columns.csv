@@ -431,7 +431,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 598,Nico Elvedi,45,DEF,Leeds United,,15.33
 603,Jayden Lienou,40,DEF,Leeds United,,0.0
 604,Alfie Cresswell,44,MID,Leeds United,,0.0
-625,Alex Cairns,40,GKP,Leeds United,,0.0
+625,Alex Cairns,39,GKP,Leeds United,,0.0
 629,Michael Zetterer,40,GKP,Leeds United,,0.0
 641,Melvin Bard,45,DEF,Leeds United,,1.88
 648,Jean-Mattéo Bahoya,48,MID,Leeds United,,0.82
@@ -440,7 +440,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 352,Freddie Woodman,39,GKP,Liverpool,,0.0
 353,Armin Pecsi,40,GKP,Liverpool,,0.0
 354,Vitezslav Jaros,40,GKP,Liverpool,,0.0
-355,Harvey Davies,40,GKP,Liverpool,,0.0
+355,Harvey Davies,39,GKP,Liverpool,,0.0
 356,Virgil van Dijk,65,DEF,Liverpool,,18.02
 357,Jeremie Frimpong,51,DEF,Liverpool,,5.66
 358,Milos Kerkez,52,DEF,Liverpool,,18.05
