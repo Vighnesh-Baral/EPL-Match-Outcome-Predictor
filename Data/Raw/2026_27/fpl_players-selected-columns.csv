@@ -13,7 +13,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 12,Bukayo Saka,94,MID,Arsenal,,5.1
 13,Declan Rice,74,MID,Arsenal,,12.02
 14,Eberechi Eze,62,MID,Arsenal,,6.76
-15,Martin Ødegaard,66,MID,Arsenal,,12.78
+15,Martin Ødegaard,67,MID,Arsenal,,12.78
 16,Noni Madueke,62,MID,Arsenal,,10.06
 17,Mikel Merino Zazón,56,MID,Arsenal,,5.04
 18,Gabriel Martinelli Silva,63,MID,Arsenal,,0.0
@@ -292,7 +292,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 247,Hayden Hackney,52,MID,Everton,,10.57
 248,Norberto Bercique Gomes Betuncal,54,FWD,Everton,,1.92
 249,Thierno Barry,57,FWD,Everton,,20.1
-649,Ainsley Maitland-Niles,44,DEF,Everton,,4.64
+649,Ainsley Maitland-Niles,43,DEF,Everton,,4.64
 654,Braiden Graham,44,MID,Everton,,0.0
 676,George Pickford,40,GKP,Everton,,0.0
 250,Bernd Leno,45,GKP,Fulham,,22.46
@@ -385,10 +385,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 312,Jack Taylor,44,MID,Ipswich Town,,0.0
 313,Jack Clarke,52,MID,Ipswich Town,,7.92
 314,Chiedozie Ogbene,49,MID,Ipswich Town,,0.0
-315,Abdul Fatawu,54,MID,Ipswich Town,,18.03
+315,Abdul Fatawu,53,MID,Ipswich Town,,18.03
 316,Emersonn Correia da Silva,53,FWD,Ipswich Town,,16.47
 317,George Hirst,50,FWD,Ipswich Town,,0.0
-318,Jaden Philogene,54,MID,Ipswich Town,,7.43
+318,Jaden Philogene,53,MID,Ipswich Town,,7.43
 319,Sam Szmodics,50,MID,Ipswich Town,,0.0
 320,Chuba Akpom,49,FWD,Ipswich Town,,6.87
 321,Sindre Walle Egeli,43,FWD,Ipswich Town,,0.24
