@@ -243,7 +243,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 205,Borna Sosa,45,DEF,Crystal Palace,,0.0
 206,Chadi Riad Dnanou,43,DEF,Crystal Palace,,0.98
 207,Oscar Mingueza,42,DEF,Crystal Palace,,8.22
-208,Ismaïla Sarr,62,MID,Crystal Palace,,0.18
+208,Ismaïla Sarr,61,MID,Crystal Palace,,0.18
 210,Adam Wharton,53,MID,Crystal Palace,,30.63
 211,Yéremy Pino Santos,55,MID,Crystal Palace,,21.54
 212,Will Hughes,42,MID,Crystal Palace,,3.07
@@ -375,7 +375,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 302,David Button,39,GKP,Ipswich Town,,0.0
 303,Cédric Kipré,38,DEF,Ipswich Town,,0.36
 304,Dara O'Shea,39,DEF,Ipswich Town,,28.69
-305,Leif Davis,40,DEF,Ipswich Town,,28.69
+305,Leif Davis,39,DEF,Ipswich Town,,28.69
 306,Jacob Greaves,38,DEF,Ipswich Town,,12.25
 307,Ben Johnson,40,DEF,Ipswich Town,,0.0
 308,Darnell Furlong,39,DEF,Ipswich Town,,3.51
