@@ -153,7 +153,7 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 16,2,Bournemouth,Coventry City,Completed,2026-12-19,15:00,1.0,1.0,fpl,152
 16,3,Leeds United,Fulham,Completed,2026-12-19,15:00,3.0,0.0,fpl,156
 16,4,Manchester City,Hull City,Completed,2026-12-19,15:00,2.0,1.0,fpl,158
-16,5,Liverpool,Tottenham Hotspur,Live,2026-12-19,17:30,,,fpl,157
+16,5,Liverpool,Tottenham Hotspur,Completed,2026-12-19,17:30,2.0,1.0,fpl,157
 16,6,Brighton,Ipswich Town,Scheduled,2026-12-20,14:00,,,fpl,154
 16,7,Nottingham Forest,Everton,Scheduled,2026-12-20,14:00,,,fpl,159
 16,8,Sunderland,Crystal Palace,Scheduled,2026-12-20,14:00,,,fpl,160
