@@ -94,32 +94,32 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 573,Juanlu Sánchez,43,DEF,Bournemouth,,0.0
 608,Daniel Jebbison,49,FWD,Bournemouth,,0.61
 615,Michele Di Gregorio,45,GKP,Bournemouth,,0.0
-82,Caoimhín Kelleher,50,GKP,Brentford,,24.69
-83,Hákon Rafn Valdimarsson,44,GKP,Brentford,,0.0
+82,Caoimhín Kelleher,50,GKP,Brentford,,24.77
+83,Hákon Rafn Valdimarsson,44,GKP,Brentford,,1.26
 84,Nathan Collins,54,DEF,Brentford,,2.81
-85,Sepp van den Berg,49,DEF,Brentford,,15.6
-86,Keane Lewis-Potter,56,MID,Brentford,,21.51
-87,Kristoffer Ajer,47,DEF,Brentford,,22.67
-88,Michael Kayode,45,DEF,Brentford,,21.61
+85,Sepp van den Berg,49,DEF,Brentford,,16.94
+86,Keane Lewis-Potter,56,MID,Brentford,,22.27
+87,Kristoffer Ajer,47,DEF,Brentford,,24.01
+88,Michael Kayode,45,DEF,Brentford,,22.95
 89,Rico Henry,43,DEF,Brentford,,0.0
 90,Aaron Hickey,44,DEF,Brentford,,6.4
 92,Kim Ji-soo,44,DEF,Brentford,,0.0
 93,Jannik Schuster,43,DEF,Brentford,,5.81
-94,Kevin Schade,58,MID,Brentford,,18.2
-95,Dango Ouattara,63,MID,Brentford,,15.66
-96,Mikkel Damsgaard,52,MID,Brentford,,12.43
-97,Mathias Jensen,54,MID,Brentford,,6.55
-98,Vitaly Janelt,50,MID,Brentford,,22.89
+94,Kevin Schade,58,MID,Brentford,,18.78
+95,Dango Ouattara,63,MID,Brentford,,16.42
+96,Mikkel Damsgaard,52,MID,Brentford,,12.51
+97,Mathias Jensen,54,MID,Brentford,,6.83
+98,Vitaly Janelt,50,MID,Brentford,,24.23
 99,Antoni Milambo,50,MID,Brentford,,0.0
 100,Fábio Freitas Gouveia Carvalho,50,MID,Brentford,,1.24
-102,Yehor Yarmoliuk,46,MID,Brentford,,9.37
+102,Yehor Yarmoliuk,46,MID,Brentford,,9.95
 103,Josh Dasilva,48,MID,Brentford,,0.0
-105,Jaidon Anthony,59,MID,Brentford,,17.36
-106,Igor Thiago Nascimento Rodrigues,78,FWD,Brentford,,17.26
+105,Jaidon Anthony,59,MID,Brentford,,18.7
+106,Igor Thiago Nascimento Rodrigues,78,FWD,Brentford,,18.32
 107,Kaye Furo,44,FWD,Brentford,,0.0
 108,Callum Wilson,53,FWD,Brentford,,2.5
-565,Mamadou Sangaré,52,MID,Brentford,,18.79
-620,El Hadji Malick Diouf,44,DEF,Brentford,,5.31
+565,Mamadou Sangaré,52,MID,Brentford,,19.55
+620,El Hadji Malick Diouf,44,DEF,Brentford,,5.89
 657,Gustavo Nunes Fernandes Gomes,45,MID,Brentford,,0.0
 660,Benjamin Fredrick,40,DEF,Brentford,,0.0
 661,Ellery Balcombe,40,GKP,Brentford,,0.0
@@ -541,35 +541,35 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 440,Joshua Zirkzee,53,FWD,Manchester United,,8.24
 441,Chido Obi,45,FWD,Manchester United,,0.0
 683,Daniel Armer,40,DEF,Manchester United,,0.0
-405,Nico González Iglesias,55,MID,Newcastle United,,11.02
+405,Nico González Iglesias,55,MID,Newcastle United,,12.37
 442,Nick Pope,48,GKP,Newcastle United,,0.0
 443,Mark Gillespie,44,GKP,Newcastle United,,0.0
 444,Ewen Jaouen,44,GKP,Newcastle United,,0.0
-445,Malick Thiaw,49,DEF,Newcastle United,,19.25
+445,Malick Thiaw,49,DEF,Newcastle United,,20.76
 446,Fabian Schär,48,DEF,Newcastle United,,5.88
-447,Sven Botman,50,DEF,Newcastle United,,12.24
-448,Dan Burn,48,DEF,Newcastle United,,11.09
-449,Lewis Hall,52,DEF,Newcastle United,,23.19
+447,Sven Botman,50,DEF,Newcastle United,,12.82
+448,Dan Burn,48,DEF,Newcastle United,,12.02
+449,Lewis Hall,52,DEF,Newcastle United,,24.7
 450,Tino Livramento,48,DEF,Newcastle United,,1.7
 451,Alex Murphy,40,DEF,Newcastle United,,0.0
-453,Harvey Barnes,65,MID,Newcastle United,,22.54
-454,Anthony Elanga,60,MID,Newcastle United,,10.95
-456,Jacob Ramsey,48,MID,Newcastle United,,6.33
-457,Jacob Murphy,59,MID,Newcastle United,,11.47
-458,Joelinton Cássio Apolinário de Lira,54,MID,Newcastle United,,5.81
-459,Lewis Miley,55,MID,Newcastle United,,17.36
-460,Joe Willock,50,MID,Newcastle United,,15.88
+453,Harvey Barnes,65,MID,Newcastle United,,24.05
+454,Anthony Elanga,60,MID,Newcastle United,,11.11
+456,Jacob Ramsey,48,MID,Newcastle United,,7.84
+457,Jacob Murphy,59,MID,Newcastle United,,12.82
+458,Joelinton Cássio Apolinário de Lira,54,MID,Newcastle United,,6.74
+459,Lewis Miley,55,MID,Newcastle United,,18.87
+460,Joe Willock,50,MID,Newcastle United,,16.46
 461,Bazoumana Touré,56,MID,Newcastle United,,2.16
 462,Sean Steur,46,MID,Newcastle United,,6.19
 463,Nick Woltemade,59,FWD,Newcastle United,,0.38
-464,Yoane Wissa,57,FWD,Newcastle United,,12.31
+464,Yoane Wissa,57,FWD,Newcastle United,,12.47
 465,William Osula,58,FWD,Newcastle United,,11.86
 466,Sean Neave,45,FWD,Newcastle United,,0.0
-559,Aladji Bamba,47,MID,Newcastle United,,2.19
-567,Lukás Hornícek,50,GKP,Newcastle United,,23.23
+559,Aladji Bamba,47,MID,Newcastle United,,2.35
+567,Lukás Hornícek,50,GKP,Newcastle United,,24.74
 593,Amar Dedic,43,DEF,Newcastle United,,16.22
 609,Leo Shahar,40,DEF,Newcastle United,,0.0
-634,Matias Fernandez-Pardo,58,FWD,Newcastle United,,6.03
+634,Matias Fernandez-Pardo,58,FWD,Newcastle United,,7.38
 659,Mason Miley,45,MID,Newcastle United,,0.0
 663,Miodrag Pivas,40,DEF,Newcastle United,,0.0
 664,Vakhtang Salia,45,FWD,Newcastle United,,0.0
