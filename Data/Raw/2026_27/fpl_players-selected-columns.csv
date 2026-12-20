@@ -435,7 +435,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 629,Michael Zetterer,40,GKP,Leeds United,,0.0
 641,Melvin Bard,45,DEF,Leeds United,,1.95
 648,Jean-Mattéo Bahoya,48,MID,Leeds United,,0.82
-350,Alisson Becker,55,GKP,Liverpool,,20.65
+350,Alisson Becker,55,GKP,Liverpool,,20.52
 351,Giorgi Mamardashvili,48,GKP,Liverpool,,0.0
 352,Freddie Woodman,39,GKP,Liverpool,,0.0
 353,Armin Pecsi,40,GKP,Liverpool,,0.0
@@ -443,34 +443,34 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 355,Harvey Davies,39,GKP,Liverpool,,0.0
 356,Virgil van Dijk,64,DEF,Liverpool,,18.02
 357,Jeremie Frimpong,51,DEF,Liverpool,,6.15
-358,Milos Kerkez,52,DEF,Liverpool,,19.52
+358,Milos Kerkez,52,DEF,Liverpool,,19.39
 359,Joe Gomez,49,DEF,Liverpool,,2.77
 360,Conor Bradley,49,DEF,Liverpool,,0.0
 361,Wellity Lucky,39,DEF,Liverpool,,0.0
-362,Jeremy Jacquet,53,DEF,Liverpool,,19.85
+362,Jeremy Jacquet,53,DEF,Liverpool,,19.72
 363,Giovanni Leoni,39,DEF,Liverpool,,0.0
 364,Kostas Tsimikas,48,DEF,Liverpool,,1.14
 365,Calvin Ramsay,40,DEF,Liverpool,,0.0
-366,Florian Wirtz,81,MID,Liverpool,,18.09
-367,Cody Gakpo,70,MID,Liverpool,,11.17
-368,Dominik Szoboszlai,69,MID,Liverpool,,14.28
+366,Florian Wirtz,81,MID,Liverpool,,17.96
+367,Cody Gakpo,70,MID,Liverpool,,11.04
+368,Dominik Szoboszlai,69,MID,Liverpool,,14.15
 369,Rio Ngumoha,57,MID,Liverpool,,5.45
 370,Federico Chiesa,53,MID,Liverpool,,0.19
 371,Ryan Gravenberch,58,MID,Liverpool,,3.76
-372,Alexis Mac Allister,54,MID,Liverpool,,15.5
+372,Alexis Mac Allister,54,MID,Liverpool,,15.37
 373,Curtis Jones,55,MID,Liverpool,,0.0
 374,Endo Wataru,48,MID,Liverpool,,0.0
-375,Trey Nyoni,48,MID,Liverpool,,10.3
+375,Trey Nyoni,48,MID,Liverpool,,10.17
 376,Stefan Bajčetić Maquieira,50,MID,Liverpool,,0.0
 377,Victor Munoz,64,MID,Liverpool,,13.52
 378,James McConnell,43,MID,Liverpool,,0.0
-379,Alexander Isak,92,FWD,Liverpool,,15.42
+379,Alexander Isak,92,FWD,Liverpool,,15.29
 380,Hugo Ekitiké,74,FWD,Liverpool,,0.0
 381,Lewis Koumas,49,MID,Liverpool,,4.77
 382,Jayden Danns,45,FWD,Liverpool,,0.0
 383,Harvey Elliott,54,MID,Liverpool,,0.0
-579,Ronald Araujo,55,DEF,Liverpool,,14.44
-627,Bradley Barcola,80,MID,Liverpool,,9.43
+579,Ronald Araujo,55,DEF,Liverpool,,14.31
+627,Bradley Barcola,80,MID,Liverpool,,9.3
 678,Luke Chambers,40,DEF,Liverpool,,0.0
 682,Talla Ndiaye,40,DEF,Liverpool,,0.0
 155,Enzo Fernández,68,MID,Manchester City,,14.31
@@ -607,20 +607,20 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 581,Ousmane Diomande,53,DEF,Nottingham Forest,,10.79
 590,Steven Benda,45,GKP,Nottingham Forest,,0.0
 679,Grady McDonnell,45,MID,Nottingham Forest,,0.0
-112,Jan Paul van Hecke,52,DEF,Tottenham Hotspur,,16.31
+112,Jan Paul van Hecke,52,DEF,Tottenham Hotspur,,16.26
 147,Tosin Adarabioyo,43,DEF,Tottenham Hotspur,,1.73
 401,Omar Marmoush,70,FWD,Tottenham Hotspur,,8.61
 403,Sávio Moreira de Oliveira,64,MID,Tottenham Hotspur,,3.69
-455,Sandro Tonali,52,MID,Tottenham Hotspur,,16.04
+455,Sandro Tonali,52,MID,Tottenham Hotspur,,15.99
 494,Guglielmo Vicario,45,GKP,Tottenham Hotspur,,0.0
 495,Brandon Austin,40,GKP,Tottenham Hotspur,,0.0
-496,Antonín Kinský,45,GKP,Tottenham Hotspur,,17.94
+496,Antonín Kinský,45,GKP,Tottenham Hotspur,,17.89
 497,Martin Dubravka,38,GKP,Tottenham Hotspur,,0.0
 498,Marcos Senesi Barón,56,DEF,Tottenham Hotspur,,5.35
-499,Pedro Porro Sauceda,53,DEF,Tottenham Hotspur,,8.12
+499,Pedro Porro Sauceda,53,DEF,Tottenham Hotspur,,8.07
 500,Cristian Romero,50,DEF,Tottenham Hotspur,,0.0
-502,Andrew Robertson,43,DEF,Tottenham Hotspur,,14.42
-503,Micky van de Ven,50,DEF,Tottenham Hotspur,,13.25
+502,Andrew Robertson,43,DEF,Tottenham Hotspur,,14.38
+503,Micky van de Ven,50,DEF,Tottenham Hotspur,,13.2
 505,Djed Spence,45,DEF,Tottenham Hotspur,,0.0
 506,Destiny Udogie,44,DEF,Tottenham Hotspur,,3.17
 507,Ashley Phillips,45,DEF,Tottenham Hotspur,,0.0
@@ -628,10 +628,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 509,Jun'ai Byfield,40,DEF,Tottenham Hotspur,,0.0
 510,James Rowswell,39,DEF,Tottenham Hotspur,,0.0
 511,João Victor de Souza Menezes,40,DEF,Tottenham Hotspur,,0.0
-512,Mohammed Kudus,64,MID,Tottenham Hotspur,,10.16
+512,Mohammed Kudus,64,MID,Tottenham Hotspur,,10.11
 513,Xavi Simons,59,MID,Tottenham Hotspur,,0.0
-514,Mathys Tel,56,MID,Tottenham Hotspur,,8.03
-515,James Maddison,62,MID,Tottenham Hotspur,,6.73
+514,Mathys Tel,56,MID,Tottenham Hotspur,,7.99
+515,James Maddison,62,MID,Tottenham Hotspur,,6.68
 516,Rodrigo Bentancur,54,MID,Tottenham Hotspur,,9.48
 517,Wilson Odobert,55,MID,Tottenham Hotspur,,0.0
 518,Pape Matar Sarr,49,MID,Tottenham Hotspur,,0.0
@@ -641,8 +641,8 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 522,Archie Gray,49,MID,Tottenham Hotspur,,13.0
 523,Mikey Moore,50,MID,Tottenham Hotspur,,3.26
 524,Callum Olusesi,43,MID,Tottenham Hotspur,,0.0
-525,Mateus Fernandes,55,MID,Tottenham Hotspur,,9.75
-526,Dominic Solanke-Mitchell,58,FWD,Tottenham Hotspur,,11.21
+525,Mateus Fernandes,55,MID,Tottenham Hotspur,,9.7
+526,Dominic Solanke-Mitchell,58,FWD,Tottenham Hotspur,,11.16
 527,Richarlison de Andrade,59,FWD,Tottenham Hotspur,,3.02
 528,Dane Scarlett,45,FWD,Tottenham Hotspur,,0.0
 578,Mykhailo Mudryk,52,MID,Tottenham Hotspur,,0.16
