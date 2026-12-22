@@ -158,7 +158,7 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 16,7,Nottingham Forest,Everton,Completed,2026-12-20,14:00,2.0,1.0,fpl,159
 16,8,Sunderland,Crystal Palace,Completed,2026-12-20,14:00,2.0,2.0,fpl,160
 16,9,Arsenal,Manchester United,Completed,2026-12-20,16:30,3.0,2.0,fpl,151
-16,10,Chelsea,Aston Villa,Scheduled,2026-12-21,20:00,,,fpl,155
+16,10,Chelsea,Aston Villa,Completed,2026-12-21,20:00,0.0,2.0,fpl,155
 17,1,Aston Villa,Leeds United,Scheduled,2026-12-26,12:30,,,fpl,161
 17,2,Everton,Sunderland,Scheduled,2026-12-26,15:00,,,fpl,164
 17,3,Fulham,Brighton,Scheduled,2026-12-26,15:00,,,fpl,165
