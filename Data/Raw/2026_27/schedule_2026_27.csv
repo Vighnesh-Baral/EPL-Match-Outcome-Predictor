@@ -229,46 +229,46 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 23,8,Tottenham Hotspur,Sunderland,Scheduled,2027-01-31,14:00,,,fpl,230
 23,9,Manchester City,Arsenal,Scheduled,2027-01-31,16:30,,,fpl,228
 23,10,Brentford,Manchester United,Scheduled,2027-02-01,20:00,,,fpl,223
-24,1,Arsenal,Liverpool,Scheduled,2027-02-06,15:00,,,fpl,231
-24,2,Brighton,Hull City,Scheduled,2027-02-06,15:00,,,fpl,232
-24,3,Crystal Palace,Coventry City,Scheduled,2027-02-06,15:00,,,fpl,233
-24,4,Everton,Newcastle United,Scheduled,2027-02-06,15:00,,,fpl,234
-24,5,Fulham,Manchester City,Scheduled,2027-02-06,15:00,,,fpl,235
-24,6,Ipswich Town,Tottenham Hotspur,Scheduled,2027-02-06,15:00,,,fpl,236
-24,7,Leeds United,Bournemouth,Scheduled,2027-02-06,15:00,,,fpl,237
-24,8,Manchester United,Chelsea,Scheduled,2027-02-06,15:00,,,fpl,238
-24,9,Nottingham Forest,Brentford,Scheduled,2027-02-06,15:00,,,fpl,239
-24,10,Sunderland,Aston Villa,Scheduled,2027-02-06,15:00,,,fpl,240
-25,1,Aston Villa,Bournemouth,Scheduled,2027-02-10,20:00,,,fpl,241
-25,2,Coventry City,Liverpool,Scheduled,2027-02-10,20:00,,,fpl,242
-25,3,Crystal Palace,Brentford,Scheduled,2027-02-10,20:00,,,fpl,243
-25,4,Everton,Leeds United,Scheduled,2027-02-10,20:00,,,fpl,244
-25,5,Fulham,Nottingham Forest,Scheduled,2027-02-10,20:00,,,fpl,245
-25,6,Hull City,Sunderland,Scheduled,2027-02-10,20:00,,,fpl,246
-25,7,Ipswich Town,Arsenal,Scheduled,2027-02-10,20:00,,,fpl,247
-25,8,Manchester United,Brighton,Scheduled,2027-02-10,20:00,,,fpl,248
-25,9,Newcastle United,Chelsea,Scheduled,2027-02-10,20:00,,,fpl,249
-25,10,Tottenham Hotspur,Manchester City,Scheduled,2027-02-10,20:00,,,fpl,250
-26,1,Arsenal,Fulham,Scheduled,2027-02-20,15:00,,,fpl,251
+24,1,Leeds United,Bournemouth,Scheduled,2027-02-05,20:00,,,fpl,237
+24,2,Ipswich Town,Tottenham Hotspur,Scheduled,2027-02-06,12:30,,,fpl,236
+24,3,Brighton,Hull City,Scheduled,2027-02-06,15:00,,,fpl,232
+24,4,Crystal Palace,Coventry City,Scheduled,2027-02-06,15:00,,,fpl,233
+24,5,Nottingham Forest,Brentford,Scheduled,2027-02-06,15:00,,,fpl,239
+24,6,Sunderland,Aston Villa,Scheduled,2027-02-06,15:00,,,fpl,240
+24,7,Manchester United,Chelsea,Scheduled,2027-02-06,17:30,,,fpl,238
+24,8,Everton,Newcastle United,Scheduled,2027-02-07,14:00,,,fpl,234
+24,9,Fulham,Manchester City,Scheduled,2027-02-07,14:00,,,fpl,235
+24,10,Arsenal,Liverpool,Scheduled,2027-02-07,16:30,,,fpl,231
+25,1,Aston Villa,Bournemouth,Scheduled,2027-02-09,19:30,,,fpl,241
+25,2,Crystal Palace,Brentford,Scheduled,2027-02-09,19:30,,,fpl,243
+25,3,Hull City,Sunderland,Scheduled,2027-02-09,19:30,,,fpl,246
+25,4,Manchester United,Brighton,Scheduled,2027-02-09,20:15,,,fpl,248
+25,5,Coventry City,Liverpool,Scheduled,2027-02-10,19:30,,,fpl,242
+25,6,Everton,Leeds United,Scheduled,2027-02-10,19:30,,,fpl,244
+25,7,Fulham,Nottingham Forest,Scheduled,2027-02-10,19:30,,,fpl,245
+25,8,Newcastle United,Chelsea,Scheduled,2027-02-10,19:30,,,fpl,249
+25,9,Tottenham Hotspur,Manchester City,Scheduled,2027-02-10,20:15,,,fpl,250
+25,10,Ipswich Town,Arsenal,Scheduled,2027-02-11,20:00,,,fpl,247
+26,1,Arsenal,Fulham,Scheduled,2027-02-20,12:30,,,fpl,251
 26,2,Bournemouth,Crystal Palace,Scheduled,2027-02-20,15:00,,,fpl,252
 26,3,Brentford,Coventry City,Scheduled,2027-02-20,15:00,,,fpl,253
-26,4,Brighton,Tottenham Hotspur,Scheduled,2027-02-20,15:00,,,fpl,254
-26,5,Chelsea,Ipswich Town,Scheduled,2027-02-20,15:00,,,fpl,255
-26,6,Leeds United,Aston Villa,Scheduled,2027-02-20,15:00,,,fpl,256
-26,7,Liverpool,Hull City,Scheduled,2027-02-20,15:00,,,fpl,257
-26,8,Manchester City,Newcastle United,Scheduled,2027-02-20,15:00,,,fpl,258
-26,9,Nottingham Forest,Manchester United,Scheduled,2027-02-20,15:00,,,fpl,259
-26,10,Sunderland,Everton,Scheduled,2027-02-20,15:00,,,fpl,260
-27,1,Aston Villa,Chelsea,Scheduled,2027-02-27,15:00,,,fpl,261
-27,2,Coventry City,Bournemouth,Scheduled,2027-02-27,15:00,,,fpl,262
-27,3,Crystal Palace,Sunderland,Scheduled,2027-02-27,15:00,,,fpl,263
-27,4,Everton,Nottingham Forest,Scheduled,2027-02-27,15:00,,,fpl,264
-27,5,Fulham,Leeds United,Scheduled,2027-02-27,15:00,,,fpl,265
-27,6,Hull City,Manchester City,Scheduled,2027-02-27,15:00,,,fpl,266
-27,7,Ipswich Town,Brighton,Scheduled,2027-02-27,15:00,,,fpl,267
-27,8,Manchester United,Arsenal,Scheduled,2027-02-27,15:00,,,fpl,268
-27,9,Newcastle United,Brentford,Scheduled,2027-02-27,15:00,,,fpl,269
-27,10,Tottenham Hotspur,Liverpool,Scheduled,2027-02-27,15:00,,,fpl,270
+26,4,Chelsea,Ipswich Town,Scheduled,2027-02-20,15:00,,,fpl,255
+26,5,Leeds United,Aston Villa,Scheduled,2027-02-20,15:00,,,fpl,256
+26,6,Sunderland,Everton,Scheduled,2027-02-20,15:00,,,fpl,260
+26,7,Manchester City,Newcastle United,Scheduled,2027-02-20,17:30,,,fpl,258
+26,8,Liverpool,Hull City,Scheduled,2027-02-21,14:00,,,fpl,257
+26,9,Nottingham Forest,Manchester United,Scheduled,2027-02-21,16:30,,,fpl,259
+26,10,Brighton,Tottenham Hotspur,Scheduled,2027-02-22,20:00,,,fpl,254
+27,1,Fulham,Leeds United,Scheduled,2027-02-26,20:00,,,fpl,265
+27,2,Hull City,Manchester City,Scheduled,2027-02-27,12:30,,,fpl,266
+27,3,Coventry City,Bournemouth,Scheduled,2027-02-27,15:00,,,fpl,262
+27,4,Crystal Palace,Sunderland,Scheduled,2027-02-27,15:00,,,fpl,263
+27,5,Everton,Nottingham Forest,Scheduled,2027-02-27,15:00,,,fpl,264
+27,6,Ipswich Town,Brighton,Scheduled,2027-02-27,15:00,,,fpl,267
+27,7,Newcastle United,Brentford,Scheduled,2027-02-27,15:00,,,fpl,269
+27,8,Tottenham Hotspur,Liverpool,Scheduled,2027-02-27,17:30,,,fpl,270
+27,9,Aston Villa,Chelsea,Scheduled,2027-02-28,14:00,,,fpl,261
+27,10,Manchester United,Arsenal,Scheduled,2027-02-28,16:30,,,fpl,268
 28,1,Arsenal,Crystal Palace,Scheduled,2027-03-03,20:00,,,fpl,271
 28,2,Bournemouth,Tottenham Hotspur,Scheduled,2027-03-03,20:00,,,fpl,272
 28,3,Brentford,Ipswich Town,Scheduled,2027-03-03,20:00,,,fpl,273
