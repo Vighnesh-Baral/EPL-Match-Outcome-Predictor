@@ -23,7 +23,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 23,Fábio Ferreira Vieira,55,MID,Arsenal,,0.0
 24,Reiss Nelson,55,MID,Arsenal,,0.0
 25,Viktor Gyökeres,69,FWD,Arsenal,,4.43
-26,Kai Havertz,74,FWD,Arsenal,,14.19
+26,Kai Havertz,75,FWD,Arsenal,,14.19
 27,Gabriel Fernando de Jesus,59,FWD,Arsenal,,0.0
 31,Ezri Konsa Ngoyo,46,DEF,Arsenal,,14.16
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,13.49
@@ -47,13 +47,13 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 49,Samuel Iling-Junior,50,MID,Aston Villa,,0.0
 50,Bradley Burrowes,43,MID,Aston Villa,,0.0
 51,George Hemmings,42,MID,Aston Villa,,7.57
-52,Alysson Edward Franco da Rocha dos Santos,50,MID,Aston Villa,,10.76
+52,Alysson Edward Franco da Rocha dos Santos,51,MID,Aston Villa,,10.76
 53,Johan Manzambi,62,MID,Aston Villa,,12.75
 54,Joao Gomes,55,MID,Aston Villa,,12.66
 55,Ollie Watkins,78,FWD,Aston Villa,,0.0
 56,Tammy Abraham,55,FWD,Aston Villa,,2.69
 160,Alejandro Garnacho Ferreyra,56,MID,Aston Villa,,0.49
-166,Nicolas Jackson,71,FWD,Aston Villa,,15.45
+166,Nicolas Jackson,70,FWD,Aston Villa,,15.45
 582,Brian Madjo,53,FWD,Aston Villa,,2.05
 596,Matteo Ruggeri,43,DEF,Aston Villa,,2.48
 597,Zion Suzuki,51,GKP,Aston Villa,,20.88
@@ -68,7 +68,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 57,Đorđe Petrović,45,GKP,Bournemouth,,21.82
 58,Fraser Forster,39,GKP,Bournemouth,,0.0
 59,Will Dennis,40,GKP,Bournemouth,,0.0
-60,James Hill,59,DEF,Bournemouth,,21.82
+60,James Hill,60,DEF,Bournemouth,,21.82
 61,Adrien Truffert,54,DEF,Bournemouth,,21.82
 62,Bafodé Diakité,49,DEF,Bournemouth,,1.4
 63,Veljko Milosavljevic,49,DEF,Bournemouth,,0.0
@@ -87,7 +87,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 76,Alex Tóth,48,MID,Bournemouth,,0.56
 77,Amine Adli,48,MID,Bournemouth,,3.08
 78,Junior Kroupi,73,MID,Bournemouth,,6.28
-79,Francisco Evanilson de Lima Barbosa,68,FWD,Bournemouth,,18.99
+79,Francisco Evanilson de Lima Barbosa,67,FWD,Bournemouth,,18.99
 80,Enes Ünal,55,FWD,Bournemouth,,0.0
 81,Álvaro Rodríguez,60,FWD,Bournemouth,,1.04
 566,António João Pereira de Albuquerque Tavares da Silva,53,DEF,Bournemouth,,21.82
@@ -106,7 +106,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 92,Kim Ji-soo,44,DEF,Brentford,,0.0
 93,Jannik Schuster,43,DEF,Brentford,,5.81
 94,Kevin Schade,58,MID,Brentford,,18.95
-95,Dango Ouattara,63,MID,Brentford,,16.54
+95,Dango Ouattara,64,MID,Brentford,,16.54
 96,Mikkel Damsgaard,52,MID,Brentford,,12.5
 97,Mathias Jensen,54,MID,Brentford,,6.88
 98,Vitaly Janelt,50,MID,Brentford,,24.52
@@ -115,7 +115,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 102,Yehor Yarmoliuk,46,MID,Brentford,,10.12
 103,Josh Dasilva,48,MID,Brentford,,0.0
 105,Jaidon Anthony,59,MID,Brentford,,18.99
-106,Igor Thiago Nascimento Rodrigues,78,FWD,Brentford,,18.57
+106,Igor Thiago Nascimento Rodrigues,79,FWD,Brentford,,18.57
 107,Kaye Furo,44,FWD,Brentford,,0.0
 108,Callum Wilson,53,FWD,Brentford,,2.5
 565,Mamadou Sangaré,52,MID,Brentford,,19.67
@@ -128,7 +128,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 113,Ferdi Kadıoğlu,43,DEF,Brighton,,15.5
 114,Olivier Boscagli,45,DEF,Brighton,,15.21
 115,Maxim De Cuyper,58,DEF,Brighton,,19.7
-116,Lewis Dunk,45,DEF,Brighton,,13.27
+116,Lewis Dunk,44,DEF,Brighton,,13.27
 117,Diego Coppola,45,DEF,Brighton,,0.0
 118,Igor Julio dos Santos de Paulo,45,DEF,Brighton,,0.0
 119,João Pedro Loureiro da Costa,45,DEF,Brighton,,8.84
@@ -137,7 +137,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 122,Yankuba Minteh,58,MID,Brighton,,2.02
 123,Jack Hinshelwood,58,MID,Brighton,,5.56
 124,Pascal Groß,64,MID,Brighton,,21.21
-125,Georginio Rutter,52,FWD,Brighton,,5.93
+125,Georginio Rutter,51,FWD,Brighton,,5.93
 126,Matt O'Riley,54,MID,Brighton,,0.18
 127,Diego Gómez Amarilla,50,MID,Brighton,,19.13
 128,Facundo Buonanotte,50,MID,Brighton,,0.0
@@ -217,7 +217,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 186,Ephron Mason-Clark,52,MID,Coventry City,,7.01
 187,Josh Eccles,47,MID,Coventry City,,0.0
 188,Victor Torp,52,MID,Coventry City,,12.73
-189,George Shepherd,43,MID,Coventry City,,0.0
+189,George Shepherd,42,MID,Coventry City,,0.0
 190,Loum Tchaouna,52,MID,Coventry City,,3.28
 191,Raphael Borges Rodrigues,45,MID,Coventry City,,0.0
 192,Kai Andrews,45,MID,Coventry City,,0.0
@@ -413,7 +413,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 331,Gabriel Gudmundsson,45,DEF,Leeds United,,13.08
 332,James Justin,46,DEF,Leeds United,,16.16
 333,Sebastiaan Bornauw,45,DEF,Leeds United,,0.0
-334,Tarik Muharemović,54,DEF,Leeds United,,17.96
+334,Tarik Muharemović,55,DEF,Leeds United,,17.96
 335,Anton Stach,59,MID,Leeds United,,11.27
 336,Noah Okafor,56,MID,Leeds United,,6.66
 337,Brenden Aaronson,51,MID,Leeds United,,6.96
@@ -476,7 +476,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 682,Talla Ndiaye,40,DEF,Liverpool,,0.0
 155,Enzo Fernández,68,MID,Manchester City,,14.31
 237,Iliman Ndiaye,56,MID,Manchester City,,18.46
-384,Gianluigi Donnarumma,54,GKP,Manchester City,,20.06
+384,Gianluigi Donnarumma,53,GKP,Manchester City,,20.06
 386,Marcus Bettinelli,44,GKP,Manchester City,,0.0
 387,Nico O'Reilly,61,DEF,Manchester City,,7.11
 388,Marc Guéhi,59,DEF,Manchester City,,18.61
@@ -507,7 +507,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 622,Kaden Braithwaite,39,DEF,Manchester City,,0.0
 628,Allan Andrade Elias,60,MID,Manchester City,,0.25
 653,Floyd Samba,44,MID,Manchester City,,0.0
-43,Youri Tielemans,56,MID,Manchester United,,20.86
+43,Youri Tielemans,55,MID,Manchester United,,20.86
 131,Carlos Baleba,48,MID,Manchester United,,4.76
 162,Andrey Nascimento dos Santos,46,MID,Manchester United,,12.78
 325,Karl Darlow,44,GKP,Manchester United,,0.0
@@ -530,7 +530,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 428,Matheus Santos Carneiro da Cunha,77,MID,Manchester United,,18.5
 429,Marcus Rashford,68,MID,Manchester United,,6.18
 430,Mason Mount,54,MID,Manchester United,,9.87
-431,Amad Diallo,57,MID,Manchester United,,11.72
+431,Amad Diallo,56,MID,Manchester United,,11.72
 432,Kobbie Mainoo,55,MID,Manchester United,,20.81
 433,Manuel Ugarte Ribeiro,50,MID,Manchester United,,0.0
 434,Jack Fletcher,48,MID,Manchester United,,0.0
@@ -554,7 +554,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 449,Lewis Hall,52,DEF,Newcastle United,,24.72
 450,Tino Livramento,48,DEF,Newcastle United,,1.7
 451,Alex Murphy,40,DEF,Newcastle United,,0.0
-453,Harvey Barnes,65,MID,Newcastle United,,24.07
+453,Harvey Barnes,66,MID,Newcastle United,,24.07
 454,Anthony Elanga,60,MID,Newcastle United,,11.09
 456,Jacob Ramsey,48,MID,Newcastle United,,7.86
 457,Jacob Murphy,59,MID,Newcastle United,,12.86
