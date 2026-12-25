@@ -25,7 +25,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 25,Viktor Gyökeres,69,FWD,Arsenal,,4.43
 26,Kai Havertz,75,FWD,Arsenal,,14.19
 27,Gabriel Fernando de Jesus,59,FWD,Arsenal,,0.0
-31,Ezri Konsa Ngoyo,46,DEF,Arsenal,,14.16
+31,Ezri Konsa Ngoyo,45,DEF,Arsenal,,14.16
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,13.49
 557,Christos Tzolis,60,MID,Arsenal,,9.48
 29,Marco Bizot,45,GKP,Aston Villa,,3.77
@@ -342,7 +342,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 285,Paddy McNair,39,DEF,Hull City,,1.41
 286,Mohamed Belloumi,50,MID,Hull City,,18.55
 287,Liam Millar,50,MID,Hull City,,0.87
-288,Kieran Dowell,43,MID,Hull City,,0.0
+288,Kieran Dowell,42,MID,Hull City,,0.0
 289,Matt Crooks,43,MID,Hull City,,13.55
 290,Regan Slater,45,MID,Hull City,,23.45
 291,Eliot Matazo,45,MID,Hull City,,0.0
@@ -613,7 +613,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 147,Tosin Adarabioyo,43,DEF,Tottenham Hotspur,,1.73
 401,Omar Marmoush,70,FWD,Tottenham Hotspur,,8.61
 403,Sávio Moreira de Oliveira,64,MID,Tottenham Hotspur,,3.69
-455,Sandro Tonali,52,MID,Tottenham Hotspur,,15.99
+455,Sandro Tonali,51,MID,Tottenham Hotspur,,15.99
 494,Guglielmo Vicario,45,GKP,Tottenham Hotspur,,0.0
 495,Brandon Austin,40,GKP,Tottenham Hotspur,,0.0
 496,Antonín Kinský,45,GKP,Tottenham Hotspur,,17.89
