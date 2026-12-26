@@ -38,7 +38,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 37,Victor Lindelöf,45,DEF,Aston Villa,,22.76
 38,Andrés García,40,DEF,Aston Villa,,0.0
 39,Kosta Nedeljkovic,40,DEF,Aston Villa,,0.0
-41,Emiliano Buendía Stati,57,MID,Aston Villa,,12.51
+41,Emiliano Buendía Stati,56,MID,Aston Villa,,12.51
 44,Leon Bailey,54,MID,Aston Villa,,0.0
 45,John McGinn,53,MID,Aston Villa,,20.84
 46,Ross Barkley,48,MID,Aston Villa,,10.81
@@ -105,7 +105,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 90,Aaron Hickey,44,DEF,Brentford,,6.4
 92,Kim Ji-soo,44,DEF,Brentford,,0.0
 93,Jannik Schuster,43,DEF,Brentford,,5.81
-94,Kevin Schade,58,MID,Brentford,,18.95
+94,Kevin Schade,57,MID,Brentford,,18.95
 95,Dango Ouattara,64,MID,Brentford,,16.54
 96,Mikkel Damsgaard,52,MID,Brentford,,12.5
 97,Mathias Jensen,54,MID,Brentford,,6.88
@@ -226,7 +226,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 195,Ellis Simms,47,FWD,Coventry City,,4.28
 196,Jahnoah Markelo,50,FWD,Coventry City,,0.0
 197,Norman Bassette,45,FWD,Coventry City,,0.0
-492,Taiwo Awoniyi,54,FWD,Coventry City,,8.14
+492,Taiwo Awoniyi,53,FWD,Coventry City,,8.14
 575,Caleb Yirenkyi,46,MID,Coventry City,,12.49
 584,Gustavo Hamer,52,MID,Coventry City,,9.5
 599,Sidiki Cherif,50,FWD,Coventry City,,8.89
@@ -479,7 +479,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 384,Gianluigi Donnarumma,53,GKP,Manchester City,,20.06
 386,Marcus Bettinelli,44,GKP,Manchester City,,0.0
 387,Nico O'Reilly,61,DEF,Manchester City,,7.11
-388,Marc Guéhi,59,DEF,Manchester City,,18.61
+388,Marc Guéhi,58,DEF,Manchester City,,18.61
 389,Matheus Nunes,59,DEF,Manchester City,,12.73
 390,Rúben dos Santos Gato Alves Dias,54,DEF,Manchester City,,17.36
 391,Joško Gvardiol,55,DEF,Manchester City,,16.38
@@ -555,7 +555,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 450,Tino Livramento,48,DEF,Newcastle United,,1.7
 451,Alex Murphy,40,DEF,Newcastle United,,0.0
 453,Harvey Barnes,66,MID,Newcastle United,,24.07
-454,Anthony Elanga,60,MID,Newcastle United,,11.09
+454,Anthony Elanga,59,MID,Newcastle United,,11.09
 456,Jacob Ramsey,48,MID,Newcastle United,,7.86
 457,Jacob Murphy,59,MID,Newcastle United,,12.86
 458,Joelinton Cássio Apolinário de Lira,54,MID,Newcastle United,,6.78
