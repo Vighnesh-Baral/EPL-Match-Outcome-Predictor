@@ -160,11 +160,11 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 16,9,Arsenal,Manchester United,Completed,2026-12-20,16:30,3.0,2.0,fpl,151
 16,10,Chelsea,Aston Villa,Completed,2026-12-21,20:00,0.0,2.0,fpl,155
 17,1,Aston Villa,Leeds United,Completed,2026-12-26,12:30,2.0,0.0,fpl,161
-17,2,Everton,Sunderland,Live,2026-12-26,15:00,,,fpl,164
-17,3,Fulham,Brighton,Live,2026-12-26,15:00,,,fpl,165
-17,4,Ipswich Town,Brentford,Live,2026-12-26,15:00,,,fpl,167
-17,5,Tottenham Hotspur,Bournemouth,Live,2026-12-26,15:00,,,fpl,170
-17,6,Hull City,Liverpool,Scheduled,2026-12-26,17:30,,,fpl,166
+17,2,Everton,Sunderland,Completed,2026-12-26,15:00,0.0,2.0,fpl,164
+17,3,Fulham,Brighton,Completed,2026-12-26,15:00,0.0,4.0,fpl,165
+17,4,Ipswich Town,Brentford,Completed,2026-12-26,15:00,0.0,0.0,fpl,167
+17,5,Tottenham Hotspur,Bournemouth,Completed,2026-12-26,15:00,1.0,0.0,fpl,170
+17,6,Hull City,Liverpool,Live,2026-12-26,17:30,,,fpl,166
 17,7,Newcastle United,Manchester City,Scheduled,2026-12-26,20:00,,,fpl,169
 17,8,Coventry City,Chelsea,Scheduled,2026-12-27,14:00,,,fpl,162
 17,9,Manchester United,Nottingham Forest,Scheduled,2026-12-27,16:30,,,fpl,168
