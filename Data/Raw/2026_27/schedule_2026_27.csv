@@ -167,8 +167,8 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 17,6,Hull City,Liverpool,Completed,2026-12-26,17:30,1.0,1.0,fpl,166
 17,7,Newcastle United,Manchester City,Completed,2026-12-26,20:00,1.0,2.0,fpl,169
 17,8,Coventry City,Chelsea,Completed,2026-12-27,14:00,1.0,3.0,fpl,162
-17,9,Manchester United,Nottingham Forest,Live,2026-12-27,16:30,,,fpl,168
-17,10,Crystal Palace,Arsenal,Scheduled,2026-12-27,19:00,,,fpl,163
+17,9,Manchester United,Nottingham Forest,Completed,2026-12-27,16:30,2.0,0.0,fpl,168
+17,10,Crystal Palace,Arsenal,Live,2026-12-27,19:00,,,fpl,163
 18,1,Hull City,Leeds United,Scheduled,2026-12-29,19:30,,,fpl,176
 18,2,Tottenham Hotspur,Brighton,Scheduled,2026-12-29,19:30,,,fpl,180
 18,3,Everton,Manchester City,Scheduled,2026-12-29,20:15,,,fpl,174
