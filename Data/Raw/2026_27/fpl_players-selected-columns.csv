@@ -65,32 +65,32 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 631,Ibrahim Mbaye,60,MID,Aston Villa,,7.49
 667,James Wright,40,GKP,Aston Villa,,0.0
 672,Modou Kéba Cissé,45,DEF,Aston Villa,,0.0
-57,Đorđe Petrović,45,GKP,Bournemouth,,22.92
+57,Đorđe Petrović,45,GKP,Bournemouth,,23.16
 58,Fraser Forster,39,GKP,Bournemouth,,0.0
 59,Will Dennis,40,GKP,Bournemouth,,0.0
-60,James Hill,60,DEF,Bournemouth,,22.92
-61,Adrien Truffert,54,DEF,Bournemouth,,22.75
+60,James Hill,60,DEF,Bournemouth,,23.16
+61,Adrien Truffert,54,DEF,Bournemouth,,22.93
 62,Bafodé Diakité,49,DEF,Bournemouth,,1.4
 63,Veljko Milosavljevic,49,DEF,Bournemouth,,0.0
-64,Adam Smith,45,DEF,Bournemouth,,20.11
+64,Adam Smith,45,DEF,Bournemouth,,20.29
 65,Julián Araujo Zúñiga,44,DEF,Bournemouth,,0.0
-66,Julio Soler Barreto,40,DEF,Bournemouth,,0.17
-67,Rayan Vitor Simplício Rocha,63,MID,Bournemouth,,19.55
-68,Marcus Tavernier,67,MID,Bournemouth,,20.19
-69,Alex Scott,59,MID,Bournemouth,,14.65
-70,Justin Kluivert,59,MID,Bournemouth,,12.76
+66,Julio Soler Barreto,40,DEF,Bournemouth,,0.22
+67,Rayan Vitor Simplício Rocha,63,MID,Bournemouth,,19.79
+68,Marcus Tavernier,67,MID,Bournemouth,,20.43
+69,Alex Scott,59,MID,Bournemouth,,14.83
+70,Justin Kluivert,59,MID,Bournemouth,,12.94
 71,Lewis Cook,48,MID,Bournemouth,,9.16
 72,Ben Gannon-Doak,47,MID,Bournemouth,,2.74
-73,Tyler Adams,50,MID,Bournemouth,,17.07
+73,Tyler Adams,50,MID,Bournemouth,,17.31
 74,David Brooks,49,MID,Bournemouth,,3.27
-75,Ryan Christie,50,MID,Bournemouth,,7.51
+75,Ryan Christie,50,MID,Bournemouth,,7.56
 76,Alex Tóth,48,MID,Bournemouth,,0.56
-77,Amine Adli,48,MID,Bournemouth,,3.25
-78,Junior Kroupi,73,MID,Bournemouth,,7.21
-79,Francisco Evanilson de Lima Barbosa,66,FWD,Bournemouth,,19.16
+77,Amine Adli,48,MID,Bournemouth,,3.3
+78,Junior Kroupi,73,MID,Bournemouth,,7.39
+79,Francisco Evanilson de Lima Barbosa,66,FWD,Bournemouth,,19.21
 80,Enes Ünal,55,FWD,Bournemouth,,0.0
-81,Álvaro Rodríguez,60,FWD,Bournemouth,,1.21
-566,António João Pereira de Albuquerque Tavares da Silva,53,DEF,Bournemouth,,22.92
+81,Álvaro Rodríguez,60,FWD,Bournemouth,,1.26
+566,António João Pereira de Albuquerque Tavares da Silva,53,DEF,Bournemouth,,23.16
 573,Juanlu Sánchez,43,DEF,Bournemouth,,0.0
 608,Daniel Jebbison,49,FWD,Bournemouth,,0.61
 615,Michele Di Gregorio,45,GKP,Bournemouth,,0.0
@@ -478,22 +478,22 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 688,Will Wright,45,FWD,Liverpool,,0.0
 155,Enzo Fernández,68,MID,Manchester City,,15.14
 237,Iliman Ndiaye,56,MID,Manchester City,,18.6
-384,Gianluigi Donnarumma,53,GKP,Manchester City,,21.04
+384,Gianluigi Donnarumma,53,GKP,Manchester City,,21.03
 386,Marcus Bettinelli,44,GKP,Manchester City,,0.0
 387,Nico O'Reilly,61,DEF,Manchester City,,7.25
-388,Marc Guéhi,58,DEF,Manchester City,,19.59
+388,Marc Guéhi,58,DEF,Manchester City,,19.58
 389,Matheus Nunes,59,DEF,Manchester City,,12.73
-390,Rúben dos Santos Gato Alves Dias,54,DEF,Manchester City,,18.34
-391,Joško Gvardiol,55,DEF,Manchester City,,17.36
+390,Rúben dos Santos Gato Alves Dias,54,DEF,Manchester City,,18.33
+391,Joško Gvardiol,55,DEF,Manchester City,,17.35
 392,Rayan Aït-Nouri,51,DEF,Manchester City,,0.0
-393,Abdukodir Khusanov,53,DEF,Manchester City,,12.35
+393,Abdukodir Khusanov,53,DEF,Manchester City,,12.34
 394,Max Alleyne,50,DEF,Manchester City,,0.0
 395,Rico Lewis,42,DEF,Manchester City,,0.77
 396,Vitor de Oliveira Nunes dos Reis,44,DEF,Manchester City,,0.0
 397,Antoine Semenyo,81,MID,Manchester City,,12.39
 398,Phil Foden,67,MID,Manchester City,,6.2
 399,Rayan Cherki,74,MID,Manchester City,,9.01
-400,Jérémy Doku,74,MID,Manchester City,,11.24
+400,Jérémy Doku,74,MID,Manchester City,,11.23
 402,Rodrigo 'Rodri' Hernandez Cascante,65,MID,Manchester City,,0.0
 404,Tijjani Reijnders,60,MID,Manchester City,,0.0
 406,Mateo Kovačić,53,MID,Manchester City,,1.48
@@ -501,10 +501,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 408,Kalvin Phillips,50,MID,Manchester City,,0.0
 409,Divine Mukasa,45,MID,Manchester City,,0.0
 410,Jeremy Monga,49,MID,Manchester City,,0.0
-411,Erling Haaland,159,FWD,Manchester City,,20.97
-481,Elliot Anderson,62,MID,Manchester City,,19.65
+411,Erling Haaland,159,FWD,Manchester City,,20.96
+481,Elliot Anderson,62,MID,Manchester City,,19.64
 587,Gerónimo Rulli,49,GKP,Manchester City,,0.0
-616,Ayyoub Bouaddi,55,MID,Manchester City,,10.56
+616,Ayyoub Bouaddi,55,MID,Manchester City,,10.55
 621,Ryan McAidoo,43,MID,Manchester City,,0.02
 622,Kaden Braithwaite,39,DEF,Manchester City,,0.0
 628,Allan Andrade Elias,60,MID,Manchester City,,0.25
@@ -545,35 +545,35 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 441,Chido Obi,45,FWD,Manchester United,,0.0
 683,Daniel Armer,40,DEF,Manchester United,,0.0
 684,Reece Munro,40,DEF,Manchester United,,0.0
-405,Nico González Iglesias,55,MID,Newcastle United,,14.05
+405,Nico González Iglesias,55,MID,Newcastle United,,14.07
 442,Nick Pope,48,GKP,Newcastle United,,0.0
 443,Mark Gillespie,44,GKP,Newcastle United,,0.0
 444,Ewen Jaouen,44,GKP,Newcastle United,,0.0
-445,Malick Thiaw,49,DEF,Newcastle United,,22.42
-446,Fabian Schär,48,DEF,Newcastle United,,6.31
+445,Malick Thiaw,49,DEF,Newcastle United,,22.44
+446,Fabian Schär,48,DEF,Newcastle United,,6.39
 447,Sven Botman,50,DEF,Newcastle United,,12.79
-448,Dan Burn,48,DEF,Newcastle United,,14.13
-449,Lewis Hall,52,DEF,Newcastle United,,26.79
+448,Dan Burn,48,DEF,Newcastle United,,14.22
+449,Lewis Hall,52,DEF,Newcastle United,,26.88
 450,Tino Livramento,48,DEF,Newcastle United,,1.7
 451,Alex Murphy,40,DEF,Newcastle United,,0.0
-453,Harvey Barnes,66,MID,Newcastle United,,25.71
-454,Anthony Elanga,59,MID,Newcastle United,,11.52
-456,Jacob Ramsey,48,MID,Newcastle United,,9.93
-457,Jacob Murphy,59,MID,Newcastle United,,14.5
-458,Joelinton Cássio Apolinário de Lira,54,MID,Newcastle United,,8.42
-459,Lewis Miley,55,MID,Newcastle United,,20.96
-460,Joe Willock,50,MID,Newcastle United,,16.86
+453,Harvey Barnes,66,MID,Newcastle United,,25.73
+454,Anthony Elanga,59,MID,Newcastle United,,11.6
+456,Jacob Ramsey,48,MID,Newcastle United,,10.02
+457,Jacob Murphy,59,MID,Newcastle United,,14.52
+458,Joelinton Cássio Apolinário de Lira,54,MID,Newcastle United,,8.44
+459,Lewis Miley,55,MID,Newcastle United,,21.05
+460,Joe Willock,50,MID,Newcastle United,,16.94
 461,Bazoumana Touré,56,MID,Newcastle United,,2.16
 462,Sean Steur,46,MID,Newcastle United,,6.19
 463,Nick Woltemade,59,FWD,Newcastle United,,0.38
 464,Yoane Wissa,57,FWD,Newcastle United,,12.45
-465,William Osula,58,FWD,Newcastle United,,12.29
+465,William Osula,58,FWD,Newcastle United,,12.37
 466,Sean Neave,45,FWD,Newcastle United,,0.0
 559,Aladji Bamba,47,MID,Newcastle United,,2.33
-567,Lukás Hornícek,50,GKP,Newcastle United,,26.83
-593,Amar Dedic,43,DEF,Newcastle United,,16.65
+567,Lukás Hornícek,50,GKP,Newcastle United,,26.92
+593,Amar Dedic,43,DEF,Newcastle United,,16.73
 609,Leo Shahar,40,DEF,Newcastle United,,0.0
-634,Matias Fernandez-Pardo,58,FWD,Newcastle United,,9.49
+634,Matias Fernandez-Pardo,58,FWD,Newcastle United,,9.58
 659,Mason Miley,45,MID,Newcastle United,,0.0
 663,Miodrag Pivas,40,DEF,Newcastle United,,0.0
 664,Vakhtang Salia,45,FWD,Newcastle United,,0.0
@@ -611,46 +611,46 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 581,Ousmane Diomande,53,DEF,Nottingham Forest,,11.6
 590,Steven Benda,45,GKP,Nottingham Forest,,0.0
 679,Grady McDonnell,45,MID,Nottingham Forest,,0.0
-112,Jan Paul van Hecke,51,DEF,Tottenham Hotspur,,17.48
+112,Jan Paul van Hecke,51,DEF,Tottenham Hotspur,,17.22
 147,Tosin Adarabioyo,43,DEF,Tottenham Hotspur,,1.73
 401,Omar Marmoush,70,FWD,Tottenham Hotspur,,8.61
 403,Sávio Moreira de Oliveira,64,MID,Tottenham Hotspur,,3.69
-455,Sandro Tonali,51,MID,Tottenham Hotspur,,17.21
+455,Sandro Tonali,51,MID,Tottenham Hotspur,,16.95
 494,Guglielmo Vicario,45,GKP,Tottenham Hotspur,,0.0
 495,Brandon Austin,40,GKP,Tottenham Hotspur,,0.0
-496,Antonín Kinský,45,GKP,Tottenham Hotspur,,19.11
+496,Antonín Kinský,45,GKP,Tottenham Hotspur,,18.85
 497,Martin Dubravka,38,GKP,Tottenham Hotspur,,0.0
 498,Marcos Senesi Barón,56,DEF,Tottenham Hotspur,,5.35
-499,Pedro Porro Sauceda,53,DEF,Tottenham Hotspur,,9.29
+499,Pedro Porro Sauceda,53,DEF,Tottenham Hotspur,,9.03
 500,Cristian Romero,50,DEF,Tottenham Hotspur,,0.0
 502,Andrew Robertson,43,DEF,Tottenham Hotspur,,14.38
-503,Micky van de Ven,50,DEF,Tottenham Hotspur,,14.42
+503,Micky van de Ven,50,DEF,Tottenham Hotspur,,14.16
 505,Djed Spence,45,DEF,Tottenham Hotspur,,0.0
-506,Destiny Udogie,44,DEF,Tottenham Hotspur,,4.39
+506,Destiny Udogie,44,DEF,Tottenham Hotspur,,4.13
 507,Ashley Phillips,45,DEF,Tottenham Hotspur,,0.0
 508,Ben Davies,38,DEF,Tottenham Hotspur,,0.25
 509,Jun'ai Byfield,40,DEF,Tottenham Hotspur,,0.0
 510,James Rowswell,39,DEF,Tottenham Hotspur,,0.0
 511,João Victor de Souza Menezes,40,DEF,Tottenham Hotspur,,0.0
-512,Mohammed Kudus,64,MID,Tottenham Hotspur,,11.11
+512,Mohammed Kudus,64,MID,Tottenham Hotspur,,10.84
 513,Xavi Simons,59,MID,Tottenham Hotspur,,0.0
-514,Mathys Tel,56,MID,Tottenham Hotspur,,8.21
-515,James Maddison,63,MID,Tottenham Hotspur,,7.68
+514,Mathys Tel,56,MID,Tottenham Hotspur,,8.22
+515,James Maddison,63,MID,Tottenham Hotspur,,7.41
 516,Rodrigo Bentancur,54,MID,Tottenham Hotspur,,9.48
 517,Wilson Odobert,55,MID,Tottenham Hotspur,,0.0
 518,Pape Matar Sarr,49,MID,Tottenham Hotspur,,0.0
 519,Conor Gallagher,52,MID,Tottenham Hotspur,,5.5
-520,Lucas Bergvall,53,MID,Tottenham Hotspur,,3.33
-521,Dejan Kulusevski,65,MID,Tottenham Hotspur,,1.36
+520,Lucas Bergvall,53,MID,Tottenham Hotspur,,3.34
+521,Dejan Kulusevski,65,MID,Tottenham Hotspur,,1.37
 522,Archie Gray,48,MID,Tottenham Hotspur,,13.0
 523,Mikey Moore,50,MID,Tottenham Hotspur,,3.26
 524,Callum Olusesi,43,MID,Tottenham Hotspur,,0.0
-525,Mateus Fernandes,55,MID,Tottenham Hotspur,,10.92
-526,Dominic Solanke-Mitchell,58,FWD,Tottenham Hotspur,,12.38
+525,Mateus Fernandes,55,MID,Tottenham Hotspur,,10.66
+526,Dominic Solanke-Mitchell,58,FWD,Tottenham Hotspur,,12.12
 527,Richarlison de Andrade,59,FWD,Tottenham Hotspur,,3.02
 528,Dane Scarlett,45,FWD,Tottenham Hotspur,,0.0
 578,Mykhailo Mudryk,52,MID,Tottenham Hotspur,,0.16
-601,Luca Williams-Barnett,44,MID,Tottenham Hotspur,,4.53
+601,Luca Williams-Barnett,44,MID,Tottenham Hotspur,,4.26
 671,Luca Gunter,40,GKP,Tottenham Hotspur,,0.0
 689,Jacob Knightbridge,40,GKP,Tottenham Hotspur,,0.0
 501,Kevin Danso,50,DEF,Sunderland,,16.51
