@@ -1,7 +1,7 @@
 id,name,now_cost,position,team,news_added,expected_goals_conceded
 1,David Raya Martín,62,GKP,Arsenal,,18.0
 2,Kepa Arrizabalaga Revuelta,49,GKP,Arsenal,,0.26
-3,Illan Meslier,49,GKP,Arsenal,,0.0
+3,Illan Meslier,48,GKP,Arsenal,,0.0
 4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,18.26
 5,Jurriën Timber,65,DEF,Arsenal,,9.06
 6,William Saliba,59,DEF,Arsenal,,3.57
@@ -28,7 +28,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 31,Ezri Konsa Ngoyo,45,DEF,Arsenal,,14.16
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,13.49
 557,Christos Tzolis,60,MID,Arsenal,,9.79
-29,Marco Bizot,45,GKP,Aston Villa,,3.77
+29,Marco Bizot,44,GKP,Aston Villa,,3.77
 30,Lucas Digne,45,DEF,Aston Villa,,0.0
 32,Matty Cash,43,DEF,Aston Villa,,15.39
 33,Tyrone Mings,44,DEF,Aston Villa,,9.11
@@ -99,7 +99,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 84,Nathan Collins,54,DEF,Brentford,,2.81
 85,Sepp van den Berg,49,DEF,Brentford,,18.49
 86,Keane Lewis-Potter,57,MID,Brentford,,23.57
-87,Kristoffer Ajer,47,DEF,Brentford,,25.56
+87,Kristoffer Ajer,48,DEF,Brentford,,25.56
 88,Michael Kayode,45,DEF,Brentford,,24.5
 89,Rico Henry,43,DEF,Brentford,,0.0
 90,Aaron Hickey,44,DEF,Brentford,,6.4
@@ -184,7 +184,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 161,Roméo Lavia,50,MID,Chelsea,,19.19
 163,Dário Luís Essugo,45,MID,Chelsea,,0.0
 164,Geovany Quenda,52,MID,Chelsea,,2.24
-165,João Pedro Junqueira de Jesus,76,FWD,Chelsea,,9.02
+165,João Pedro Junqueira de Jesus,77,FWD,Chelsea,,9.02
 168,Marc Guiu Paz,50,FWD,Chelsea,,0.0
 169,Shumaira Mheuka,45,FWD,Chelsea,,0.0
 170,Emmanuel Emegha,49,FWD,Chelsea,,4.8
@@ -196,6 +196,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 662,Mahdi Nicoll-Jazuli,45,MID,Chelsea,,0.43
 669,Teddy Sharman-Lowe,39,GKP,Chelsea,,0.0
 670,Olutayo Subuloye,40,DEF,Chelsea,,0.0
+690,Reggie Watson,45,MID,Chelsea,,0.0
 91,Ethan Pinnock,45,DEF,Coventry City,,28.05
 104,Frank Onyeka,47,MID,Coventry City,,9.59
 110,Carl Rushworth,44,GKP,Coventry City,,30.11
@@ -256,7 +257,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 219,Jesurun Rak-Sakyi,49,MID,Crystal Palace,,0.0
 220,Rio Cardines,45,DEF,Crystal Palace,,0.0
 221,Joél Drakes-Thomas,43,MID,Crystal Palace,,0.0
-222,Jørgen Strand Larsen,59,FWD,Crystal Palace,,17.42
+222,Jørgen Strand Larsen,58,FWD,Crystal Palace,,17.42
 223,Jean-Philippe Mateta,63,FWD,Crystal Palace,,8.71
 224,Eddie Nketiah,52,FWD,Crystal Palace,,10.14
 225,Christantus Uche,50,FWD,Crystal Palace,,0.0
@@ -270,6 +271,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 644,Quinten Timber,49,MID,Crystal Palace,,14.88
 647,Darío Osorio,54,MID,Crystal Palace,,6.14
 686,Lucca Benetton,40,GKP,Crystal Palace,,0.0
+691,Dean Benamar,40,DEF,Crystal Palace,,0.0
 21,Christian Nørgaard,48,MID,Everton,,1.1
 209,Brennan Johnson,57,MID,Everton,,8.92
 226,Jordan Pickford,55,GKP,Everton,,27.41
@@ -279,10 +281,10 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 230,Jarrad Branthwaite,55,DEF,Everton,,24.79
 231,Michael Keane,46,DEF,Everton,,7.29
 232,Jake O'Brien,48,DEF,Everton,,10.65
-233,Vitalii Mykolenko,45,DEF,Everton,,26.03
+233,Vitalii Mykolenko,44,DEF,Everton,,26.03
 234,Nathan Patterson,45,DEF,Everton,,0.0
 235,Adam Aznou,40,DEF,Everton,,0.0
-236,Kiernan Dewsbury-Hall,67,MID,Everton,,26.13
+236,Kiernan Dewsbury-Hall,66,MID,Everton,,26.13
 238,Jack Grealish,65,MID,Everton,,14.07
 239,James Garner,60,MID,Everton,,22.13
 242,Tyrique George,55,MID,Everton,,13.53
@@ -320,7 +322,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 570,César Palacios,52,MID,Fulham,,11.26
 580,Shea Charles,49,MID,Fulham,,22.76
 610,Luc De Fougerolles,40,DEF,Fulham,,0.0
-626,Macaulay Zepa,44,MID,Fulham,,3.36
+626,Macaulay Zepa,43,MID,Fulham,,3.36
 635,Hugo Larsson,50,MID,Fulham,,4.28
 636,Manuel Ángel Morán Ibáñez,50,MID,Fulham,,4.78
 650,David Affengruber,43,DEF,Fulham,,22.37
@@ -379,7 +381,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 305,Leif Davis,39,DEF,Ipswich Town,,30.7
 306,Jacob Greaves,38,DEF,Ipswich Town,,15.75
 307,Ben Johnson,40,DEF,Ipswich Town,,0.0
-308,Darnell Furlong,39,DEF,Ipswich Town,,3.51
+308,Darnell Furlong,38,DEF,Ipswich Town,,3.51
 309,Marcelino Núñez,47,MID,Ipswich Town,,4.52
 310,Azor Matusiwa,49,MID,Ipswich Town,,7.36
 311,Wes Burns,50,MID,Ipswich Town,,0.0
@@ -509,31 +511,31 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 622,Kaden Braithwaite,39,DEF,Manchester City,,0.0
 628,Allan Andrade Elias,60,MID,Manchester City,,0.25
 653,Floyd Samba,44,MID,Manchester City,,0.0
-43,Youri Tielemans,55,MID,Manchester United,,21.83
+43,Youri Tielemans,55,MID,Manchester United,,21.89
 131,Carlos Baleba,48,MID,Manchester United,,4.76
-162,Andrey Nascimento dos Santos,46,MID,Manchester United,,12.92
+162,Andrey Nascimento dos Santos,46,MID,Manchester United,,12.91
 325,Karl Darlow,44,GKP,Manchester United,,0.0
-412,Senne Lammens,47,GKP,Manchester United,,31.86
+412,Senne Lammens,47,GKP,Manchester United,,31.92
 413,Altay Bayındır,45,GKP,Manchester United,,0.0
 414,Tom Heaton,40,GKP,Manchester United,,0.0
-415,Patrick Dorgu,57,MID,Manchester United,,8.63
+415,Patrick Dorgu,57,MID,Manchester United,,8.69
 416,Matthijs de Ligt,49,DEF,Manchester United,,6.95
 417,Diogo Dalot Teixeira,46,DEF,Manchester United,,26.45
-418,Harry Maguire,45,DEF,Manchester United,,26.95
+418,Harry Maguire,45,DEF,Manchester United,,27.01
 419,Lisandro Martínez,48,DEF,Manchester United,,16.05
 420,Leny Yoro,48,DEF,Manchester United,,16.63
-421,Ayden Heaven,42,DEF,Manchester United,,8.58
-422,Noussair Mazraoui,43,DEF,Manchester United,,10.4
-423,Luke Shaw,42,DEF,Manchester United,,14.03
+421,Ayden Heaven,42,DEF,Manchester United,,8.57
+422,Noussair Mazraoui,43,DEF,Manchester United,,10.46
+423,Luke Shaw,42,DEF,Manchester United,,14.09
 424,Harry Amass,39,DEF,Manchester United,,0.0
 425,Tyler Fredricson,40,DEF,Manchester United,,0.0
-426,Bruno Borges Fernandes,117,MID,Manchester United,,29.71
-427,Bryan Mbeumo,75,MID,Manchester United,,27.11
+426,Bruno Borges Fernandes,117,MID,Manchester United,,29.77
+427,Bryan Mbeumo,75,MID,Manchester United,,27.17
 428,Matheus Santos Carneiro da Cunha,77,MID,Manchester United,,18.5
-429,Marcus Rashford,68,MID,Manchester United,,7.15
-430,Mason Mount,54,MID,Manchester United,,10.88
+429,Marcus Rashford,68,MID,Manchester United,,7.21
+430,Mason Mount,54,MID,Manchester United,,10.94
 431,Amad Diallo,56,MID,Manchester United,,11.72
-432,Kobbie Mainoo,55,MID,Manchester United,,21.82
+432,Kobbie Mainoo,55,MID,Manchester United,,21.88
 433,Manuel Ugarte Ribeiro,50,MID,Manchester United,,0.0
 434,Jack Fletcher,48,MID,Manchester United,,0.0
 435,Shea Lacey,49,MID,Manchester United,,1.66
@@ -556,7 +558,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 449,Lewis Hall,52,DEF,Newcastle United,,26.88
 450,Tino Livramento,48,DEF,Newcastle United,,1.7
 451,Alex Murphy,40,DEF,Newcastle United,,0.0
-453,Harvey Barnes,66,MID,Newcastle United,,25.73
+453,Harvey Barnes,67,MID,Newcastle United,,25.73
 454,Anthony Elanga,59,MID,Newcastle United,,11.6
 456,Jacob Ramsey,48,MID,Newcastle United,,10.02
 457,Jacob Murphy,59,MID,Newcastle United,,14.52
@@ -580,35 +582,35 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 665,Michael Mills,45,MID,Newcastle United,,0.0
 666,Kyran Thompson,45,MID,Newcastle United,,0.0
 681,Afner Bernardinho Cá,45,FWD,Newcastle United,,0.0
-167,Liam Delap,53,FWD,Nottingham Forest,,16.74
-201,Daniel Muñoz Mejía,52,DEF,Nottingham Forest,,19.14
-467,Matz Sels,49,GKP,Nottingham Forest,,22.26
+167,Liam Delap,53,FWD,Nottingham Forest,,16.78
+201,Daniel Muñoz Mejía,52,DEF,Nottingham Forest,,19.13
+467,Matz Sels,49,GKP,Nottingham Forest,,22.3
 468,John Victor Maciel Furtado,44,GKP,Nottingham Forest,,0.0
-469,Neco Williams,47,DEF,Nottingham Forest,,20.98
+469,Neco Williams,47,DEF,Nottingham Forest,,21.02
 470,Felipe Rodrigues da Silva,50,DEF,Nottingham Forest,,0.0
 471,Nikola Milenković,54,DEF,Nottingham Forest,,10.99
-472,Murillo Costa dos Santos,55,DEF,Nottingham Forest,,21.45
+472,Murillo Costa dos Santos,55,DEF,Nottingham Forest,,21.49
 473,Ola Aina,40,DEF,Nottingham Forest,,6.56
-474,Jair Paula da Cunha Filho,44,DEF,Nottingham Forest,,18.89
+474,Jair Paula da Cunha Filho,44,DEF,Nottingham Forest,,18.93
 475,Nicolò Savona,45,DEF,Nottingham Forest,,0.0
 476,Omar Richards,39,DEF,Nottingham Forest,,0.0
 477,Zach Abbott,40,DEF,Nottingham Forest,,0.0
-478,Luca Netz,44,DEF,Nottingham Forest,,1.86
+478,Luca Netz,44,DEF,Nottingham Forest,,1.9
 479,Tyler Bindon,40,DEF,Nottingham Forest,,0.0
-480,Morgan Gibbs-White,80,MID,Nottingham Forest,,21.12
+480,Morgan Gibbs-White,79,MID,Nottingham Forest,,21.16
 482,Callum Hudson-Odoi,57,MID,Nottingham Forest,,1.2
-483,Dan Ndoye,54,MID,Nottingham Forest,,13.55
+483,Dan Ndoye,54,MID,Nottingham Forest,,13.59
 484,Omari Hutchinson,54,MID,Nottingham Forest,,0.0
 485,Dilane Bakwa,55,MID,Nottingham Forest,,0.0
 486,James McAtee,55,MID,Nottingham Forest,,14.46
 487,Nicolás Domínguez,47,MID,Nottingham Forest,,0.95
-488,Ibrahim Sangaré,46,MID,Nottingham Forest,,3.86
+488,Ibrahim Sangaré,46,MID,Nottingham Forest,,3.9
 489,Ryan Yates,43,MID,Nottingham Forest,,9.12
 490,Chris Wood,56,FWD,Nottingham Forest,,2.73
 491,Igor Jesus Maciel da Cruz,56,FWD,Nottingham Forest,,8.45
 493,Arnaud Kalimuendo,53,FWD,Nottingham Forest,,0.73
-558,Xaver Schlager,49,MID,Nottingham Forest,,18.59
-581,Ousmane Diomande,53,DEF,Nottingham Forest,,12.18
+558,Xaver Schlager,49,MID,Nottingham Forest,,18.63
+581,Ousmane Diomande,53,DEF,Nottingham Forest,,12.22
 590,Steven Benda,45,GKP,Nottingham Forest,,0.0
 679,Grady McDonnell,45,MID,Nottingham Forest,,0.0
 112,Jan Paul van Hecke,51,DEF,Tottenham Hotspur,,17.22
@@ -651,7 +653,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 528,Dane Scarlett,45,FWD,Tottenham Hotspur,,0.0
 578,Mykhailo Mudryk,52,MID,Tottenham Hotspur,,0.16
 601,Luca Williams-Barnett,44,MID,Tottenham Hotspur,,4.26
-671,Luca Gunter,40,GKP,Tottenham Hotspur,,0.0
+671,Luca Gunter,39,GKP,Tottenham Hotspur,,0.0
 689,Jacob Knightbridge,40,GKP,Tottenham Hotspur,,0.0
 501,Kevin Danso,50,DEF,Sunderland,,16.51
 529,Robin Roefs,48,GKP,Sunderland,,27.15
