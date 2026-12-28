@@ -1,33 +1,33 @@
 id,name,now_cost,position,team,news_added,expected_goals_conceded
-1,David Raya Martín,62,GKP,Arsenal,,18.0
+1,David Raya Martín,62,GKP,Arsenal,,18.11
 2,Kepa Arrizabalaga Revuelta,49,GKP,Arsenal,,0.26
 3,Illan Meslier,48,GKP,Arsenal,,0.0
-4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,18.26
-5,Jurriën Timber,65,DEF,Arsenal,,9.06
-6,William Saliba,59,DEF,Arsenal,,3.57
+4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,18.37
+5,Jurriën Timber,65,DEF,Arsenal,,9.09
+6,William Saliba,59,DEF,Arsenal,,3.68
 7,Myles Lewis-Skelly,52,MID,Arsenal,,3.18
-8,Riccardo Calafiori,55,DEF,Arsenal,,11.35
-9,Piero Hincapié,52,DEF,Arsenal,,6.72
-10,Benjamin White,52,DEF,Arsenal,,8.51
+8,Riccardo Calafiori,55,DEF,Arsenal,,11.43
+9,Piero Hincapié,52,DEF,Arsenal,,6.75
+10,Benjamin White,52,DEF,Arsenal,,8.59
 11,Cristhian Mosquera,50,DEF,Arsenal,,0.53
 12,Bukayo Saka,94,MID,Arsenal,,5.1
-13,Declan Rice,74,MID,Arsenal,,15.3
+13,Declan Rice,74,MID,Arsenal,,15.41
 14,Eberechi Eze,62,MID,Arsenal,,7.22
-15,Martin Ødegaard,68,MID,Arsenal,,16.06
-16,Noni Madueke,62,MID,Arsenal,,12.74
-17,Mikel Merino Zazón,56,MID,Arsenal,,5.48
+15,Martin Ødegaard,68,MID,Arsenal,,16.17
+16,Noni Madueke,62,MID,Arsenal,,12.77
+17,Mikel Merino Zazón,56,MID,Arsenal,,5.59
 18,Gabriel Martinelli Silva,63,MID,Arsenal,,0.0
 19,Martín Zubimendi Ibáñez,52,MID,Arsenal,,1.58
-20,Max Dowman,52,MID,Arsenal,,1.52
+20,Max Dowman,52,MID,Arsenal,,1.6
 22,Ethan Nwaneri,54,MID,Arsenal,,0.0
 23,Fábio Ferreira Vieira,55,MID,Arsenal,,0.0
 24,Reiss Nelson,55,MID,Arsenal,,0.0
 25,Viktor Gyökeres,69,FWD,Arsenal,,4.43
-26,Kai Havertz,75,FWD,Arsenal,,14.63
+26,Kai Havertz,75,FWD,Arsenal,,14.74
 27,Gabriel Fernando de Jesus,59,FWD,Arsenal,,0.0
 31,Ezri Konsa Ngoyo,45,DEF,Arsenal,,14.16
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,13.49
-557,Christos Tzolis,60,MID,Arsenal,,9.79
+557,Christos Tzolis,60,MID,Arsenal,,9.9
 29,Marco Bizot,44,GKP,Aston Villa,,3.77
 30,Lucas Digne,45,DEF,Aston Villa,,0.0
 32,Matty Cash,43,DEF,Aston Villa,,15.39
@@ -235,21 +235,21 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 655,Yann Gboho,55,MID,Coventry City,,11.69
 656,Stephen Mfuni,40,DEF,Coventry City,,19.66
 42,Evann Guessand,53,MID,Crystal Palace,,2.67
-153,Axel Disasi,44,DEF,Crystal Palace,,21.56
-198,Dean Henderson,49,GKP,Crystal Palace,,25.19
+153,Axel Disasi,44,DEF,Crystal Palace,,21.4
+198,Dean Henderson,49,GKP,Crystal Palace,,25.03
 199,Walter Benítez,44,GKP,Crystal Palace,,9.28
-202,Chris Richards,48,DEF,Crystal Palace,,34.47
-203,Jaydee Canvot,47,DEF,Crystal Palace,,26.36
-204,Tyrick Mitchell,42,DEF,Crystal Palace,,26.06
+202,Chris Richards,48,DEF,Crystal Palace,,34.31
+203,Jaydee Canvot,47,DEF,Crystal Palace,,26.2
+204,Tyrick Mitchell,42,DEF,Crystal Palace,,25.9
 205,Borna Sosa,45,DEF,Crystal Palace,,0.0
 206,Chadi Riad Dnanou,43,DEF,Crystal Palace,,0.98
 207,Oscar Mingueza,42,DEF,Crystal Palace,,9.41
 208,Ismaïla Sarr,61,MID,Crystal Palace,,0.18
-210,Adam Wharton,52,MID,Crystal Palace,,33.31
-211,Yéremy Pino Santos,55,MID,Crystal Palace,,23.93
+210,Adam Wharton,52,MID,Crystal Palace,,33.15
+211,Yéremy Pino Santos,55,MID,Crystal Palace,,23.77
 212,Will Hughes,42,MID,Crystal Palace,,3.07
 213,Jefferson Lerma Solís,48,MID,Crystal Palace,,14.37
-214,Daichi Kamada,50,MID,Crystal Palace,,32.14
+214,Daichi Kamada,50,MID,Crystal Palace,,31.98
 215,Justin Devenny,50,MID,Crystal Palace,,0.0
 216,Romain Esse,50,MID,Crystal Palace,,0.0
 217,Matheus França de Oliveira,49,MID,Crystal Palace,,0.0
@@ -257,19 +257,19 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 219,Jesurun Rak-Sakyi,49,MID,Crystal Palace,,0.0
 220,Rio Cardines,45,DEF,Crystal Palace,,0.0
 221,Joél Drakes-Thomas,43,MID,Crystal Palace,,0.0
-222,Jørgen Strand Larsen,58,FWD,Crystal Palace,,17.42
+222,Jørgen Strand Larsen,58,FWD,Crystal Palace,,17.29
 223,Jean-Philippe Mateta,63,FWD,Crystal Palace,,8.71
-224,Eddie Nketiah,52,FWD,Crystal Palace,,10.14
+224,Eddie Nketiah,52,FWD,Crystal Palace,,10.1
 225,Christantus Uche,50,FWD,Crystal Palace,,0.0
 241,Dwight McNeil,52,MID,Crystal Palace,,13.38
 555,Remi Matthews,39,GKP,Crystal Palace,,0.0
 577,Takehiro Tomiyasu,43,DEF,Crystal Palace,,3.98
-588,Anan Khalaili,49,DEF,Crystal Palace,,24.3
+588,Anan Khalaili,49,DEF,Crystal Palace,,24.14
 595,Zavier Gozo,48,MID,Crystal Palace,,0.68
 633,Honest Ahanor,45,DEF,Crystal Palace,,3.17
 643,Ben Chilwell,43,DEF,Crystal Palace,,7.65
 644,Quinten Timber,49,MID,Crystal Palace,,14.88
-647,Darío Osorio,54,MID,Crystal Palace,,6.14
+647,Darío Osorio,54,MID,Crystal Palace,,5.98
 686,Lucca Benetton,40,GKP,Crystal Palace,,0.0
 691,Dean Benamar,40,DEF,Crystal Palace,,0.0
 21,Christian Nørgaard,48,MID,Everton,,1.1
