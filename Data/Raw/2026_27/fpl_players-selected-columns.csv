@@ -4,7 +4,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 3,Illan Meslier,48,GKP,Arsenal,,0.0
 4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,18.37
 5,Jurriën Timber,65,DEF,Arsenal,,9.09
-6,William Saliba,59,DEF,Arsenal,,3.68
+6,William Saliba,60,DEF,Arsenal,,3.68
 7,Myles Lewis-Skelly,52,MID,Arsenal,,3.18
 8,Riccardo Calafiori,55,DEF,Arsenal,,11.43
 9,Piero Hincapié,52,DEF,Arsenal,,6.75
@@ -57,7 +57,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 582,Brian Madjo,53,FWD,Aston Villa,,2.14
 596,Matteo Ruggeri,43,DEF,Aston Villa,,2.48
 597,Zion Suzuki,51,GKP,Aston Villa,,21.64
-606,Triston Rowe,40,DEF,Aston Villa,,0.0
+606,Triston Rowe,39,DEF,Aston Villa,,0.0
 607,Luka Lynch,45,MID,Aston Villa,,0.0
 611,Aaron Wan-Bissaka,45,DEF,Aston Villa,,5.88
 618,Leon Goretzka,59,MID,Aston Villa,,5.58
@@ -100,7 +100,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 85,Sepp van den Berg,49,DEF,Brentford,,18.49
 86,Keane Lewis-Potter,57,MID,Brentford,,23.57
 87,Kristoffer Ajer,48,DEF,Brentford,,25.56
-88,Michael Kayode,45,DEF,Brentford,,24.5
+88,Michael Kayode,46,DEF,Brentford,,24.5
 89,Rico Henry,43,DEF,Brentford,,0.0
 90,Aaron Hickey,44,DEF,Brentford,,6.4
 92,Kim Ji-soo,44,DEF,Brentford,,0.0
@@ -247,7 +247,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 208,Ismaïla Sarr,61,MID,Crystal Palace,,0.18
 210,Adam Wharton,52,MID,Crystal Palace,,33.15
 211,Yéremy Pino Santos,55,MID,Crystal Palace,,23.77
-212,Will Hughes,42,MID,Crystal Palace,,3.07
+212,Will Hughes,41,MID,Crystal Palace,,3.07
 213,Jefferson Lerma Solís,48,MID,Crystal Palace,,14.37
 214,Daichi Kamada,50,MID,Crystal Palace,,31.98
 215,Justin Devenny,50,MID,Crystal Palace,,0.0
@@ -287,7 +287,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 236,Kiernan Dewsbury-Hall,66,MID,Everton,,26.13
 238,Jack Grealish,65,MID,Everton,,14.07
 239,James Garner,60,MID,Everton,,22.13
-242,Tyrique George,55,MID,Everton,,13.53
+242,Tyrique George,54,MID,Everton,,13.53
 243,Carlos Alcaraz Durán,47,MID,Everton,,0.51
 244,Harrison Armstrong,50,MID,Everton,,19.55
 245,Tyler Dibling,53,MID,Everton,,9.01
@@ -318,7 +318,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 270,Harrison Reed,42,MID,Fulham,,1.44
 271,Rodrigo Muniz Carvalho,53,FWD,Fulham,,15.36
 272,Jonah Kusi-Asare,42,FWD,Fulham,,0.0
-569,Gonzalo García,56,FWD,Fulham,,18.97
+569,Gonzalo García,55,FWD,Fulham,,18.97
 570,César Palacios,52,MID,Fulham,,11.26
 580,Shea Charles,49,MID,Fulham,,22.76
 610,Luc De Fougerolles,40,DEF,Fulham,,0.0
@@ -386,7 +386,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 310,Azor Matusiwa,49,MID,Ipswich Town,,7.36
 311,Wes Burns,50,MID,Ipswich Town,,0.0
 312,Jack Taylor,44,MID,Ipswich Town,,0.0
-313,Jack Clarke,52,MID,Ipswich Town,,9.97
+313,Jack Clarke,51,MID,Ipswich Town,,9.97
 314,Chiedozie Ogbene,49,MID,Ipswich Town,,0.0
 315,Abdul Fatawu,53,MID,Ipswich Town,,20.76
 316,Emersonn Correia da Silva,53,FWD,Ipswich Town,,16.47
@@ -409,7 +409,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 640,Zian Flemming,54,FWD,Ipswich Town,,10.78
 260,Harry Wilson,61,MID,Leeds United,,10.17
 326,Lucas Estella Perri,45,GKP,Leeds United,,0.0
-327,Jaka Bijol,49,DEF,Leeds United,,4.42
+327,Jaka Bijol,48,DEF,Leeds United,,4.42
 329,Joe Rodon,42,DEF,Leeds United,,2.62
 330,Jayden Bogle,49,DEF,Leeds United,,14.01
 331,Gabriel Gudmundsson,45,DEF,Leeds United,,13.08
@@ -662,7 +662,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 532,Daniel Ballard,47,DEF,Sunderland,,9.15
 533,Nordi Mukiele,53,DEF,Sunderland,,23.36
 534,Trai Hume,42,DEF,Sunderland,,22.82
-535,Omar Alderete,48,DEF,Sunderland,,4.56
+535,Omar Alderete,47,DEF,Sunderland,,4.56
 536,Reinildo Mandava,44,DEF,Sunderland,,23.08
 537,Jenson Seelt,45,DEF,Sunderland,,0.0
 538,Leo Fuhr Hjelde,40,DEF,Sunderland,,0.0
