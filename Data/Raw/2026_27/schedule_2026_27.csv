@@ -172,13 +172,13 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 18,1,Hull City,Leeds United,Completed,2026-12-29,19:30,0.0,5.0,fpl,176
 18,2,Tottenham Hotspur,Brighton,Completed,2026-12-29,19:30,1.0,1.0,fpl,180
 18,3,Everton,Manchester City,Completed,2026-12-29,20:15,0.0,0.0,fpl,174
-18,4,Coventry City,Brentford,Scheduled,2026-12-30,19:30,,,fpl,172
-18,5,Crystal Palace,Bournemouth,Scheduled,2026-12-30,19:30,,,fpl,173
-18,6,Fulham,Arsenal,Scheduled,2026-12-30,19:30,,,fpl,175
-18,7,Manchester United,Sunderland,Scheduled,2026-12-30,19:30,,,fpl,178
-18,8,Newcastle United,Nottingham Forest,Scheduled,2026-12-30,19:30,,,fpl,179
-18,9,Aston Villa,Liverpool,Scheduled,2026-12-30,20:15,,,fpl,171
-18,10,Ipswich Town,Chelsea,Scheduled,2026-12-30,20:15,,,fpl,177
+18,4,Coventry City,Brentford,Completed,2026-12-30,19:30,1.0,3.0,fpl,172
+18,5,Crystal Palace,Bournemouth,Completed,2026-12-30,19:30,0.0,2.0,fpl,173
+18,6,Fulham,Arsenal,Completed,2026-12-30,19:30,1.0,2.0,fpl,175
+18,7,Manchester United,Sunderland,Completed,2026-12-30,19:30,2.0,0.0,fpl,178
+18,8,Newcastle United,Nottingham Forest,Completed,2026-12-30,19:30,2.0,2.0,fpl,179
+18,9,Aston Villa,Liverpool,Completed,2026-12-30,20:15,2.0,5.0,fpl,171
+18,10,Ipswich Town,Chelsea,Completed,2026-12-30,20:15,0.0,4.0,fpl,177
 19,1,Leeds United,Everton,Scheduled,2027-01-01,20:00,,,fpl,186
 19,2,Brighton,Manchester United,Scheduled,2027-01-02,12:30,,,fpl,184
 19,3,Arsenal,Ipswich Town,Scheduled,2027-01-02,15:00,,,fpl,181
