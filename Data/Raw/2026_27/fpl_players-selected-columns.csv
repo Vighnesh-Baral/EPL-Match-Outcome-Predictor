@@ -274,28 +274,28 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 686,Lucca Benetton,40,GKP,Crystal Palace,,0.0
 691,Dean Benamar,40,DEF,Crystal Palace,,0.0
 21,Christian Nørgaard,48,MID,Everton,,1.1
-209,Brennan Johnson,57,MID,Everton,,9.37
-226,Jordan Pickford,54,GKP,Everton,,27.95
+209,Brennan Johnson,57,MID,Everton,,11.09
+226,Jordan Pickford,54,GKP,Everton,,30.36
 227,Mark Travers,50,GKP,Everton,,0.0
 228,Tom King,44,GKP,Everton,,0.0
-229,James Tarkowski,61,DEF,Everton,,21.35
-230,Jarrad Branthwaite,55,DEF,Everton,,25.33
-231,Michael Keane,46,DEF,Everton,,7.29
-232,Jake O'Brien,48,DEF,Everton,,11.19
-233,Vitalii Mykolenko,44,DEF,Everton,,26.57
+229,James Tarkowski,61,DEF,Everton,,23.76
+230,Jarrad Branthwaite,55,DEF,Everton,,27.26
+231,Michael Keane,46,DEF,Everton,,7.77
+232,Jake O'Brien,48,DEF,Everton,,13.6
+233,Vitalii Mykolenko,44,DEF,Everton,,28.98
 234,Nathan Patterson,45,DEF,Everton,,0.0
 235,Adam Aznou,40,DEF,Everton,,0.0
-236,Kiernan Dewsbury-Hall,66,MID,Everton,,26.67
-238,Jack Grealish,65,MID,Everton,,14.07
-239,James Garner,60,MID,Everton,,22.67
-242,Tyrique George,54,MID,Everton,,14.07
-243,Carlos Alcaraz Durán,47,MID,Everton,,0.96
-244,Harrison Armstrong,50,MID,Everton,,20.0
+236,Kiernan Dewsbury-Hall,66,MID,Everton,,28.7
+238,Jack Grealish,65,MID,Everton,,14.76
+239,James Garner,60,MID,Everton,,25.08
+242,Tyrique George,54,MID,Everton,,14.45
+243,Carlos Alcaraz Durán,47,MID,Everton,,3.37
+244,Harrison Armstrong,50,MID,Everton,,22.41
 245,Tyler Dibling,53,MID,Everton,,9.01
-246,Merlin Röhl,49,MID,Everton,,20.0
+246,Merlin Röhl,49,MID,Everton,,21.72
 247,Hayden Hackney,52,MID,Everton,,13.55
 248,Norberto Bercique Gomes Betuncal,54,FWD,Everton,,1.92
-249,Thierno Barry,56,FWD,Everton,,23.9
+249,Thierno Barry,56,FWD,Everton,,24.59
 649,Ainsley Maitland-Niles,43,DEF,Everton,,4.64
 654,Braiden Graham,43,MID,Everton,,0.0
 676,George Pickford,40,GKP,Everton,,0.0
@@ -409,31 +409,31 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 602,Cameron Humphreys,45,MID,Ipswich Town,,0.0
 619,Exequiel Palacios,49,MID,Ipswich Town,,20.17
 640,Zian Flemming,54,FWD,Ipswich Town,,10.78
-260,Harry Wilson,61,MID,Leeds United,,10.25
+260,Harry Wilson,61,MID,Leeds United,,10.44
 326,Lucas Estella Perri,45,GKP,Leeds United,,0.0
 327,Jaka Bijol,48,DEF,Leeds United,,4.5
-329,Joe Rodon,42,DEF,Leeds United,,2.76
-330,Jayden Bogle,50,DEF,Leeds United,,14.15
-331,Gabriel Gudmundsson,45,DEF,Leeds United,,13.16
-332,James Justin,46,DEF,Leeds United,,17.88
+329,Joe Rodon,42,DEF,Leeds United,,2.79
+330,Jayden Bogle,50,DEF,Leeds United,,14.83
+331,Gabriel Gudmundsson,45,DEF,Leeds United,,13.84
+332,James Justin,46,DEF,Leeds United,,18.59
 333,Sebastiaan Bornauw,45,DEF,Leeds United,,0.0
-334,Tarik Muharemović,56,DEF,Leeds United,,19.76
-335,Anton Stach,59,MID,Leeds United,,11.35
-336,Noah Okafor,56,MID,Leeds United,,7.23
+334,Tarik Muharemović,56,DEF,Leeds United,,20.47
+335,Anton Stach,59,MID,Leeds United,,11.54
+336,Noah Okafor,56,MID,Leeds United,,7.75
 337,Brenden Aaronson,51,MID,Leeds United,,6.96
-338,Ethan Ampadu,53,MID,Leeds United,,18.1
-339,Sean Longstaff,48,MID,Leeds United,,7.76
+338,Ethan Ampadu,53,MID,Leeds United,,18.81
+339,Sean Longstaff,48,MID,Leeds United,,8.28
 341,Wilfried Gnonto,50,MID,Leeds United,,0.0
 342,Jack Harrison,50,MID,Leeds United,,0.0
-343,Daniel James,49,MID,Leeds United,,3.02
+343,Daniel James,49,MID,Leeds United,,3.05
 344,Ilia Gruev,50,MID,Leeds United,,2.2
-345,Tanaka Ao,49,MID,Leeds United,,12.77
-346,Dominic Calvert-Lewin,66,FWD,Leeds United,,18.04
-347,Lukas Nmecha,52,FWD,Leeds United,,6.34
+345,Tanaka Ao,49,MID,Leeds United,,13.45
+346,Dominic Calvert-Lewin,66,FWD,Leeds United,,18.75
+347,Lukas Nmecha,52,FWD,Leeds United,,6.37
 348,Joël Piroe,50,FWD,Leeds United,,0.0
 349,Mateo Joseph Fernández-Regatillo,44,FWD,Leeds United,,0.0
-385,James Trafford,53,GKP,Leeds United,,19.76
-598,Nico Elvedi,46,DEF,Leeds United,,17.37
+385,James Trafford,53,GKP,Leeds United,,20.47
+598,Nico Elvedi,46,DEF,Leeds United,,18.08
 603,Jayden Lienou,39,DEF,Leeds United,,0.0
 604,Alfie Cresswell,44,MID,Leeds United,,0.0
 625,Alex Cairns,39,GKP,Leeds United,,0.0
