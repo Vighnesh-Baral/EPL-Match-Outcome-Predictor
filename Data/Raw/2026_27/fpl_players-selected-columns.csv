@@ -1,31 +1,31 @@
 id,name,now_cost,position,team,news_added,expected_goals_conceded
-1,David Raya Martín,62,GKP,Arsenal,,19.25
+1,David Raya Martín,62,GKP,Arsenal,,19.98
 2,Kepa Arrizabalaga Revuelta,49,GKP,Arsenal,,0.26
 3,Illan Meslier,48,GKP,Arsenal,,0.0
-4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,19.51
+4,Gabriel dos Santos Magalhães,84,DEF,Arsenal,,20.24
 5,Jurriën Timber,65,DEF,Arsenal,,10.23
 6,William Saliba,60,DEF,Arsenal,,4.82
 7,Myles Lewis-Skelly,52,MID,Arsenal,,3.18
-8,Riccardo Calafiori,54,DEF,Arsenal,,11.43
+8,Riccardo Calafiori,54,DEF,Arsenal,,12.16
 9,Piero Hincapié,52,DEF,Arsenal,,7.89
-10,Benjamin White,52,DEF,Arsenal,,8.59
+10,Benjamin White,52,DEF,Arsenal,,9.32
 11,Cristhian Mosquera,50,DEF,Arsenal,,0.53
-12,Bukayo Saka,94,MID,Arsenal,,5.1
-13,Declan Rice,74,MID,Arsenal,,16.55
-14,Eberechi Eze,62,MID,Arsenal,,7.22
-15,Martin Ødegaard,69,MID,Arsenal,,17.31
+12,Bukayo Saka,94,MID,Arsenal,,5.37
+13,Declan Rice,74,MID,Arsenal,,16.82
+14,Eberechi Eze,62,MID,Arsenal,,7.95
+15,Martin Ødegaard,69,MID,Arsenal,,18.04
 16,Noni Madueke,62,MID,Arsenal,,13.91
-17,Mikel Merino Zazón,56,MID,Arsenal,,5.59
+17,Mikel Merino Zazón,56,MID,Arsenal,,6.32
 18,Gabriel Martinelli Silva,63,MID,Arsenal,,0.0
-19,Martín Zubimendi Ibáñez,52,MID,Arsenal,,1.58
-20,Max Dowman,52,MID,Arsenal,,1.6
+19,Martín Zubimendi Ibáñez,52,MID,Arsenal,,2.05
+20,Max Dowman,52,MID,Arsenal,,2.07
 22,Ethan Nwaneri,54,MID,Arsenal,,0.0
 23,Fábio Ferreira Vieira,55,MID,Arsenal,,0.0
 24,Reiss Nelson,55,MID,Arsenal,,0.0
-25,Viktor Gyökeres,69,FWD,Arsenal,,4.43
+25,Viktor Gyökeres,69,FWD,Arsenal,,5.16
 26,Kai Havertz,76,FWD,Arsenal,,15.88
 27,Gabriel Fernando de Jesus,59,FWD,Arsenal,,0.0
-31,Ezri Konsa Ngoyo,44,DEF,Arsenal,,14.16
+31,Ezri Konsa Ngoyo,44,DEF,Arsenal,,14.89
 452,Bruno Guimarães Rodriguez Moura,67,MID,Arsenal,,14.63
 557,Christos Tzolis,60,MID,Arsenal,,11.04
 29,Marco Bizot,44,GKP,Aston Villa,,3.77
@@ -94,40 +94,40 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 573,Juanlu Sánchez,43,DEF,Bournemouth,,0.0
 608,Daniel Jebbison,49,FWD,Bournemouth,,0.61
 615,Michele Di Gregorio,45,GKP,Bournemouth,,0.0
-82,Caoimhín Kelleher,50,GKP,Brentford,,25.75
+82,Caoimhín Kelleher,50,GKP,Brentford,,28.24
 83,Hákon Rafn Valdimarsson,44,GKP,Brentford,,1.56
 84,Nathan Collins,54,DEF,Brentford,,2.81
-85,Sepp van den Berg,49,DEF,Brentford,,19.48
-86,Keane Lewis-Potter,57,MID,Brentford,,24.54
-87,Kristoffer Ajer,48,DEF,Brentford,,26.55
-88,Michael Kayode,46,DEF,Brentford,,25.49
+85,Sepp van den Berg,49,DEF,Brentford,,21.97
+86,Keane Lewis-Potter,57,MID,Brentford,,27.03
+87,Kristoffer Ajer,48,DEF,Brentford,,29.04
+88,Michael Kayode,46,DEF,Brentford,,27.36
 89,Rico Henry,43,DEF,Brentford,,0.0
 90,Aaron Hickey,44,DEF,Brentford,,6.4
 92,Kim Ji-soo,44,DEF,Brentford,,0.0
 93,Jannik Schuster,43,DEF,Brentford,,5.81
-94,Kevin Schade,57,MID,Brentford,,20.2
-95,Dango Ouattara,64,MID,Brentford,,17.63
-96,Mikkel Damsgaard,52,MID,Brentford,,14.67
+94,Kevin Schade,57,MID,Brentford,,20.82
+95,Dango Ouattara,64,MID,Brentford,,19.5
+96,Mikkel Damsgaard,52,MID,Brentford,,16.81
 97,Mathias Jensen,54,MID,Brentford,,6.96
-98,Vitaly Janelt,50,MID,Brentford,,26.77
+98,Vitaly Janelt,50,MID,Brentford,,29.26
 99,Antoni Milambo,50,MID,Brentford,,0.0
-100,Fábio Freitas Gouveia Carvalho,50,MID,Brentford,,1.24
-102,Yehor Yarmoliuk,46,MID,Brentford,,12.09
+100,Fábio Freitas Gouveia Carvalho,50,MID,Brentford,,1.6
+102,Yehor Yarmoliuk,46,MID,Brentford,,14.58
 103,Josh Dasilva,48,MID,Brentford,,0.0
-105,Jaidon Anthony,59,MID,Brentford,,21.14
-106,Igor Thiago Nascimento Rodrigues,80,FWD,Brentford,,20.82
+105,Jaidon Anthony,59,MID,Brentford,,23.28
+106,Igor Thiago Nascimento Rodrigues,80,FWD,Brentford,,23.31
 107,Kaye Furo,44,FWD,Brentford,,0.0
 108,Callum Wilson,53,FWD,Brentford,,2.5
-565,Mamadou Sangaré,52,MID,Brentford,,19.95
-620,El Hadji Malick Diouf,44,DEF,Brentford,,6.16
+565,Mamadou Sangaré,52,MID,Brentford,,20.57
+620,El Hadji Malick Diouf,44,DEF,Brentford,,6.52
 657,Gustavo Nunes Fernandes Gomes,45,MID,Brentford,,0.0
 660,Benjamin Fredrick,40,DEF,Brentford,,0.0
 661,Ellery Balcombe,40,GKP,Brentford,,1.26
-109,Bart Verbruggen,50,GKP,Brighton,,25.3
+109,Bart Verbruggen,50,GKP,Brighton,,25.52
 111,Jason Steele,38,GKP,Brighton,,0.0
-113,Ferdi Kadıoğlu,43,DEF,Brighton,,18.58
+113,Ferdi Kadıoğlu,43,DEF,Brighton,,18.8
 114,Olivier Boscagli,45,DEF,Brighton,,16.59
-115,Maxim De Cuyper,59,DEF,Brighton,,22.15
+115,Maxim De Cuyper,59,DEF,Brighton,,22.37
 116,Lewis Dunk,44,DEF,Brighton,,13.27
 117,Diego Coppola,45,DEF,Brighton,,0.0
 118,Igor Julio dos Santos de Paulo,45,DEF,Brighton,,0.0
@@ -136,13 +136,13 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 121,Mitoma Kaoru,59,MID,Brighton,,0.0
 122,Yankuba Minteh,58,MID,Brighton,,3.11
 123,Jack Hinshelwood,58,MID,Brighton,,8.26
-124,Pascal Groß,64,MID,Brighton,,25.13
-125,Georginio Rutter,51,FWD,Brighton,,6.77
+124,Pascal Groß,64,MID,Brighton,,25.35
+125,Georginio Rutter,51,FWD,Brighton,,6.99
 126,Matt O'Riley,54,MID,Brighton,,0.18
-127,Diego Gómez Amarilla,51,MID,Brighton,,21.96
+127,Diego Gómez Amarilla,51,MID,Brighton,,22.18
 128,Facundo Buonanotte,50,MID,Brighton,,0.0
-129,Yasin Ayari,51,MID,Brighton,,15.66
-130,Mats Wieffer,48,DEF,Brighton,,6.31
+129,Yasin Ayari,51,MID,Brighton,,15.88
+130,Mats Wieffer,48,DEF,Brighton,,6.53
 132,Harry Howell,45,MID,Brighton,,0.0
 133,Tom Watson,50,MID,Brighton,,0.0
 134,Nehemiah Oriola,42,MID,Brighton,,0.0
@@ -150,12 +150,12 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 137,Stefanos Tzimas,54,FWD,Brighton,,0.0
 138,Charalampos Kostoulas,54,FWD,Brighton,,18.0
 139,Evan Ferguson,49,FWD,Brighton,,0.0
-328,Pascal Struijk,49,DEF,Brighton,,11.15
-504,Luka Vušković,57,DEF,Brighton,,24.99
+328,Pascal Struijk,49,DEF,Brighton,,11.37
+504,Luka Vušković,57,DEF,Brighton,,25.21
 594,Promise David,59,FWD,Brighton,,0.14
 600,Ibrahim Osman,49,MID,Brighton,,1.3
 605,Malick Yalcouyé,42,MID,Brighton,,7.67
-614,Jaouen Hadjam,45,DEF,Brighton,,3.92
+614,Jaouen Hadjam,45,DEF,Brighton,,4.14
 624,Amario Cozier-Duberry,50,MID,Brighton,,0.0
 639,José María Andrés Baixauli,55,MID,Brighton,,15.16
 652,Femi Azeez,55,MID,Brighton,,0.23
@@ -200,56 +200,56 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 693,Chizaram Ezenwata,45,FWD,Chelsea,,0.15
 91,Ethan Pinnock,45,DEF,Coventry City,,30.71
 104,Frank Onyeka,47,MID,Coventry City,,11.16
-110,Carl Rushworth,44,GKP,Coventry City,,32.77
+110,Carl Rushworth,44,GKP,Coventry City,,35.53
 171,Oliver Dovin,40,GKP,Coventry City,,0.0
 172,Ben Wilson,43,GKP,Coventry City,,0.0
-173,Bobby Thomas,39,DEF,Coventry City,,28.79
+173,Bobby Thomas,39,DEF,Coventry City,,31.55
 174,Liam Kitching,40,DEF,Coventry City,,0.0
-175,Milan van Ewijk,38,DEF,Coventry City,,31.14
-176,Jay Dasilva,39,DEF,Coventry City,,20.84
+175,Milan van Ewijk,38,DEF,Coventry City,,33.9
+176,Jay Dasilva,39,DEF,Coventry City,,23.6
 177,Kaine Kesler-Hayden,39,DEF,Coventry City,,0.07
 178,Jake Bidwell,39,DEF,Coventry City,,0.0
 179,Joel Latibeaudiere,39,DEF,Coventry City,,0.02
 180,Luke Woolfenden,39,DEF,Coventry City,,0.0
 181,Miguel Brau,40,DEF,Coventry City,,0.0
-182,Aurèle Amenda,38,DEF,Coventry City,,10.31
-183,Jack Rudoni,50,MID,Coventry City,,23.19
+182,Aurèle Amenda,38,DEF,Coventry City,,13.07
+183,Jack Rudoni,50,MID,Coventry City,,24.56
 184,Matt Grimes,46,MID,Coventry City,,18.9
-185,Tatsuhiro Sakamoto,48,MID,Coventry City,,19.35
+185,Tatsuhiro Sakamoto,48,MID,Coventry City,,21.11
 186,Ephron Mason-Clark,52,MID,Coventry City,,8.26
 187,Josh Eccles,47,MID,Coventry City,,0.0
-188,Victor Torp,52,MID,Coventry City,,15.53
+188,Victor Torp,52,MID,Coventry City,,18.29
 189,George Shepherd,42,MID,Coventry City,,0.0
 190,Loum Tchaouna,52,MID,Coventry City,,3.28
 191,Raphael Borges Rodrigues,45,MID,Coventry City,,0.0
 192,Kai Andrews,45,MID,Coventry City,,0.0
 193,Haji Wright,53,FWD,Coventry City,,0.0
-194,Brandon Thomas-Asante,50,FWD,Coventry City,,18.83
-195,Ellis Simms,47,FWD,Coventry City,,5.37
+194,Brandon Thomas-Asante,50,FWD,Coventry City,,21.59
+195,Ellis Simms,47,FWD,Coventry City,,6.76
 196,Jahnoah Markelo,50,FWD,Coventry City,,0.0
 197,Norman Bassette,45,FWD,Coventry City,,0.0
 492,Taiwo Awoniyi,53,FWD,Coventry City,,8.14
-575,Caleb Yirenkyi,46,MID,Coventry City,,12.71
-584,Gustavo Hamer,52,MID,Coventry City,,12.52
+575,Caleb Yirenkyi,46,MID,Coventry City,,15.47
+584,Gustavo Hamer,52,MID,Coventry City,,13.51
 599,Sidiki Cherif,50,FWD,Coventry City,,10.46
 623,Dan Bentley,39,GKP,Coventry City,,0.0
 655,Yann Gboho,55,MID,Coventry City,,13.26
-656,Stephen Mfuni,40,DEF,Coventry City,,22.32
-42,Evann Guessand,53,MID,Crystal Palace,,4.44
-153,Axel Disasi,44,DEF,Crystal Palace,,24.51
-198,Dean Henderson,49,GKP,Crystal Palace,,28.14
+656,Stephen Mfuni,40,DEF,Coventry City,,25.08
+42,Evann Guessand,53,MID,Crystal Palace,,4.73
+153,Axel Disasi,44,DEF,Crystal Palace,,27.45
+198,Dean Henderson,49,GKP,Crystal Palace,,31.08
 199,Walter Benítez,44,GKP,Crystal Palace,,9.28
-202,Chris Richards,48,DEF,Crystal Palace,,37.42
-203,Jaydee Canvot,47,DEF,Crystal Palace,,29.31
-204,Tyrick Mitchell,42,DEF,Crystal Palace,,27.67
+202,Chris Richards,48,DEF,Crystal Palace,,40.36
+203,Jaydee Canvot,47,DEF,Crystal Palace,,29.66
+204,Tyrick Mitchell,42,DEF,Crystal Palace,,30.26
 205,Borna Sosa,45,DEF,Crystal Palace,,0.0
 206,Chadi Riad Dnanou,43,DEF,Crystal Palace,,0.98
-207,Oscar Mingueza,42,DEF,Crystal Palace,,9.41
+207,Oscar Mingueza,42,DEF,Crystal Palace,,10.05
 208,Ismaïla Sarr,61,MID,Crystal Palace,,0.18
-210,Adam Wharton,52,MID,Crystal Palace,,34.49
-211,Yéremy Pino Santos,55,MID,Crystal Palace,,26.88
-212,Will Hughes,41,MID,Crystal Palace,,4.84
-213,Jefferson Lerma Solís,48,MID,Crystal Palace,,14.37
+210,Adam Wharton,52,MID,Crystal Palace,,37.43
+211,Yéremy Pino Santos,55,MID,Crystal Palace,,29.82
+212,Will Hughes,41,MID,Crystal Palace,,7.78
+213,Jefferson Lerma Solís,48,MID,Crystal Palace,,16.96
 214,Daichi Kamada,50,MID,Crystal Palace,,35.09
 215,Justin Devenny,50,MID,Crystal Palace,,0.0
 216,Romain Esse,50,MID,Crystal Palace,,0.0
@@ -258,19 +258,19 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 219,Jesurun Rak-Sakyi,49,MID,Crystal Palace,,0.0
 220,Rio Cardines,45,DEF,Crystal Palace,,0.0
 221,Joél Drakes-Thomas,43,MID,Crystal Palace,,0.0
-222,Jørgen Strand Larsen,58,FWD,Crystal Palace,,18.63
+222,Jørgen Strand Larsen,58,FWD,Crystal Palace,,21.28
 223,Jean-Philippe Mateta,63,FWD,Crystal Palace,,8.71
-224,Eddie Nketiah,52,FWD,Crystal Palace,,11.87
+224,Eddie Nketiah,52,FWD,Crystal Palace,,12.16
 225,Christantus Uche,50,FWD,Crystal Palace,,0.0
-241,Dwight McNeil,52,MID,Crystal Palace,,14.72
+241,Dwight McNeil,52,MID,Crystal Palace,,15.07
 555,Remi Matthews,39,GKP,Crystal Palace,,0.0
 577,Takehiro Tomiyasu,43,DEF,Crystal Palace,,3.98
-588,Anan Khalaili,49,DEF,Crystal Palace,,25.68
+588,Anan Khalaili,49,DEF,Crystal Palace,,27.98
 595,Zavier Gozo,48,MID,Crystal Palace,,2.25
 633,Honest Ahanor,44,DEF,Crystal Palace,,3.17
 643,Ben Chilwell,43,DEF,Crystal Palace,,7.65
 644,Quinten Timber,48,MID,Crystal Palace,,14.88
-647,Darío Osorio,54,MID,Crystal Palace,,7.32
+647,Darío Osorio,54,MID,Crystal Palace,,9.97
 686,Lucca Benetton,40,GKP,Crystal Palace,,0.0
 691,Dean Benamar,40,DEF,Crystal Palace,,0.0
 21,Christian Nørgaard,48,MID,Everton,,1.1
@@ -299,34 +299,34 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 649,Ainsley Maitland-Niles,43,DEF,Everton,,4.64
 654,Braiden Graham,43,MID,Everton,,0.0
 676,George Pickford,40,GKP,Everton,,0.0
-250,Bernd Leno,45,GKP,Fulham,,32.92
+250,Bernd Leno,45,GKP,Fulham,,34.31
 251,Benjamin Lecomte,39,GKP,Fulham,,0.0
 252,Alfie McNally,40,GKP,Fulham,,0.0
-253,Joachim Andersen,50,DEF,Fulham,,7.45
-254,Antonee Robinson,43,DEF,Fulham,,22.0
+253,Joachim Andersen,50,DEF,Fulham,,8.2
+254,Antonee Robinson,43,DEF,Fulham,,23.36
 255,Jorge Cuenca Barreno,43,DEF,Fulham,,3.47
-256,Kenny Tete,44,DEF,Fulham,,19.47
-257,Calvin Bassey,45,DEF,Fulham,,31.14
-258,Timothy Castagne,44,DEF,Fulham,,20.98
-261,Alex Iwobi,53,MID,Fulham,,25.83
-262,Emile Smith Rowe,52,MID,Fulham,,1.12
-263,Kevin Santos Lopes de Macedo,51,MID,Fulham,,7.26
+256,Kenny Tete,44,DEF,Fulham,,20.11
+257,Calvin Bassey,45,DEF,Fulham,,32.53
+258,Timothy Castagne,44,DEF,Fulham,,22.34
+261,Alex Iwobi,53,MID,Fulham,,27.19
+262,Emile Smith Rowe,52,MID,Fulham,,1.15
+263,Kevin Santos Lopes de Macedo,51,MID,Fulham,,7.29
 264,Oscar Bobb,54,MID,Fulham,,11.46
-265,Sander Berge,48,MID,Fulham,,30.78
-266,Tom Cairney,49,MID,Fulham,,8.25
+265,Sander Berge,48,MID,Fulham,,32.17
+266,Tom Cairney,49,MID,Fulham,,9.61
 268,Josh King,50,MID,Fulham,,16.15
 269,Ryan Sessegnon,42,DEF,Fulham,,7.02
 270,Harrison Reed,42,MID,Fulham,,1.44
-271,Rodrigo Muniz Carvalho,53,FWD,Fulham,,18.4
+271,Rodrigo Muniz Carvalho,53,FWD,Fulham,,19.79
 272,Jonah Kusi-Asare,42,FWD,Fulham,,0.0
-569,Gonzalo García,55,FWD,Fulham,,18.99
+569,Gonzalo García,55,FWD,Fulham,,19.02
 570,César Palacios,51,MID,Fulham,,11.26
-580,Shea Charles,49,MID,Fulham,,25.8
+580,Shea Charles,49,MID,Fulham,,27.19
 610,Luc De Fougerolles,40,DEF,Fulham,,0.0
-626,Macaulay Zepa,43,MID,Fulham,,3.36
+626,Macaulay Zepa,43,MID,Fulham,,3.39
 635,Hugo Larsson,50,MID,Fulham,,4.28
 636,Manuel Ángel Morán Ibáñez,50,MID,Fulham,,4.78
-650,David Affengruber,42,DEF,Fulham,,25.41
+650,David Affengruber,42,DEF,Fulham,,26.8
 674,Dino Kaiser,40,GKP,Fulham,,0.0
 680,Dan Casey,45,MID,Fulham,,0.0
 240,Tim Iroegbunam,49,MID,Hull City,,6.25
@@ -334,81 +334,81 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 274,Jack Butland,44,GKP,Hull City,,0.0
 275,Harvey Cartwright,40,GKP,Hull City,,0.0
 276,Thimothée Lo-Tutala,40,GKP,Hull City,,0.0
-277,John Egan,39,DEF,Hull City,,25.07
+277,John Egan,39,DEF,Hull City,,26.39
 278,Charlie Hughes,39,DEF,Hull City,,0.55
-279,Semi Ajayi,42,DEF,Hull City,,27.77
-280,Lewie Coyle,40,DEF,Hull City,,17.86
+279,Semi Ajayi,42,DEF,Hull City,,29.09
+280,Lewie Coyle,40,DEF,Hull City,,19.18
 281,Cody Drameh,40,DEF,Hull City,,0.87
 282,Ryan Giles,40,DEF,Hull City,,17.72
 283,Matty Jacob,40,DEF,Hull City,,0.0
 284,Cathal McCarthy,40,DEF,Hull City,,0.0
 285,Paddy McNair,39,DEF,Hull City,,4.41
-286,Mohamed Belloumi,49,MID,Hull City,,23.11
+286,Mohamed Belloumi,49,MID,Hull City,,23.56
 287,Liam Millar,50,MID,Hull City,,0.87
 288,Kieran Dowell,42,MID,Hull City,,0.0
-289,Matt Crooks,43,MID,Hull City,,18.29
-290,Regan Slater,45,MID,Hull City,,28.53
+289,Matt Crooks,43,MID,Hull City,,19.61
+290,Regan Slater,45,MID,Hull City,,29.85
 291,Eliot Matazo,45,MID,Hull City,,0.0
 292,Abdülkadir Ömür,48,MID,Hull City,,0.0
 293,Abu Kamara,50,MID,Hull City,,0.0
 294,Óscar Zambrano,44,MID,Hull City,,0.0
 295,Oli McBurnie,54,FWD,Hull City,,18.57
 296,David Akintola,50,MID,Hull City,,0.0
-297,Darko Gyabi,44,MID,Hull City,,0.0
+297,Darko Gyabi,44,MID,Hull City,,0.16
 298,Enis Destan,45,FWD,Hull City,,0.0
 299,Mason Burstow,45,FWD,Hull City,,0.0
 340,Joe Gelhardt,50,MID,Hull City,,5.32
 556,Matt Targett,38,DEF,Hull City,,0.07
 563,Hidemasa Morita,49,MID,Hull City,,1.7
-572,Konstantinos Tzolakis,48,GKP,Hull City,,29.48
+572,Konstantinos Tzolakis,48,GKP,Hull City,,30.8
 574,Jens Hjertø-Dahl,47,MID,Hull City,,2.7
 576,Elliot Stroud,48,MID,Hull City,,11.49
-585,Lucas Herrington,39,DEF,Hull City,,9.71
+585,Lucas Herrington,39,DEF,Hull City,,11.03
 586,Nobel Mendy,41,DEF,Hull City,,19.98
-589,Lucas Gourna-Douath,49,MID,Hull City,,12.44
-617,Mohamed-Ali Cho,50,MID,Hull City,,7.25
-632,Ilyas Ansah,49,FWD,Hull City,,8.2
+589,Lucas Gourna-Douath,49,MID,Hull City,,13.6
+617,Mohamed-Ali Cho,50,MID,Hull City,,8.12
+632,Ilyas Ansah,49,FWD,Hull City,,8.34
 637,Robinio Vaz,50,FWD,Hull City,,0.94
-638,Brooke Norton-Cuffy,39,DEF,Hull City,,10.22
-642,Sorba Thomas,55,MID,Hull City,,13.45
+638,Brooke Norton-Cuffy,39,DEF,Hull City,,11.54
+642,Sorba Thomas,55,MID,Hull City,,14.63
 645,Christos Mouzakitis,50,MID,Hull City,,1.39
 692,Ben Robinson,40,DEF,Hull City,,0.0
-259,Issa Diop,38,DEF,Ipswich Town,,34.86
+259,Issa Diop,38,DEF,Ipswich Town,,36.34
 267,Saša Lukić,49,MID,Ipswich Town,,19.96
-300,Christian Walton,44,GKP,Ipswich Town,,28.3
+300,Christian Walton,44,GKP,Ipswich Town,,29.78
 301,Alex Palmer,38,GKP,Ipswich Town,,0.0
 302,David Button,39,GKP,Ipswich Town,,0.0
 303,Cédric Kipré,38,DEF,Ipswich Town,,0.36
-304,Dara O'Shea,38,DEF,Ipswich Town,,35.04
-305,Leif Davis,38,DEF,Ipswich Town,,32.75
-306,Jacob Greaves,38,DEF,Ipswich Town,,15.75
+304,Dara O'Shea,38,DEF,Ipswich Town,,36.52
+305,Leif Davis,38,DEF,Ipswich Town,,34.23
+306,Jacob Greaves,38,DEF,Ipswich Town,,17.23
 307,Ben Johnson,40,DEF,Ipswich Town,,0.0
 308,Darnell Furlong,38,DEF,Ipswich Town,,3.51
 309,Marcelino Núñez,47,MID,Ipswich Town,,4.68
-310,Azor Matusiwa,49,MID,Ipswich Town,,9.41
+310,Azor Matusiwa,49,MID,Ipswich Town,,10.89
 311,Wes Burns,50,MID,Ipswich Town,,0.0
-312,Jack Taylor,44,MID,Ipswich Town,,0.0
-313,Jack Clarke,51,MID,Ipswich Town,,11.85
+312,Jack Taylor,44,MID,Ipswich Town,,0.19
+313,Jack Clarke,51,MID,Ipswich Town,,12.23
 314,Chiedozie Ogbene,49,MID,Ipswich Town,,0.0
-315,Abdul Fatawu,53,MID,Ipswich Town,,21.5
-316,Emersonn Correia da Silva,52,FWD,Ipswich Town,,17.21
+315,Abdul Fatawu,53,MID,Ipswich Town,,22.6
+316,Emersonn Correia da Silva,52,FWD,Ipswich Town,,17.59
 317,George Hirst,50,FWD,Ipswich Town,,0.0
-318,Jaden Philogene,53,MID,Ipswich Town,,7.94
+318,Jaden Philogene,53,MID,Ipswich Town,,9.04
 319,Sam Szmodics,50,MID,Ipswich Town,,0.0
 320,Chuba Akpom,49,FWD,Ipswich Town,,9.88
 321,Sindre Walle Egeli,42,FWD,Ipswich Town,,0.24
 322,Ali Al-Hamadi,50,FWD,Ipswich Town,,0.0
 323,Kasey McAteer,42,MID,Ipswich Town,,0.21
-324,Anis Mehmeti,47,MID,Ipswich Town,,1.04
+324,Anis Mehmeti,47,MID,Ipswich Town,,1.23
 554,Kayne van Oevelen,45,GKP,Ipswich Town,,0.0
-562,Daizen Maeda,51,MID,Ipswich Town,,18.89
+562,Daizen Maeda,51,MID,Ipswich Town,,19.27
 564,Kjell Scherpen,43,GKP,Ipswich Town,,6.74
-571,Florentino Ibrain Morris Luís,48,MID,Ipswich Town,,15.41
-591,Julio Enciso,55,MID,Ipswich Town,,30.23
+571,Florentino Ibrain Morris Luís,48,MID,Ipswich Town,,16.7
+591,Julio Enciso,55,MID,Ipswich Town,,31.52
 592,Abdoul Ouattara,40,DEF,Ipswich Town,,28.22
 602,Cameron Humphreys,45,MID,Ipswich Town,,0.0
 619,Exequiel Palacios,49,MID,Ipswich Town,,20.17
-640,Zian Flemming,54,FWD,Ipswich Town,,10.78
+640,Zian Flemming,54,FWD,Ipswich Town,,11.88
 260,Harry Wilson,61,MID,Leeds United,,10.46
 326,Lucas Estella Perri,45,GKP,Leeds United,,0.0
 327,Jaka Bijol,48,DEF,Leeds United,,4.5
@@ -441,42 +441,42 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 641,Melvin Bard,45,DEF,Leeds United,,3.1
 648,Jean-Mattéo Bahoya,47,MID,Leeds United,,0.82
 687,Callum Mills,45,MID,Leeds United,,0.0
-350,Alisson Becker,55,GKP,Liverpool,,24.32
+350,Alisson Becker,55,GKP,Liverpool,,24.83
 351,Giorgi Mamardashvili,48,GKP,Liverpool,,0.0
 352,Freddie Woodman,39,GKP,Liverpool,,0.0
 353,Armin Pecsi,40,GKP,Liverpool,,0.0
 354,Vitezslav Jaros,40,GKP,Liverpool,,0.0
 355,Harvey Davies,39,GKP,Liverpool,,0.0
 356,Virgil van Dijk,63,DEF,Liverpool,,18.02
-357,Jeremie Frimpong,51,DEF,Liverpool,,9.54
-358,Milos Kerkez,52,DEF,Liverpool,,20.95
-359,Joe Gomez,49,DEF,Liverpool,,4.4
+357,Jeremie Frimpong,51,DEF,Liverpool,,9.7
+358,Milos Kerkez,52,DEF,Liverpool,,21.34
+359,Joe Gomez,49,DEF,Liverpool,,4.44
 360,Conor Bradley,49,DEF,Liverpool,,0.0
 361,Wellity Lucky,39,DEF,Liverpool,,0.0
-362,Jeremy Jacquet,54,DEF,Liverpool,,23.52
+362,Jeremy Jacquet,54,DEF,Liverpool,,23.99
 363,Giovanni Leoni,39,DEF,Liverpool,,0.0
 364,Kostas Tsimikas,48,DEF,Liverpool,,3.31
 365,Calvin Ramsay,40,DEF,Liverpool,,0.0
-366,Florian Wirtz,82,MID,Liverpool,,20.23
+366,Florian Wirtz,82,MID,Liverpool,,20.74
 367,Cody Gakpo,70,MID,Liverpool,,11.04
-368,Dominik Szoboszlai,69,MID,Liverpool,,17.95
-369,Rio Ngumoha,57,MID,Liverpool,,7.4
-370,Federico Chiesa,53,MID,Liverpool,,0.26
+368,Dominik Szoboszlai,69,MID,Liverpool,,18.46
+369,Rio Ngumoha,57,MID,Liverpool,,7.91
+370,Federico Chiesa,53,MID,Liverpool,,0.38
 371,Ryan Gravenberch,58,MID,Liverpool,,3.76
-372,Alexis Mac Allister,54,MID,Liverpool,,19.17
+372,Alexis Mac Allister,54,MID,Liverpool,,19.68
 373,Curtis Jones,55,MID,Liverpool,,0.0
 374,Endo Wataru,48,MID,Liverpool,,0.0
-375,Trey Nyoni,48,MID,Liverpool,,13.97
+375,Trey Nyoni,48,MID,Liverpool,,14.32
 376,Stefan Bajčetić Maquieira,50,MID,Liverpool,,0.0
-377,Victor Munoz,64,MID,Liverpool,,15.08
+377,Victor Munoz,64,MID,Liverpool,,15.2
 378,James McConnell,43,MID,Liverpool,,0.0
-379,Alexander Isak,90,FWD,Liverpool,,19.09
+379,Alexander Isak,90,FWD,Liverpool,,19.48
 380,Hugo Ekitiké,74,FWD,Liverpool,,0.0
-381,Lewis Koumas,48,MID,Liverpool,,4.77
+381,Lewis Koumas,48,MID,Liverpool,,4.81
 382,Jayden Danns,45,FWD,Liverpool,,0.0
 383,Harvey Elliott,54,MID,Liverpool,,0.0
-579,Ronald Araujo,55,DEF,Liverpool,,16.55
-627,Bradley Barcola,79,MID,Liverpool,,11.47
+579,Ronald Araujo,55,DEF,Liverpool,,17.06
+627,Bradley Barcola,79,MID,Liverpool,,11.94
 678,Luke Chambers,40,DEF,Liverpool,,0.0
 682,Talla Ndiaye,40,DEF,Liverpool,,0.0
 688,Will Wright,45,FWD,Liverpool,,0.0
@@ -513,31 +513,31 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 622,Kaden Braithwaite,39,DEF,Manchester City,,0.0
 628,Allan Andrade Elias,60,MID,Manchester City,,0.25
 653,Floyd Samba,43,MID,Manchester City,,0.0
-43,Youri Tielemans,55,MID,Manchester United,,24.27
+43,Youri Tielemans,55,MID,Manchester United,,24.54
 131,Carlos Baleba,48,MID,Manchester United,,4.76
 162,Andrey Nascimento dos Santos,46,MID,Manchester United,,13.24
 325,Karl Darlow,44,GKP,Manchester United,,0.0
-412,Senne Lammens,47,GKP,Manchester United,,34.3
+412,Senne Lammens,47,GKP,Manchester United,,34.76
 413,Altay Bayındır,45,GKP,Manchester United,,0.0
 414,Tom Heaton,40,GKP,Manchester United,,0.0
-415,Patrick Dorgu,57,MID,Manchester United,,11.07
+415,Patrick Dorgu,57,MID,Manchester United,,11.53
 416,Matthijs de Ligt,49,DEF,Manchester United,,6.95
-417,Diogo Dalot Teixeira,46,DEF,Manchester United,,28.5
-418,Harry Maguire,45,DEF,Manchester United,,29.39
-419,Lisandro Martínez,48,DEF,Manchester United,,18.1
+417,Diogo Dalot Teixeira,46,DEF,Manchester United,,28.96
+418,Harry Maguire,45,DEF,Manchester United,,29.85
+419,Lisandro Martínez,48,DEF,Manchester United,,18.56
 420,Leny Yoro,48,DEF,Manchester United,,16.63
 421,Ayden Heaven,42,DEF,Manchester United,,8.57
-422,Noussair Mazraoui,43,DEF,Manchester United,,12.84
+422,Noussair Mazraoui,43,DEF,Manchester United,,13.11
 423,Luke Shaw,42,DEF,Manchester United,,14.42
 424,Harry Amass,39,DEF,Manchester United,,0.0
 425,Tyler Fredricson,40,DEF,Manchester United,,0.0
-426,Bruno Borges Fernandes,118,MID,Manchester United,,32.15
-427,Bryan Mbeumo,75,MID,Manchester United,,29.47
+426,Bruno Borges Fernandes,118,MID,Manchester United,,32.61
+427,Bryan Mbeumo,75,MID,Manchester United,,29.93
 428,Matheus Santos Carneiro da Cunha,76,MID,Manchester United,,18.5
-429,Marcus Rashford,69,MID,Manchester United,,9.59
+429,Marcus Rashford,69,MID,Manchester United,,10.05
 430,Mason Mount,54,MID,Manchester United,,10.94
-431,Amad Diallo,56,MID,Manchester United,,11.8
-432,Kobbie Mainoo,55,MID,Manchester United,,24.26
+431,Amad Diallo,56,MID,Manchester United,,11.99
+432,Kobbie Mainoo,55,MID,Manchester United,,24.72
 433,Manuel Ugarte Ribeiro,50,MID,Manchester United,,0.0
 434,Jack Fletcher,48,MID,Manchester United,,0.0
 435,Shea Lacey,49,MID,Manchester United,,1.66
@@ -545,7 +545,7 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 437,Bendito Mantato,43,MID,Manchester United,,0.0
 438,Tyler Fletcher,43,MID,Manchester United,,0.0
 439,Benjamin Sesko,68,FWD,Manchester United,,2.0
-440,Joshua Zirkzee,52,FWD,Manchester United,,8.28
+440,Joshua Zirkzee,52,FWD,Manchester United,,8.47
 441,Chido Obi,45,FWD,Manchester United,,0.0
 683,Daniel Armer,40,DEF,Manchester United,,0.0
 684,Reece Munro,40,DEF,Manchester United,,0.0
@@ -584,35 +584,35 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 665,Michael Mills,45,MID,Newcastle United,,0.0
 666,Kyran Thompson,45,MID,Newcastle United,,0.0
 681,Afner Bernardinho Cá,45,FWD,Newcastle United,,0.0
-167,Liam Delap,54,FWD,Nottingham Forest,,18.27
+167,Liam Delap,54,FWD,Nottingham Forest,,18.92
 201,Daniel Muñoz Mejía,51,DEF,Nottingham Forest,,19.13
-467,Matz Sels,49,GKP,Nottingham Forest,,23.79
+467,Matz Sels,49,GKP,Nottingham Forest,,24.54
 468,John Victor Maciel Furtado,44,GKP,Nottingham Forest,,0.0
-469,Neco Williams,47,DEF,Nottingham Forest,,22.51
+469,Neco Williams,47,DEF,Nottingham Forest,,23.26
 470,Felipe Rodrigues da Silva,50,DEF,Nottingham Forest,,0.0
 471,Nikola Milenković,54,DEF,Nottingham Forest,,12.48
-472,Murillo Costa dos Santos,55,DEF,Nottingham Forest,,22.98
+472,Murillo Costa dos Santos,55,DEF,Nottingham Forest,,23.73
 473,Ola Aina,40,DEF,Nottingham Forest,,6.64
-474,Jair Paula da Cunha Filho,44,DEF,Nottingham Forest,,20.42
+474,Jair Paula da Cunha Filho,44,DEF,Nottingham Forest,,21.17
 475,Nicolò Savona,45,DEF,Nottingham Forest,,0.0
 476,Omar Richards,39,DEF,Nottingham Forest,,0.0
 477,Zach Abbott,40,DEF,Nottingham Forest,,0.0
-478,Luca Netz,44,DEF,Nottingham Forest,,3.32
+478,Luca Netz,44,DEF,Nottingham Forest,,4.07
 479,Tyler Bindon,40,DEF,Nottingham Forest,,0.0
-480,Morgan Gibbs-White,79,MID,Nottingham Forest,,22.65
-482,Callum Hudson-Odoi,57,MID,Nottingham Forest,,1.2
+480,Morgan Gibbs-White,79,MID,Nottingham Forest,,23.31
+482,Callum Hudson-Odoi,57,MID,Nottingham Forest,,1.3
 483,Dan Ndoye,54,MID,Nottingham Forest,,14.08
 484,Omari Hutchinson,54,MID,Nottingham Forest,,0.0
 485,Dilane Bakwa,55,MID,Nottingham Forest,,0.0
-486,James McAtee,55,MID,Nottingham Forest,,15.88
-487,Nicolás Domínguez,47,MID,Nottingham Forest,,0.95
-488,Ibrahim Sangaré,46,MID,Nottingham Forest,,5.3
-489,Ryan Yates,43,MID,Nottingham Forest,,9.2
+486,James McAtee,55,MID,Nottingham Forest,,15.98
+487,Nicolás Domínguez,47,MID,Nottingham Forest,,1.04
+488,Ibrahim Sangaré,46,MID,Nottingham Forest,,5.95
+489,Ryan Yates,43,MID,Nottingham Forest,,9.3
 490,Chris Wood,56,FWD,Nottingham Forest,,2.73
-491,Igor Jesus Maciel da Cruz,56,FWD,Nottingham Forest,,9.45
+491,Igor Jesus Maciel da Cruz,56,FWD,Nottingham Forest,,10.1
 493,Arnaud Kalimuendo,53,FWD,Nottingham Forest,,0.73
-558,Xaver Schlager,49,MID,Nottingham Forest,,18.73
-581,Ousmane Diomande,53,DEF,Nottingham Forest,,12.22
+558,Xaver Schlager,49,MID,Nottingham Forest,,19.38
+581,Ousmane Diomande,53,DEF,Nottingham Forest,,12.97
 590,Steven Benda,45,GKP,Nottingham Forest,,0.0
 679,Grady McDonnell,45,MID,Nottingham Forest,,0.0
 112,Jan Paul van Hecke,51,DEF,Tottenham Hotspur,,18.61
@@ -657,34 +657,34 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 601,Luca Williams-Barnett,44,MID,Tottenham Hotspur,,4.31
 671,Luca Gunter,39,GKP,Tottenham Hotspur,,0.0
 689,Jacob Knightbridge,40,GKP,Tottenham Hotspur,,0.0
-501,Kevin Danso,50,DEF,Sunderland,,18.08
-529,Robin Roefs,48,GKP,Sunderland,,28.72
+501,Kevin Danso,50,DEF,Sunderland,,18.49
+529,Robin Roefs,48,GKP,Sunderland,,29.2
 530,Anthony Patterson,40,GKP,Sunderland,,0.0
 531,Melker Ellborg,44,GKP,Sunderland,,0.0
-532,Daniel Ballard,47,DEF,Sunderland,,9.16
-533,Nordi Mukiele,53,DEF,Sunderland,,24.93
-534,Trai Hume,42,DEF,Sunderland,,24.39
+532,Daniel Ballard,47,DEF,Sunderland,,9.23
+533,Nordi Mukiele,53,DEF,Sunderland,,25.34
+534,Trai Hume,42,DEF,Sunderland,,24.87
 535,Omar Alderete,47,DEF,Sunderland,,4.56
-536,Reinildo Mandava,44,DEF,Sunderland,,24.65
+536,Reinildo Mandava,44,DEF,Sunderland,,25.13
 537,Jenson Seelt,45,DEF,Sunderland,,0.0
 538,Leo Fuhr Hjelde,40,DEF,Sunderland,,0.0
-539,Luke O'Nien,39,DEF,Sunderland,,17.2
+539,Luke O'Nien,39,DEF,Sunderland,,17.68
 540,Arthur Masuaku,40,DEF,Sunderland,,0.0
-541,Thomas Meunier,44,DEF,Sunderland,,9.19
-542,Enzo Le Fée,56,MID,Sunderland,,17.91
+541,Thomas Meunier,44,DEF,Sunderland,,9.26
+542,Enzo Le Fée,56,MID,Sunderland,,18.39
 543,Habib Diarra,53,MID,Sunderland,,3.51
 544,Granit Xhaka,52,MID,Sunderland,,15.75
-545,Noah Sadiki,47,MID,Sunderland,,23.44
+545,Noah Sadiki,47,MID,Sunderland,,23.92
 546,Simon Adingra,49,MID,Sunderland,,0.0
-547,Romaine Mundle,48,MID,Sunderland,,0.09
-548,Chris Rigg,47,MID,Sunderland,,11.46
+547,Romaine Mundle,48,MID,Sunderland,,0.16
+548,Chris Rigg,47,MID,Sunderland,,11.53
 549,Chemsdine Talbi,52,MID,Sunderland,,6.35
 550,Djiamgone Jocelin Ta Bi,49,MID,Sunderland,,2.03
-551,Nilson Angulo,49,MID,Sunderland,,12.58
+551,Nilson Angulo,49,MID,Sunderland,,12.99
 552,Brian Brobbey,56,FWD,Sunderland,,10.76
-553,Wilson Isidor,53,FWD,Sunderland,,14.69
+553,Wilson Isidor,53,FWD,Sunderland,,15.17
 612,Dayann Méthalie,45,DEF,Sunderland,,3.97
-613,Jules Ahoka,44,MID,Sunderland,,13.57
+613,Jules Ahoka,44,MID,Sunderland,,13.98
 646,Malick Fofana,52,MID,Sunderland,,6.17
 651,Juan Angulo,44,FWD,Sunderland,,0.15
 668,Tymur Tutierov,46,MID,Sunderland,,6.99
