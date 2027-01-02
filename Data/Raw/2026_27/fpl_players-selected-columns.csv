@@ -123,11 +123,11 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 657,Gustavo Nunes Fernandes Gomes,45,MID,Brentford,,0.0
 660,Benjamin Fredrick,40,DEF,Brentford,,0.0
 661,Ellery Balcombe,40,GKP,Brentford,,1.26
-109,Bart Verbruggen,50,GKP,Brighton,,23.98
+109,Bart Verbruggen,50,GKP,Brighton,,25.3
 111,Jason Steele,38,GKP,Brighton,,0.0
-113,Ferdi Kadıoğlu,43,DEF,Brighton,,17.26
-114,Olivier Boscagli,45,DEF,Brighton,,15.27
-115,Maxim De Cuyper,59,DEF,Brighton,,20.83
+113,Ferdi Kadıoğlu,43,DEF,Brighton,,18.58
+114,Olivier Boscagli,45,DEF,Brighton,,16.59
+115,Maxim De Cuyper,59,DEF,Brighton,,22.15
 116,Lewis Dunk,44,DEF,Brighton,,13.27
 117,Diego Coppola,45,DEF,Brighton,,0.0
 118,Igor Julio dos Santos de Paulo,45,DEF,Brighton,,0.0
@@ -135,11 +135,11 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 120,Michael Svoboda,50,DEF,Brighton,,1.16
 121,Mitoma Kaoru,59,MID,Brighton,,0.0
 122,Yankuba Minteh,58,MID,Brighton,,3.11
-123,Jack Hinshelwood,58,MID,Brighton,,6.94
-124,Pascal Groß,64,MID,Brighton,,23.81
+123,Jack Hinshelwood,58,MID,Brighton,,8.26
+124,Pascal Groß,64,MID,Brighton,,25.13
 125,Georginio Rutter,51,FWD,Brighton,,6.77
 126,Matt O'Riley,54,MID,Brighton,,0.18
-127,Diego Gómez Amarilla,51,MID,Brighton,,20.64
+127,Diego Gómez Amarilla,51,MID,Brighton,,21.96
 128,Facundo Buonanotte,50,MID,Brighton,,0.0
 129,Yasin Ayari,51,MID,Brighton,,15.66
 130,Mats Wieffer,48,DEF,Brighton,,6.31
@@ -148,16 +148,16 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 134,Nehemiah Oriola,42,MID,Brighton,,0.0
 135,Zadok Yohanna,47,MID,Brighton,,0.0
 137,Stefanos Tzimas,54,FWD,Brighton,,0.0
-138,Charalampos Kostoulas,54,FWD,Brighton,,16.68
+138,Charalampos Kostoulas,54,FWD,Brighton,,18.0
 139,Evan Ferguson,49,FWD,Brighton,,0.0
-328,Pascal Struijk,49,DEF,Brighton,,9.83
-504,Luka Vušković,57,DEF,Brighton,,23.67
+328,Pascal Struijk,49,DEF,Brighton,,11.15
+504,Luka Vušković,57,DEF,Brighton,,24.99
 594,Promise David,59,FWD,Brighton,,0.14
 600,Ibrahim Osman,49,MID,Brighton,,1.3
 605,Malick Yalcouyé,42,MID,Brighton,,7.67
 614,Jaouen Hadjam,45,DEF,Brighton,,3.92
 624,Amario Cozier-Duberry,50,MID,Brighton,,0.0
-639,José María Andrés Baixauli,55,MID,Brighton,,13.84
+639,José María Andrés Baixauli,55,MID,Brighton,,15.16
 652,Femi Azeez,55,MID,Brighton,,0.23
 658,Younes Ibrahim,45,MID,Brighton,,0.0
 28,Emiliano Martínez Romero,49,GKP,Chelsea,,21.18
@@ -513,31 +513,31 @@ id,name,now_cost,position,team,news_added,expected_goals_conceded
 622,Kaden Braithwaite,39,DEF,Manchester City,,0.0
 628,Allan Andrade Elias,60,MID,Manchester City,,0.25
 653,Floyd Samba,43,MID,Manchester City,,0.0
-43,Youri Tielemans,55,MID,Manchester United,,22.22
+43,Youri Tielemans,55,MID,Manchester United,,24.27
 131,Carlos Baleba,48,MID,Manchester United,,4.76
 162,Andrey Nascimento dos Santos,46,MID,Manchester United,,13.24
 325,Karl Darlow,44,GKP,Manchester United,,0.0
-412,Senne Lammens,47,GKP,Manchester United,,32.25
+412,Senne Lammens,47,GKP,Manchester United,,34.3
 413,Altay Bayındır,45,GKP,Manchester United,,0.0
 414,Tom Heaton,40,GKP,Manchester United,,0.0
-415,Patrick Dorgu,57,MID,Manchester United,,9.02
+415,Patrick Dorgu,57,MID,Manchester United,,11.07
 416,Matthijs de Ligt,49,DEF,Manchester United,,6.95
-417,Diogo Dalot Teixeira,46,DEF,Manchester United,,26.45
-418,Harry Maguire,45,DEF,Manchester United,,27.34
-419,Lisandro Martínez,48,DEF,Manchester United,,16.05
+417,Diogo Dalot Teixeira,46,DEF,Manchester United,,28.5
+418,Harry Maguire,45,DEF,Manchester United,,29.39
+419,Lisandro Martínez,48,DEF,Manchester United,,18.1
 420,Leny Yoro,48,DEF,Manchester United,,16.63
 421,Ayden Heaven,42,DEF,Manchester United,,8.57
-422,Noussair Mazraoui,43,DEF,Manchester United,,10.79
+422,Noussair Mazraoui,43,DEF,Manchester United,,12.84
 423,Luke Shaw,42,DEF,Manchester United,,14.42
 424,Harry Amass,39,DEF,Manchester United,,0.0
 425,Tyler Fredricson,40,DEF,Manchester United,,0.0
-426,Bruno Borges Fernandes,118,MID,Manchester United,,30.1
-427,Bryan Mbeumo,75,MID,Manchester United,,27.42
+426,Bruno Borges Fernandes,118,MID,Manchester United,,32.15
+427,Bryan Mbeumo,75,MID,Manchester United,,29.47
 428,Matheus Santos Carneiro da Cunha,76,MID,Manchester United,,18.5
-429,Marcus Rashford,69,MID,Manchester United,,7.54
+429,Marcus Rashford,69,MID,Manchester United,,9.59
 430,Mason Mount,54,MID,Manchester United,,10.94
 431,Amad Diallo,56,MID,Manchester United,,11.8
-432,Kobbie Mainoo,55,MID,Manchester United,,22.21
+432,Kobbie Mainoo,55,MID,Manchester United,,24.26
 433,Manuel Ugarte Ribeiro,50,MID,Manchester United,,0.0
 434,Jack Fletcher,48,MID,Manchester United,,0.0
 435,Shea Lacey,49,MID,Manchester United,,1.66

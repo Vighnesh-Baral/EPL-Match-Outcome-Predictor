@@ -180,7 +180,7 @@ Matchday,Fixture,HomeTeam,AwayTeam,Status,Date,KickOff,FTHG,FTAG,Source,fixture_
 18,9,Aston Villa,Liverpool,Completed,2026-12-30,20:15,2.0,5.0,fpl,171
 18,10,Ipswich Town,Chelsea,Completed,2026-12-30,20:15,0.0,4.0,fpl,177
 19,1,Leeds United,Everton,Completed,2027-01-01,20:00,3.0,1.0,fpl,186
-19,2,Brighton,Manchester United,Scheduled,2027-01-02,12:30,,,fpl,184
+19,2,Brighton,Manchester United,Live,2027-01-02,12:30,,,fpl,184
 19,3,Arsenal,Ipswich Town,Scheduled,2027-01-02,15:00,,,fpl,181
 19,4,Brentford,Crystal Palace,Scheduled,2027-01-02,15:00,,,fpl,183
 19,5,Liverpool,Coventry City,Scheduled,2027-01-02,15:00,,,fpl,187
